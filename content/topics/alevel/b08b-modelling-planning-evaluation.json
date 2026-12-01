@@ -342,7 +342,12 @@
           "ask": "Where should a finished product's function and comfort be tested?",
           "tags": [],
           "text": "It should be tested where it will really be used. Testing in use means testing function, ergonomics, aesthetics and size in the product's intended environment. The tests should reflect the conditions it will meet in use.",
-          "imageOnReveal": true
+          "imageOnReveal": true,
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/testing-in-use.webp",
+            "alt": "Testing in use",
+            "credit": "--"
+          }
         },
         {
           "term": "Outside opinions",
