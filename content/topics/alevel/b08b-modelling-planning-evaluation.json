@@ -469,7 +469,12 @@
           "term": "Bespoke design",
           "ask": "How might designing a one-off for a single client be different?",
           "tags": [],
-          "text": "It runs once from start to finish instead of going round a cycle. Bespoke design is one-off design for a single client, using a linear process with a definite start and end. Unit cost is high, but the product can be highly customised."
+          "text": "It runs once from start to finish instead of going round a cycle. Bespoke design is one-off design for a single client, using a linear process with a definite start and end. Unit cost is high, but the product can be highly customised.",
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/bespoke-design.webp",
+            "alt": "A furniture maker fitting parts of a solid wood dining table at a workbench.",
+            "credit": "AI-generated image"
+          }
         },
         {
           "term": "The client's demands",
