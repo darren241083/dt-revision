@@ -201,7 +201,7 @@
           "text": "Use a spreadsheet timeline to plan the project. A spreadsheet timeline is a table of the main stages and their dates, with space for notes. It should be updated whenever development changes the design.",
           "imageOnReveal": true,
           "image": {
-            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/spreadsheet-timeline.svg",
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/spreadsheet-timeline.webp",
             "alt": "A spreadsheet timeline: a row for each stage, numbered week columns, shaded cells for when each stage happens and a notes column.",
             "credit": "DT"
           }
