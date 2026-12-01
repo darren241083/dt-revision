@@ -353,7 +353,12 @@
           "term": "Outside opinions",
           "ask": "Why ask people outside the design team for their views?",
           "tags": [],
-          "text": "Outsiders give objective feedback that goes beyond the designer's own assumptions. Potential users give third-party feedback, and specialists give expert opinion."
+          "text": "Outsiders give objective feedback that goes beyond the designer's own assumptions. Potential users give third-party feedback, and specialists give expert opinion.",
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/outside-opinions.webp",
+            "alt": "Outside opinions",
+            "credit": "--"
+          }
         }
       ],
       "check": [
