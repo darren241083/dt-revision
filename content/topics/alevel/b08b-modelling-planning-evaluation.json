@@ -567,7 +567,12 @@
           "ask": "How can team members in different places work on the same design?",
           "tags": [],
           "text": "They share CAD files, comments, schedules and test data digitally. Virtual collaboration is teamwork between people in different places through shared digital information. Digital prototypes can be reviewed by the whole team, wherever they are.",
-          "imageOnReveal": true
+          "imageOnReveal": true,
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/virtual-collaboration.webp",
+            "alt": "An engineer on a video call with two colleagues while a 3D CAD model of a robot arm is shown on screen.",
+            "credit": "AI-generated image"
+          }
         },
         {
           "term": "Clear communication",
