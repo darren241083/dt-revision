@@ -146,7 +146,12 @@
           "term": "Full-size models",
           "ask": "What can you only check with a model that's the real size?",
           "tags": [],
-          "text": "A real-size model lets you test size, proportion, ergonomics and function. Full-size models are built at the same size as the final product, so potential users can try them out."
+          "text": "A real-size model lets you test size, proportion, ergonomics and function. Full-size models are built at the same size as the final product, so potential users can try them out.",
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/full-size-models.webp",
+            "alt": "A full-size white foam model of an armchair in a workshop, with a person working behind it.",
+            "credit": "AI-generated image"
+          }
         },
         {
           "term": "Recording models",
