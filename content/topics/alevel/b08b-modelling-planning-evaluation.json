@@ -491,7 +491,12 @@
           "term": "UCD standards",
           "ask": "What kind of design standards are companies giving more priority to?",
           "tags": [],
-          "text": "Standards for user-centred design: design methods that meet them are becoming a higher priority for companies. UCD standards are standards for user-centred design, such as ISO 13407. User-centred design keeps attention on the people who will use the product."
+          "text": "Standards for user-centred design: design methods that meet them are becoming a higher priority for companies. UCD standards are standards for user-centred design, such as ISO 13407. User-centred design keeps attention on the people who will use the product.",
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/ucd-standards.webp",
+            "alt": "UCD standards",
+            "credit": "--"
+          }
         }
       ],
       "check": [
