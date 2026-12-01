@@ -417,7 +417,12 @@
           "term": "Illustration",
           "ask": "Besides looks, what should a drawing of an idea show?",
           "tags": [],
-          "text": "It should show how the idea works, as well as how it looks. Illustration is using sketches, CAD renders and diagrams to communicate a design idea. Exploded views help clients and users understand assembly and function."
+          "text": "It should show how the idea works, as well as how it looks. Illustration is using sketches, CAD renders and diagrams to communicate a design idea. Exploded views help clients and users understand assembly and function.",
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/illustration.webp",
+            "alt": "Illustration",
+            "credit": "--"
+          }
         },
         {
           "term": "Annotation",
