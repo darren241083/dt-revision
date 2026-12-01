@@ -308,7 +308,12 @@
           "term": "Testing prototypes",
           "ask": "How can a model or prototype be improved before the final version?",
           "tags": [],
-          "text": "Test it with potential users, then refine it using what the testing shows. Testing models and prototypes with potential users is part of the ongoing evaluation that runs through the whole design process."
+          "text": "Test it with potential users, then refine it using what the testing shows. Testing models and prototypes with potential users is part of the ongoing evaluation that runs through the whole design process.",
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/testing-prototypes.webp",
+            "alt": "A person trying out a small hand-held prototype while a designer watches.",
+            "credit": "AI-generated image"
+          }
         },
         {
           "term": "Materials experiments",
