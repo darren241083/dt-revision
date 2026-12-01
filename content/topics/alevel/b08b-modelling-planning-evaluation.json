@@ -100,7 +100,12 @@
           "term": "Modelling",
           "ask": "Why make a 3D version of an idea before making the real thing?",
           "tags": [],
-          "text": "A 3D version lets you develop and check an idea, reducing uncertainty before the real product is made. Modelling is making a design in 3D, either as a CAD model or a physical mock-up, to develop ideas and prototypes."
+          "text": "A 3D version lets you develop and check an idea, reducing uncertainty before the real product is made. Modelling is making a design in 3D, either as a CAD model or a physical mock-up, to develop ideas and prototypes.",
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/modelling.webp",
+            "alt": "Modelling",
+            "credit": "--"
+          }
         },
         {
           "term": "Modelling materials",
