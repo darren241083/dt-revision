@@ -578,7 +578,12 @@
           "term": "Clear communication",
           "ask": "What could go wrong when lots of people work on one design?",
           "tags": [],
-          "text": "Different team members could end up working from conflicting information. Clear communication is reliable sharing of information across the team, backed by version control and clear responsibilities."
+          "text": "Different team members could end up working from conflicting information. Clear communication is reliable sharing of information across the team, backed by version control and clear responsibilities.",
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/clear-communication.webp",
+            "alt": "Clear communication",
+            "credit": "--"
+          }
         }
       ],
       "check": [
