@@ -330,7 +330,12 @@
           "term": "Against the specification",
           "ask": "How do you judge whether a finished product has met its targets?",
           "tags": [],
-          "text": "Compare the finished product in detail with each specification criterion. This works best when the criteria are measurable or testable. The findings then lead to suggestions for further improvements."
+          "text": "Compare the finished product in detail with each specification criterion. This works best when the criteria are measurable or testable. The findings then lead to suggestions for further improvements.",
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/against-the-specification.webp",
+            "alt": "Against the specification",
+            "credit": "--"
+          }
         },
         {
           "term": "Testing in use",
