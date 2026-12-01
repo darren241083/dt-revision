@@ -549,7 +549,12 @@
           "term": "Production design specialists",
           "ask": "Who decides how a product will be made and what tooling it needs?",
           "tags": [],
-          "text": "These decisions belong to production design specialists. Production design specialists are the team members who oversee manufacturing decisions and tooling."
+          "text": "These decisions belong to production design specialists. Production design specialists are the team members who oversee manufacturing decisions and tooling.",
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/production-design-specialists.webp",
+            "alt": "A specialist checking an open injection mould tool with a tablet beside the moulding machine.",
+            "credit": "AI-generated image"
+          }
         },
         {
           "term": "Fewer late problems",
