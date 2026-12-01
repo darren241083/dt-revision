@@ -157,7 +157,12 @@
           "term": "Recording models",
           "ask": "Why keep a record of a model once it's been made?",
           "tags": [],
-          "text": "A record keeps the lessons learned from each model, so they can guide the next stage. Photographs of models are kept with notes, and sketching on the photos is a useful way to show development ideas."
+          "text": "A record keeps the lessons learned from each model, so they can guide the next stage. Photographs of models are kept with notes, and sketching on the photos is a useful way to show development ideas.",
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/recording-models.webp",
+            "alt": "Recording models",
+            "credit": "--"
+          }
         },
         {
           "term": "Reducing uncertainty",
