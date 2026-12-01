@@ -297,7 +297,12 @@
           "term": "Early designs",
           "ask": "Who should see your first designs and CAD views, and why?",
           "tags": [],
-          "text": "The client or potential users should evaluate initial designs and 3D CAD views. Their responses show what to change, informing further development work."
+          "text": "The client or potential users should evaluate initial designs and 3D CAD views. Their responses show what to change, informing further development work.",
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/early-designs.webp",
+            "alt": "Early designs",
+            "credit": "--"
+          }
         },
         {
           "term": "Testing prototypes",
