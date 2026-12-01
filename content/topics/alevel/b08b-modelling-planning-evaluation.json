@@ -112,7 +112,12 @@
           "ask": "What cheap, easy-to-shape materials could a quick model be made from?",
           "tags": [],
           "text": "Models are often made from card, styrofoam, clay, wire, polymorph, corriflute or balsa. Polymorph softens in hot water, is shaped by hand and hardens as it cools. Styrofoam is very light and easy to shape.",
-          "imageOnReveal": true
+          "imageOnReveal": true,
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/modelling-materials.webp",
+            "alt": "Modelling materials on a workbench: card, a foam block, wire, clay, white granules and balsa strips.",
+            "credit": "AI-generated image"
+          }
         },
         {
           "term": "Sketch models",
