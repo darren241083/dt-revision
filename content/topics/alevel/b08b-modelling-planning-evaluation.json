@@ -168,7 +168,12 @@
           "term": "Reducing uncertainty",
           "ask": "How can different kinds of model answer different questions?",
           "tags": [],
-          "text": "Each kind of model checks something different: a card model tests volume and layout, foam tests form and a CAD assembly tests fit. A working prototype can test function. Together, models reduce uncertainty before the product is made."
+          "text": "Each kind of model checks something different: a card model tests volume and layout, foam tests form and a CAD assembly tests fit. A working prototype can test function. Together, models reduce uncertainty before the product is made.",
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/reducing-uncertainty.webp",
+            "alt": "Reducing uncertainty",
+            "credit": "--"
+          }
         }
       ],
       "check": [
