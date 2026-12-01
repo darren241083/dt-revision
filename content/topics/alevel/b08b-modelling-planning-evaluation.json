@@ -319,7 +319,12 @@
           "term": "Materials experiments",
           "ask": "How could you check a material or process will work for your prototype?",
           "tags": [],
-          "text": "Run materials and manufacturing experiments to check they suit the prototype. These experiments are part of ongoing evaluation, alongside testing models and prototypes with potential users."
+          "text": "Run materials and manufacturing experiments to check they suit the prototype. These experiments are part of ongoing evaluation, alongside testing models and prototypes with potential users.",
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/materials-experiments.webp",
+            "alt": "Materials experiments",
+            "credit": "--"
+          }
         },
         {
           "term": "Against the specification",
