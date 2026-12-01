@@ -201,8 +201,7 @@
           "image": {
             "file": "assets/img/alevel/b08b-modelling-planning-evaluation/critical-path-analysis-cpa.svg",
             "alt": "A network of numbered events joined by task arrows with durations; the longest chain, the critical path, is drawn thicker.",
-            "credit": "DT",
-            "unchecked": true
+            "credit": "DT"
           }
         },
         {
@@ -218,8 +217,7 @@
           "image": {
             "file": "assets/img/alevel/b08b-modelling-planning-evaluation/quality-control-feedback-loop.svg",
             "alt": "Flow chart: a blade is heat treated, then tested; a pass leads to dispatch and a fail loops back to heat treatment.",
-            "credit": "DT",
-            "unchecked": true
+            "credit": "DT"
           }
         },
         {
@@ -237,8 +235,7 @@
           "image": {
             "file": "assets/img/alevel/b08b-modelling-planning-evaluation/working-drawings.svg",
             "alt": "A dimensioned working drawing of a stepped block: front view and plan with measurements in millimetres and a title block.",
-            "credit": "DT",
-            "unchecked": true
+            "credit": "DT"
           }
         }
       ],
