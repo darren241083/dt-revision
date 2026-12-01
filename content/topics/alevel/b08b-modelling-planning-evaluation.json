@@ -480,7 +480,12 @@
           "term": "The client's demands",
           "ask": "What does a bespoke designer concentrate on most?",
           "tags": [],
-          "text": "Bespoke designers focus on understanding and meeting the individual client's demands, and on high standards of manufacture. Skilled labour, flexible equipment and adaptable processes help to achieve this."
+          "text": "Bespoke designers focus on understanding and meeting the individual client's demands, and on high standards of manufacture. Skilled labour, flexible equipment and adaptable processes help to achieve this.",
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/the-client-s-demands.webp",
+            "alt": "The client's demands",
+            "credit": "--"
+          }
         },
         {
           "term": "UCD standards",
