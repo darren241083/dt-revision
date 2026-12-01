@@ -124,7 +124,12 @@
           "ask": "How could you try out an idea in 3D in a few minutes?",
           "tags": [],
           "text": "Make a sketch model from paper and card. Sketch models are very quick models in paper and card, which are easily cut, folded and glued. A card model like this can test an idea's volume and layout.",
-          "imageOnReveal": true
+          "imageOnReveal": true,
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/sketch-models.webp",
+            "alt": "A quick card model of a desk organiser, with a craft knife, ruler and tape beside it.",
+            "credit": "AI-generated image"
+          }
         },
         {
           "term": "Scale models",
