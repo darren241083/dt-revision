@@ -521,7 +521,12 @@
           "term": "Collaborative working",
           "ask": "Why might a product need more than one person's knowledge?",
           "tags": [],
-          "text": "Design development is rarely done by one person, as a product needs many different kinds of expertise. Collaborative working is combining the expertise, skills and knowledge of the people who design and make a product."
+          "text": "Design development is rarely done by one person, as a product needs many different kinds of expertise. Collaborative working is combining the expertise, skills and knowledge of the people who design and make a product.",
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/collaborative-working.webp",
+            "alt": "Collaborative working",
+            "credit": "--"
+          }
         },
         {
           "term": "Specialist team members",
