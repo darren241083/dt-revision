@@ -615,7 +615,12 @@
           "ask": "Whose opinions help refine a prototype?",
           "tags": [],
           "text": "Focus groups and individuals give feedback that helps refine prototypes. Focus group feedback is the views from a moderated group discussion, which can reveal shared attitudes and disagreement. Group dynamics can sway answers, so treat it as qualitative evidence.",
-          "imageOnReveal": true
+          "imageOnReveal": true,
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/focus-group-feedback.webp",
+            "alt": "A small group at a workshop table handling a wooden prototype and writing notes.",
+            "credit": "AI-generated image"
+          }
         },
         {
           "term": "Production engineers",
