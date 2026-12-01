@@ -538,7 +538,12 @@
           "term": "External consultancies",
           "ask": "Where can a company get expert help it doesn't have in-house?",
           "tags": [],
-          "text": "It can bring in external consultancies. External consultancies are outside firms that give specialist help with product styling, ergonomics, marketing and material selection."
+          "text": "It can bring in external consultancies. External consultancies are outside firms that give specialist help with product styling, ergonomics, marketing and material selection.",
+          "image": {
+            "file": "assets/img/alevel/b08b-modelling-planning-evaluation/external-consultancies.webp",
+            "alt": "External consultancies",
+            "credit": "--"
+          }
         },
         {
           "term": "Production design specialists",
