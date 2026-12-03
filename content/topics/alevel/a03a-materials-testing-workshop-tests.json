@@ -358,8 +358,7 @@
           "image": {
             "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/cracks-on-the-outside.svg",
             "alt": "A metal strip bent to a right angle with cracks on the outer corner.",
-            "credit": "DT",
-            "unchecked": true
+            "credit": "DT"
           }
         },
         {
@@ -370,8 +369,7 @@
           "image": {
             "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/cracks-on-the-inside.svg",
             "alt": "A metal strip bent to a right angle with cracks on the inner corner.",
-            "credit": "DT",
-            "unchecked": true
+            "credit": "DT"
           }
         }
       ],
@@ -408,8 +406,7 @@
           "image": {
             "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/visual-inspection.webp",
             "alt": "Close-up of a heavily rusted steel surface with flaking orange and brown corrosion.",
-            "credit": "Laitr Keiows · CC BY-SA 3.0",
-            "unchecked": true
+            "credit": "Laitr Keiows · CC BY-SA 3.0"
           }
         }
       ],
