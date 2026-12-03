@@ -1,0 +1,986 @@
+{
+  "id": "a03a-materials-testing-workshop-tests",
+  "level": "alevel",
+  "title": "Materials testing and workshop tests",
+  "titleMark": "Materials testing",
+  "spec": [
+    "3.1.1"
+  ],
+  "section": "1",
+  "materials": [],
+  "book": {
+    "title": "My Revision Notes: AQA A Level Design and Technology: Product Design",
+    "pages": "6–7"
+  },
+  "audio": null,
+  "needs": [
+    "Explain why materials are tested.",
+    "Describe how to make a materials test fair.",
+    "Describe simple workshop tests for tensile strength, toughness, hardness, malleability and ductility.",
+    "Describe workshop tests for corrosion, electrical conductivity and thermal conductivity.",
+    "Explain how the results of each test are interpreted."
+  ],
+  "doNow": [
+    {
+      "q": "Give two things that must stay the same for a materials test to be fair.",
+      "a": "Any two: the size of material, the environmental conditions, the equipment and technique, the person taking the measurements.",
+      "from": "Pre-read p6"
+    },
+    {
+      "q": "What does a high resistance reading on a multimeter mean?",
+      "a": "The material has low electrical conductivity.",
+      "from": "Pre-read p7"
+    },
+    {
+      "q": "Which property lets a material be drawn out into a wire?",
+      "a": "Ductility.",
+      "from": "3.1.1"
+    },
+    {
+      "q": "Is low carbon steel a ferrous or a non-ferrous metal?",
+      "a": "Ferrous: it is mostly iron and carbon.",
+      "from": "3.1.1"
+    }
+  ],
+  "starter": {
+    "clues": [
+      "I'm a simple workshop test.",
+      "You need a hammer and a pointed tool.",
+      "The smaller the mark I leave, the harder the material."
+    ],
+    "answer": "Dot punch hardness test",
+    "options": [
+      "Dot punch hardness test",
+      "Bend test",
+      "Workshop toughness test",
+      "Workshop tensile test"
+    ]
+  },
+  "bigPicture": {
+    "question": "How can a workshop test show which material suits a product?",
+    "lenses": [
+      {
+        "icon": "scale",
+        "text": "Keeping tests fair"
+      },
+      {
+        "icon": "force",
+        "text": "Stretching and impact"
+      },
+      {
+        "icon": "target",
+        "text": "Dents and bends"
+      },
+      {
+        "icon": "sun",
+        "text": "Weather and corrosion"
+      },
+      {
+        "icon": "bolt",
+        "text": "Electricity and heat"
+      },
+      {
+        "icon": "eye",
+        "text": "Reading the results"
+      }
+    ]
+  },
+  "chunks": [
+    {
+      "id": "fair",
+      "label": "Materials testing",
+      "icon": "scale",
+      "pages": "6",
+      "summary": "Tests help pick the best material, but only if they are fair.",
+      "items": [
+        {
+          "term": "Materials testing",
+          "ask": "Two plastics look almost the same. How could you find out which suits your product better?",
+          "tags": [],
+          "text": "Test them both and compare the results. Materials testing is used to help select the most appropriate material for a product or application. A good conclusion links the property measured to what the product needs."
+        },
+        {
+          "term": "Fair test",
+          "ask": "You test a thick strip of one plastic and a thin strip of another. Can you trust which came out stronger?",
+          "tags": [],
+          "text": "No: the thicker strip has an advantage whatever the material. A fair test is one where the results are comparable because only the material changes. Use the same size of material for each test.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/fair-test.svg",
+            "alt": "Three equal-length strips of plastic, metal and wood hang from one bar, each with the same weight below.",
+            "credit": "DT",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "Controlled conditions",
+          "ask": "Apart from the size of the samples, what else could change a result if it wasn't kept the same?",
+          "tags": [],
+          "text": "The surroundings and the way the test is done. Controlled conditions means the same environmental conditions and the same testing equipment and technique every time, including the force applied and where it is applied."
+        },
+        {
+          "term": "One person measuring",
+          "ask": "Why might it matter who reads the ruler in a test?",
+          "tags": [],
+          "text": "Different people can read the same measurement differently. One person measuring means a single person takes all the test measurements, so they are read the same way. Repeating measurements helps spot unusual readings."
+        },
+        {
+          "term": "Describing a test",
+          "ask": "In an exam, what would a full answer about a materials test need to include?",
+          "tags": [],
+          "text": "Its purpose, a clearly labelled set-up, how it is kept fair and how the results are read. Describing a test means covering purpose, labels, fairness and results. When a workshop test is asked for, don't describe an industrial one."
+        }
+      ],
+      "check": [
+        {
+          "q": "Give two things that must stay the same for a materials test to be fair.",
+          "a": "Any two: the size of material, the environmental conditions, the equipment and technique (force and where it is applied), the person taking the measurements."
+        },
+        {
+          "q": "Why should one person take all the measurements in a test?",
+          "a": "So every reading is taken the same way and the results can be compared."
+        }
+      ]
+    },
+    {
+      "id": "tensile",
+      "label": "Workshop tensile test",
+      "icon": "force",
+      "pages": "6",
+      "summary": "Hang weights on a strip and measure how far it stretches.",
+      "items": [
+        {
+          "term": "Simple workshop tests",
+          "ask": "Without a specialist testing lab, how could you test materials in a school workshop?",
+          "tags": [],
+          "text": "Use simple workshop tests. Simple workshop tests are tests that use basic tools and equipment, like a vice, a hammer, a ruler and weights. Industrial tests, by contrast, use specialist machinery in a lab.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/simple-workshop-tests.webp",
+            "alt": "A school workbench with a vice, hammers and a mallet on it.",
+            "credit": "mikecogh · CC BY-SA 2.0",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "Workshop tensile test",
+          "ask": "How could you use weights and a ruler to compare how much two plastic strips stretch?",
+          "tags": [],
+          "text": "Clamp each strip at the top, hang a weight holder from the bottom, add weights and measure the extension against a ruler. A workshop tensile test is a way to compare tensile strength using basic equipment."
+        },
+        {
+          "term": "Prepared sample",
+          "ask": "Why might the strips be cut to a special shape before the test?",
+          "tags": [],
+          "text": "So each strip fails where it should, not at a clamp. A prepared sample is a test strip pre-shaped so it fails in the correct position. Polyethylene sheet cut from carrier bags can be used.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/prepared-sample.svg",
+            "alt": "A plastic test strip with wide ends and a narrower middle section.",
+            "credit": "DT",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "Deflection under load",
+          "ask": "Two strips carry the same weights. One stretches much less. What does that tell you?",
+          "tags": [],
+          "text": "It has more tensile strength. Deflection under load is how far the sample stretches as the weights are added. Less deflection under load means more tensile strength."
+        },
+        {
+          "term": "Necking",
+          "imageOnReveal": true,
+          "ask": "Just before a stretched plastic strip snaps, what might you see happen to it?",
+          "tags": [],
+          "text": "It gets narrower at one point. Necking is the thinning of the sample at the place where it is about to fail, as it extends under the load.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/necking.svg",
+            "alt": "A straight test strip beside the same strip after stretching, now narrowed in the middle.",
+            "credit": "DT",
+            "unchecked": true
+          }
+        }
+      ],
+      "diagram": {
+        "title": "Workshop tensile test",
+        "svg": "<svg viewBox=\"0 0 400 500\" xmlns=\"http://www.w3.org/2000/svg\"><rect class=\"f\" x=\"40\" y=\"470\" width=\"320\" height=\"16\" rx=\"3\"/><rect class=\"f\" x=\"50\" y=\"40\" width=\"16\" height=\"430\"/><rect class=\"f\" x=\"50\" y=\"40\" width=\"200\" height=\"14\"/><rect class=\"f\" x=\"170\" y=\"54\" width=\"60\" height=\"26\" rx=\"3\"/><circle class=\"d\" cx=\"180\" cy=\"67\" r=\"4\"/><circle class=\"d\" cx=\"220\" cy=\"67\" r=\"4\"/><path class=\"f\" d=\"M180 80H220V110Q210 115 210 125V185Q204 200 210 215V275Q210 285 220 290V318H180V290Q190 285 190 275V215Q196 200 190 185V125Q190 115 180 110Z\"/><rect class=\"f\" x=\"172\" y=\"316\" width=\"56\" height=\"24\" rx=\"3\"/><circle class=\"d\" cx=\"182\" cy=\"328\" r=\"4\"/><circle class=\"d\" cx=\"218\" cy=\"328\" r=\"4\"/><path class=\"d\" d=\"M200 340V382\"/><rect class=\"f\" x=\"168\" y=\"382\" width=\"64\" height=\"8\"/><rect class=\"f\" x=\"176\" y=\"390\" width=\"48\" height=\"18\"/><rect class=\"f\" x=\"176\" y=\"408\" width=\"48\" height=\"18\"/><rect class=\"f\" x=\"176\" y=\"426\" width=\"48\" height=\"18\"/><rect class=\"f\" x=\"252\" y=\"100\" width=\"24\" height=\"370\"/><path class=\"d\" d=\"M252 110h6M252 120h6M252 130h6M252 140h6M252 150h12M252 160h6M252 170h6M252 180h6M252 190h6M252 200h12M252 210h6M252 220h6M252 230h6M252 240h6M252 250h12M252 260h6M252 270h6M252 280h6M252 290h6M252 300h12M252 310h6M252 320h6M252 330h6M252 340h6M252 350h12M252 360h6M252 370h6M252 380h6M252 390h6M252 400h12M252 410h6M252 420h6M252 430h6M252 440h6M252 450h12M252 460h6\"/><path class=\"d\" stroke-dasharray=\"6 5\" d=\"M230 340H252\"/></svg>",
+        "parts": [
+          {
+            "x": 43.75,
+            "y": 13.4,
+            "lx": 27,
+            "ly": 20,
+            "name": "Clamp",
+            "text": "Holds the top of the sample firmly."
+          },
+          {
+            "x": 50,
+            "y": 30,
+            "lx": 27,
+            "ly": 34,
+            "name": "Prepared sample",
+            "text": "Pre-shaped strip, so it fails in the correct position."
+          },
+          {
+            "x": 51.25,
+            "y": 40,
+            "lx": 88,
+            "ly": 34,
+            "name": "Necking",
+            "text": "The sample thins here before it fails."
+          },
+          {
+            "x": 67.5,
+            "y": 50,
+            "lx": 88,
+            "ly": 50,
+            "name": "Ruler",
+            "text": "Measures how far the sample stretches."
+          },
+          {
+            "x": 43.75,
+            "y": 65.6,
+            "lx": 27,
+            "ly": 62,
+            "name": "Weight holder",
+            "text": "Clamped to the bottom of the sample to carry the weights."
+          },
+          {
+            "x": 61.25,
+            "y": 68,
+            "lx": 88,
+            "ly": 68,
+            "name": "Extension",
+            "text": "How far the bottom of the sample has moved down."
+          },
+          {
+            "x": 45,
+            "y": 83.4,
+            "lx": 27,
+            "ly": 84,
+            "name": "Weights",
+            "text": "Added to increase the load on the sample."
+          }
+        ]
+      },
+      "check": [
+        {
+          "q": "In a workshop tensile test, what does less deflection under load tell you?",
+          "a": "The material has more tensile strength."
+        },
+        {
+          "q": "Why are the samples for a workshop tensile test pre-shaped?",
+          "a": "So they fail in the correct position."
+        }
+      ]
+    },
+    {
+      "id": "toughhard",
+      "label": "Toughness and hardness",
+      "icon": "tool",
+      "pages": "6",
+      "summary": "A hammer blow tests toughness; a dot punch dent tests hardness.",
+      "items": [
+        {
+          "term": "Workshop toughness test",
+          "imageOnReveal": true,
+          "ask": "How could you find out whether a material snaps or bends when it's hit hard?",
+          "tags": [],
+          "text": "Hold a test piece upright in a vice and hit it with a hammer. A workshop toughness test is a way to compare how well materials absorb impact. Tough materials absorb the blow and bend; brittle materials break or shatter.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/workshop-toughness-test.svg",
+            "alt": "A metal bar held upright in a vice, with a hammer swinging to strike it.",
+            "credit": "DT",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "Safety spectacles",
+          "imageOnReveal": true,
+          "ask": "What could go wrong when you hit a test piece with a hammer?",
+          "tags": [],
+          "text": "Some materials may shatter and send pieces flying. Safety spectacles are eye protection, and they must be worn during the toughness test.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/safety-spectacles.webp",
+            "alt": "Three pairs of clear safety spectacles, one above the other.",
+            "credit": "DJSparky · CC BY-SA 4.0",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "Dot punch hardness test",
+          "ask": "How could a hammer and a pointed punch show which of two metals is harder?",
+          "tags": [],
+          "text": "Strike a dot punch into each sample with a hammer and compare the dents. A dot punch hardness test is a workshop test where force from a hammer drives a dot punch into the material, leaving an indent.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/dot-punch-hardness-test.svg",
+            "alt": "A dot punch held upright on a metal block, with a hammer above it.",
+            "credit": "DT",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "Indent size",
+          "ask": "Lead, copper and low carbon steel are each punched with the same force. Which gets the smallest dent?",
+          "tags": [],
+          "text": "Low carbon steel gets the smallest dent and lead the biggest, with copper between. Indent size is the result to compare, and the smaller the indent, the harder the material.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/indent-size.svg",
+            "alt": "Three metal squares with punch marks of large, medium and small size.",
+            "credit": "DT",
+            "unchecked": true
+          }
+        }
+      ],
+      "check": [
+        {
+          "q": "How does a brittle material behave in the workshop toughness test?",
+          "a": "It breaks or shatters instead of absorbing the impact."
+        },
+        {
+          "q": "After a dot punch test, how can you tell which material is hardest?",
+          "a": "It has the smallest indent."
+        }
+      ]
+    },
+    {
+      "id": "bend",
+      "label": "Malleability and ductility",
+      "icon": "refresh",
+      "pages": "6",
+      "summary": "Bend a test piece to 90 degrees and see where it cracks.",
+      "items": [
+        {
+          "term": "Bend test",
+          "ask": "How could bending a strip of metal in a vice tell you about the material?",
+          "tags": [],
+          "text": "Bending it shows whether it cracks, and where. A bend test is the workshop test for malleability and ductility, with the test piece held in a vice and bent to an angle of 90 degrees.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/bend-test.svg",
+            "alt": "A metal strip held in a vice with its top bent over to a right angle.",
+            "credit": "DT",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "Cracks on the outside",
+          "ask": "After bending, a strip has cracks along the outside of the bend. What property is it short of?",
+          "tags": [],
+          "text": "It lacks ductility. Cracks on the outside are a sign of a lack of ductility. Ductility is the ability to be drawn out under tension without cracking.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/cracks-on-the-outside.svg",
+            "alt": "A metal strip bent to a right angle with cracks on the outer corner.",
+            "credit": "DT",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "Cracks on the inside",
+          "ask": "Another strip cracks on the inside of the bend instead. What property is it short of?",
+          "tags": [],
+          "text": "It lacks malleability. Cracks on the inside are a sign of a lack of malleability. Malleability is the ability to be deformed by compression without cracking.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/cracks-on-the-inside.svg",
+            "alt": "A metal strip bent to a right angle with cracks on the inner corner.",
+            "credit": "DT",
+            "unchecked": true
+          }
+        }
+      ],
+      "check": [
+        {
+          "q": "In a bend test, where do cracks appear if a material lacks ductility?",
+          "a": "On the outside of the bend."
+        },
+        {
+          "q": "In a bend test, where do cracks appear if a material lacks malleability?",
+          "a": "On the inside of the bend."
+        }
+      ]
+    },
+    {
+      "id": "corrosion",
+      "label": "Corrosion testing",
+      "icon": "sun",
+      "pages": "7",
+      "summary": "Leave samples out in the weather, then look for corrosion.",
+      "items": [
+        {
+          "term": "Workshop corrosion test",
+          "imageOnReveal": true,
+          "ask": "How could you find out which metal stands up best to rain and weather?",
+          "tags": [],
+          "text": "Leave equal-sized samples outside, exposed to the weather, for a set length of time. A workshop corrosion test is a way to compare how well materials resist the effects of the weather."
+        },
+        {
+          "term": "Visual inspection",
+          "ask": "When the samples come back in, how do you judge which one did best?",
+          "tags": [],
+          "text": "Look closely at each one and compare the surfaces. Visual inspection is checking the samples by eye for surface corrosion. The sample with the least visible corrosion has resisted the weather best.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/visual-inspection.webp",
+            "alt": "Close-up of a heavily rusted steel surface with flaking orange and brown corrosion.",
+            "credit": "Laitr Keiows · CC BY-SA 3.0",
+            "unchecked": true
+          }
+        }
+      ],
+      "check": [
+        {
+          "q": "How long are the samples left out in a workshop corrosion test?",
+          "a": "For a set length of time, the same for every sample."
+        },
+        {
+          "q": "How are the samples judged at the end of a workshop corrosion test?",
+          "a": "By visual inspection for surface corrosion."
+        }
+      ]
+    },
+    {
+      "id": "conduct",
+      "label": "Conductivity tests",
+      "icon": "bolt",
+      "pages": "7",
+      "summary": "A multimeter for electricity; a Bunsen burner and thermometer for heat.",
+      "items": [
+        {
+          "term": "Electrical conductivity test",
+          "tags": [],
+          "text": "Using samples of the same dimensions:",
+          "steps": [
+            "Mark a set distance on each sample for the probes.",
+            "Place a multimeter probe on each mark.",
+            "Read the resistance on the multimeter.",
+            "Compare: the higher the resistance, the lower the conductivity."
+          ],
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/electrical-conductivity-test.svg",
+            "alt": "A multimeter with its two probes touching marks a set distance apart on a metal strip.",
+            "credit": "DT",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "High resistance",
+          "ask": "One sample gives a much higher multimeter reading than another. What does that tell you?",
+          "tags": [],
+          "text": "It conducts electricity less well. High resistance is a sign of low electrical conductivity: the higher the resistance, the lower the conductivity.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/high-resistance.webp",
+            "alt": "A digital multimeter with red and black probe leads, its screen showing a reading.",
+            "credit": "André Karwath aka Aka · CC BY-SA 2.5",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "Thermal conductivity test",
+          "tags": [],
+          "text": "Using samples of the same dimensions:",
+          "steps": [
+            "Place a thermometer a set distance from one end of the sample.",
+            "Light a Bunsen burner under the other end.",
+            "Time how long the thermometer takes to reach the set temperature.",
+            "Compare: the shorter the time, the higher the thermal conductivity."
+          ],
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/thermal-conductivity-test.svg",
+            "alt": "A metal bar on stands, heated at one end by a Bunsen burner, with a thermometer at the other end and a stopwatch above.",
+            "credit": "DT",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "Shorter heating time",
+          "ask": "Heat reaches the far end of one bar in 40 seconds and of another in 3 minutes. Which conducts heat better?",
+          "tags": [],
+          "text": "The 40-second bar conducts heat better. A shorter heating time is a sign of higher thermal conductivity: the sooner the far end reaches the set temperature, the better the material conducts heat."
+        }
+      ],
+      "check": [
+        {
+          "q": "What does a high resistance reading on the multimeter mean?",
+          "a": "The material has low electrical conductivity."
+        },
+        {
+          "q": "In a workshop thermal conductivity test, what does a shorter time to reach the set temperature mean?",
+          "a": "The material has higher thermal conductivity."
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    {
+      "term": "Materials testing",
+      "def": "Testing used to help select the most appropriate material for a product or application."
+    },
+    {
+      "term": "Fair test",
+      "def": "A test where only the material changes, so the results can be compared."
+    },
+    {
+      "term": "Simple workshop tests",
+      "def": "Tests that use basic tools and equipment."
+    },
+    {
+      "term": "Prepared sample",
+      "def": "A test strip pre-shaped so it fails in the correct position."
+    },
+    {
+      "term": "Deflection under load",
+      "def": "How far a sample stretches as weights are added; less means more tensile strength."
+    },
+    {
+      "term": "Necking",
+      "def": "The sample thinning where it is about to fail."
+    },
+    {
+      "term": "Workshop toughness test",
+      "def": "A test piece in a vice hit with a hammer: tough materials bend, brittle ones break or shatter."
+    },
+    {
+      "term": "Dot punch hardness test",
+      "def": "A hammer drives a dot punch into the material; the smaller the indent, the harder it is."
+    },
+    {
+      "term": "Bend test",
+      "def": "A test piece bent to 90 degrees to test malleability and ductility."
+    },
+    {
+      "term": "Cracks on the outside",
+      "def": "In a bend test, a sign of a lack of ductility."
+    },
+    {
+      "term": "Cracks on the inside",
+      "def": "In a bend test, a sign of a lack of malleability."
+    },
+    {
+      "term": "Workshop corrosion test",
+      "def": "Equal samples left outside for a set time, then inspected for surface corrosion."
+    },
+    {
+      "term": "Electrical conductivity test",
+      "def": "A multimeter measures resistance; the higher the resistance, the lower the conductivity."
+    },
+    {
+      "term": "Thermal conductivity test",
+      "def": "A Bunsen burner heats one end; the shorter the time for the far end to heat, the higher the conductivity."
+    }
+  ],
+  "apply": [
+    {
+      "q": "You need to compare how well three metals for a garden gate stand up to the weather.",
+      "tools": [
+        "Workshop corrosion test",
+        "Bend test",
+        "Dot punch hardness test",
+        "Electrical conductivity test"
+      ],
+      "tool": 0,
+      "reasons": [
+        "Equal samples left outside for a set time can be compared for surface corrosion",
+        "Bending to 90 degrees shows a lack of ductility or malleability",
+        "The smallest indent shows the hardest metal",
+        "The lowest resistance shows the best electrical conductor"
+      ],
+      "reason": 0
+    },
+    {
+      "q": "Sheet metal for a shelf bracket will be folded to 90 degrees when it is made. You need to check it won't crack.",
+      "tools": [
+        "Bend test",
+        "Workshop tensile test",
+        "Thermal conductivity test",
+        "Workshop corrosion test"
+      ],
+      "tool": 0,
+      "reasons": [
+        "It bends a test piece to 90 degrees, the same as the fold, and shows any cracking",
+        "Hanging weights shows how far the sheet stretches",
+        "The time taken to heat up shows how well it conducts heat",
+        "A set time outside shows how well it resists the weather"
+      ],
+      "reason": 0
+    },
+    {
+      "q": "A saucepan handle must keep heat away from the cook's hand. You are comparing two handle materials.",
+      "tools": [
+        "Thermal conductivity test",
+        "Electrical conductivity test",
+        "Dot punch hardness test",
+        "Workshop toughness test"
+      ],
+      "tool": 0,
+      "reasons": [
+        "The material that takes longest to reach the set temperature conducts heat least",
+        "The highest resistance shows the poorest electrical conductor",
+        "The biggest indent shows the softest material",
+        "The piece that bends instead of shattering is the toughest"
+      ],
+      "reason": 0
+    }
+  ],
+  "oddOne": {
+    "q": "Which is the odd one out?",
+    "items": [
+      {
+        "n": "Electrical conductivity test",
+        "why": "The only one that tests a physical property; the rest test mechanical properties."
+      },
+      {
+        "n": "Dot punch hardness test",
+        "why": "The only one judged by the size of a dent."
+      },
+      {
+        "n": "Workshop toughness test",
+        "why": "The only one that tests how well a material absorbs impact."
+      },
+      {
+        "n": "Bend test",
+        "why": "The only one that tests two properties at once: malleability and ductility."
+      }
+    ]
+  },
+  "order": {
+    "q": "Put the steps of the workshop thermal conductivity test in order.",
+    "steps": [
+      "Collect samples of the same dimensions",
+      "Place a thermometer a set distance from one end",
+      "Light a Bunsen burner under the other end",
+      "Time how long the thermometer takes to reach the set temperature",
+      "Compare: the shorter the time, the higher the conductivity"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "What is materials testing used for?",
+      "options": [
+        "To help select the most appropriate material for a product",
+        "To make a material stronger",
+        "To work out a material's price",
+        "To shape a material for manufacture"
+      ],
+      "answer": 0,
+      "why": "Testing gives results to compare when choosing a material for a product or application.",
+      "chunk": "fair"
+    },
+    {
+      "q": "For a fair test, each material sample should be a different size.",
+      "tf": false,
+      "why": "Use the same size of material for each test, so only the material changes.",
+      "chunk": "fair"
+    },
+    {
+      "q": "Which of these does NOT help make a materials test fair?",
+      "options": [
+        "A different person taking each measurement",
+        "Keeping the environmental conditions the same",
+        "Using the same equipment and technique",
+        "Applying the force in the same position"
+      ],
+      "answer": 0,
+      "why": "One person should take all the measurements so they are read the same way.",
+      "chunk": "fair"
+    },
+    {
+      "q": "When an exam question asks for a workshop test, describing an industrial test is fine.",
+      "tf": false,
+      "why": "Describe the kind of test asked for, and explain how its results are read.",
+      "chunk": "fair"
+    },
+    {
+      "q": "Simple workshop tests use basic tools and equipment.",
+      "tf": true,
+      "why": "That is what makes them workshop tests, not industrial tests in a lab.",
+      "chunk": "tensile"
+    },
+    {
+      "q": "In a workshop tensile test, what does less deflection under load show?",
+      "options": [
+        "More tensile strength",
+        "Less tensile strength",
+        "More toughness",
+        "Less hardness"
+      ],
+      "answer": 0,
+      "why": "A strip that stretches less under the same load is stronger in tension.",
+      "chunk": "tensile"
+    },
+    {
+      "q": "Why are workshop tensile test samples pre-shaped?",
+      "options": [
+        "So they fail in the correct position",
+        "So they stretch further",
+        "So they weigh less",
+        "So they don't need clamping"
+      ],
+      "answer": 0,
+      "why": "The shaping makes the strip fail in the middle, not at a clamp.",
+      "chunk": "tensile"
+    },
+    {
+      "q": "What is the thinning of a tensile sample where it is about to fail called?",
+      "options": [
+        "Necking",
+        "Deflection",
+        "Indenting",
+        "Corrosion"
+      ],
+      "answer": 0,
+      "why": "Necking happens as the sample extends, just before it fails.",
+      "chunk": "tensile"
+    },
+    {
+      "q": "In the workshop toughness test, how does a brittle material behave when it is hit?",
+      "options": [
+        "It breaks or shatters",
+        "It absorbs the impact and bends",
+        "It leaves a small indent",
+        "It conducts the energy away"
+      ],
+      "answer": 0,
+      "why": "Tough materials absorb the impact; brittle ones break or shatter.",
+      "chunk": "toughhard"
+    },
+    {
+      "q": "What must be worn during the workshop toughness test?",
+      "options": [
+        "Safety spectacles",
+        "Ear defenders",
+        "A dust mask",
+        "Heat-proof gloves"
+      ],
+      "answer": 0,
+      "why": "Some materials may shatter when hit.",
+      "chunk": "toughhard"
+    },
+    {
+      "q": "Lead, copper and low carbon steel are dot punched with the same force. Which gets the smallest indent?",
+      "options": [
+        "Low carbon steel",
+        "Lead",
+        "Copper",
+        "They are all the same"
+      ],
+      "answer": 0,
+      "why": "The smaller the indent, the harder the material; lead gets the biggest.",
+      "chunk": "toughhard"
+    },
+    {
+      "q": "In the dot punch test, a bigger indent means a harder material.",
+      "tf": false,
+      "why": "The smaller the indent, the harder the material.",
+      "chunk": "toughhard"
+    },
+    {
+      "q": "In the workshop bend test, the test piece is bent to what angle?",
+      "options": [
+        "90 degrees",
+        "45 degrees",
+        "180 degrees",
+        "30 degrees"
+      ],
+      "answer": 0,
+      "why": "It is bent to 90 degrees, then checked for cracks.",
+      "chunk": "bend"
+    },
+    {
+      "q": "Cracks on the outside of a bend show a lack of…",
+      "options": [
+        "Ductility",
+        "Malleability",
+        "Hardness",
+        "Conductivity"
+      ],
+      "answer": 0,
+      "why": "Outside cracks: ductility. Inside cracks: malleability.",
+      "chunk": "bend"
+    },
+    {
+      "q": "Cracks on the inside of a bend show a lack of…",
+      "options": [
+        "Malleability",
+        "Ductility",
+        "Toughness",
+        "Tensile strength"
+      ],
+      "answer": 0,
+      "why": "Inside cracks: malleability. Outside cracks: ductility.",
+      "chunk": "bend"
+    },
+    {
+      "q": "Where are the samples left in a workshop corrosion test?",
+      "options": [
+        "Outside, exposed to the weather",
+        "In a vice",
+        "Over a Bunsen burner",
+        "In a sealed box"
+      ],
+      "answer": 0,
+      "why": "Equal samples are left outside for a set length of time.",
+      "chunk": "corrosion"
+    },
+    {
+      "q": "Workshop corrosion samples are checked by visual inspection for surface corrosion.",
+      "tf": true,
+      "why": "After the set time, each surface is inspected by eye.",
+      "chunk": "corrosion"
+    },
+    {
+      "q": "Which instrument measures resistance in the workshop electrical conductivity test?",
+      "options": [
+        "Multimeter",
+        "Thermometer",
+        "Ruler",
+        "Dot punch"
+      ],
+      "answer": 0,
+      "why": "A multimeter probe goes on each mark and the resistance is read.",
+      "chunk": "conduct"
+    },
+    {
+      "q": "The higher the resistance, the higher the electrical conductivity.",
+      "tf": false,
+      "why": "The higher the resistance, the lower the conductivity.",
+      "chunk": "conduct"
+    },
+    {
+      "q": "In the workshop thermal conductivity test, what heats one end of the sample?",
+      "options": [
+        "A Bunsen burner",
+        "A soldering iron",
+        "A hot air gun",
+        "An oven"
+      ],
+      "answer": 0,
+      "why": "A Bunsen burner heats one end; a thermometer sits a set distance from the other.",
+      "chunk": "conduct"
+    },
+    {
+      "q": "Sample A reaches the set temperature in 30 seconds and sample B in 90 seconds. Which has the higher thermal conductivity?",
+      "options": [
+        "Sample A",
+        "Sample B",
+        "Both the same",
+        "You can't tell without a multimeter"
+      ],
+      "answer": 0,
+      "why": "The shorter the time, the higher the thermal conductivity.",
+      "chunk": "conduct"
+    },
+    {
+      "q": "For both workshop conductivity tests, the samples should have the same dimensions.",
+      "tf": true,
+      "why": "Same-size samples keep the test fair, so only the material changes.",
+      "chunk": "conduct"
+    }
+  ],
+  "written": [
+    {
+      "type": "describe",
+      "marks": 4,
+      "q": "Describe a simple workshop test to compare the toughness of two materials, including how the results are interpreted.",
+      "points": [
+        "Hold a test piece of each material upright in a vice.",
+        "Hit each test piece with a hammer.",
+        "Use the same size of test piece and the same hammer blow for each, to keep it fair.",
+        "A tough material absorbs the impact and bends.",
+        "A brittle material breaks or shatters.",
+        "Safety spectacles must be worn, as some materials may shatter."
+      ],
+      "model": "Hold a test piece of each material, the same size, upright in a vice and hit each with a hammer in the same way. A tough material absorbs the impact and bends, while a brittle material breaks or shatters. Safety spectacles must be worn, as some materials may shatter.",
+      "note": "1 mark per point, up to 4."
+    },
+    {
+      "type": "explain",
+      "marks": 3,
+      "q": "Explain why a materials test must be fair, and give two ways to make it fair.",
+      "points": [
+        "So the results are comparable: only the material changes, so differences come from the material.",
+        "Use the same size of material for each test.",
+        "Keep the environmental conditions the same.",
+        "Use the same equipment and technique, including the force and where it is applied.",
+        "Have one person take all the measurements."
+      ],
+      "model": "A test must be fair so the results can be compared: if only the material changes, any difference in the results comes from the material. To make it fair, use the same size of material for each test and the same equipment and technique, including the force and where it is applied.",
+      "note": "1 mark for why, plus 1 mark per way, up to 2."
+    },
+    {
+      "type": "describe",
+      "marks": 4,
+      "q": "Describe how a simple workshop test can compare the electrical conductivity of two metal samples.",
+      "points": [
+        "Use samples of the same dimensions.",
+        "Mark a set distance on each sample.",
+        "Place a multimeter probe on each mark.",
+        "Measure the resistance on the multimeter.",
+        "The higher the resistance, the lower the conductivity."
+      ],
+      "model": "Collect samples of the same dimensions and mark a set distance on each one. Place a multimeter probe on each mark and measure the resistance. The sample with the higher resistance has the lower conductivity.",
+      "note": "1 mark per point, up to 4."
+    },
+    {
+      "type": "compare",
+      "marks": 4,
+      "q": "Compare how a workshop bend test shows a lack of ductility with how it shows a lack of malleability.",
+      "points": [
+        "Both use the same test: the piece is held in a vice and bent to 90 degrees.",
+        "A lack of ductility shows as cracks on the outside of the bend.",
+        "A lack of malleability shows as cracks on the inside of the bend.",
+        "Ductility is the ability to be drawn out under tension without cracking.",
+        "Malleability is the ability to be deformed by compression without cracking."
+      ],
+      "model": "Both are shown by the same test, with the piece held in a vice and bent to 90 degrees. A lack of ductility, the ability to be drawn out under tension without cracking, shows as cracks on the outside of the bend. A lack of malleability, the ability to be deformed by compression without cracking, shows as cracks on the inside.",
+      "note": "1 mark per point, up to 4."
+    },
+    {
+      "type": "explain",
+      "marks": 2,
+      "q": "Explain how the results of a workshop thermal conductivity test are interpreted.",
+      "points": [
+        "The time taken for the thermometer at the far end to reach the set temperature is recorded.",
+        "The shorter the time, the higher the thermal conductivity."
+      ],
+      "model": "The time it takes for the far end of the sample to reach the set temperature is recorded. The shorter the time, the higher the material's thermal conductivity.",
+      "note": "1 mark per point."
+    },
+    {
+      "type": "evaluate",
+      "marks": 6,
+      "q": "A designer uses a simple workshop corrosion test to choose a metal for a garden gate. Evaluate this test.",
+      "points": [
+        "It uses basic equipment, so it is simple to carry out.",
+        "Samples are exposed to real weather, the conditions the gate will face.",
+        "Equal-sized samples left for the same set time give a fair comparison.",
+        "Results are judged only by eye (visual inspection), so they are not measured.",
+        "A test for a set length of time may not show long-term weathering over the gate's life.",
+        "Justified conclusion: useful for comparing metals for the gate, but the results are a guide, not exact values."
+      ],
+      "model": "The test is simple to carry out with basic equipment, and the samples face real weather, the same conditions as the gate. Using equal-sized samples for the same set time makes the comparison fair. However, the results are judged only by visual inspection, so nothing is measured, and a test lasting a set time may not show long-term weathering over the gate's life. Overall it is a useful way to compare metals for the gate, but its results are a guide rather than exact values.",
+      "note": "Tick the points made, then use the levels under the model answer to decide the mark.",
+      "levels": [
+        {
+          "level": 3,
+          "marks": "5–6",
+          "text": "Detailed, balanced points on both sides, with a justified conclusion."
+        },
+        {
+          "level": 2,
+          "marks": "3–4",
+          "text": "Some points, mostly on one side, or a conclusion that isn't justified."
+        },
+        {
+          "level": 1,
+          "marks": "1–2",
+          "text": "Simple points, with no conclusion."
+        }
+      ]
+    }
+  ],
+  "related": [
+    {
+      "id": "a01-materials-their-applications",
+      "spec": "3.1.1"
+    },
+    {
+      "id": "a02-classification-of-materials",
+      "spec": "3.1.1"
+    }
+  ]
+}

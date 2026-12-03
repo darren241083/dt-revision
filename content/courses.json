@@ -61,7 +61,8 @@
       "topics": [
         { "id": "a01-materials-their-applications", "code": "A01", "title": "Materials and their applications", "spec": ["3.1.1"], "section": "1", "pages": "1–2", "built": true },
         { "id": "a02-classification-of-materials", "code": "A02", "title": "Classification of materials", "spec": ["3.1.1"], "section": "1", "pages": "3–5", "built": true },
-        { "id": "a03-investigating-testing-materials", "code": "A03", "title": "Investigating and testing materials", "spec": ["3.1.1"], "section": "1", "pages": "6–9", "built": false },
+        { "id": "a03a-materials-testing-workshop-tests", "code": "A03a", "title": "Materials testing and workshop tests", "spec": ["3.1.1"], "section": "1", "pages": "6–7", "built": true },
+        { "id": "a03b-industrial-tests", "code": "A03b", "title": "Industrial tests", "spec": ["3.1.1"], "section": "1", "pages": "7–9", "built": false },
         { "id": "a04-papers-boards-polymer-sheet-film", "code": "A04", "title": "Papers, boards, polymer sheet and film", "spec": ["3.1.2"], "section": "1", "pages": "10–13", "built": false },
         { "id": "a05-woods", "code": "A05", "title": "Woods", "spec": ["3.1.2"], "section": "1", "pages": "14–17", "built": false },
         { "id": "a06-metals", "code": "A06", "title": "Metals", "spec": ["3.1.2"], "section": "1", "pages": "18–20", "built": false },
@@ -133,12 +134,12 @@
       "name": "Year 12",
       "level": "alevel",
       "taught": [],
-      "comingUp": { "topic": "a01-materials-their-applications" }
+      "comingUp": { "topic": "a03a-materials-testing-workshop-tests" }
     },
     "y13": {
       "name": "Year 13",
       "level": "alevel",
-      "taught": ["a01-materials-their-applications", "a02-classification-of-materials", "a03-investigating-testing-materials", "a04-papers-boards-polymer-sheet-film", "a05-woods", "a06-metals", "a07-polymers", "a08-biodegradable-polymers-composites", "a09-smart-modern-materials", "a10-enhancement-of-materials", "a11-paper-board-forming-processes", "a12-polymer-processes", "a13-metal-processes-1", "a14-metal-processes-2-addition-fabrication", "a15-metal-processes-3-fasteners-joining-wasting", "a16-wood-processes", "a17-adhesives-fixings-jigs-fixtures", "a18-finishes-1-paper-board-polymers", "a19-finishes-2-metals", "a20-finishes-3-wood", "a21-scales-of-production", "a22-efficient-use-of-materials", "a23-computer-systems-sub-assembly", "a24-cad-cam-virtual-modelling", "a25-rapid-prototyping-edi-ppc", "a26-product-development-improvement", "a27-product-development-inclusive-design", "a28-safe-working-practices", "a29-safety-in-products-services", "a30-intellectual-property", "a31-registered-designs-trademarks-open-design", "a32-design-for-manufacturing-maintenance-repair-disposal", "a33-feasibility-studies", "a34-enterprise-marketing", "a35-design-communication", "a36-modern-manufacturing-systems", "b01-design-methods-processes", "b02-design-influences-styles-movements", "b03-designers-their-work", "b04-socio-economic-influences", "b05-major-developments-in-technology", "b06a-sustainable-materials-ethical-production", "b06b-cultural-inclusive-social-design", "b07-product-life-cycle", "b08a-design-brief-research-ideas"],
+      "taught": ["a01-materials-their-applications", "a02-classification-of-materials", "a03a-materials-testing-workshop-tests", "a03b-industrial-tests", "a04-papers-boards-polymer-sheet-film", "a05-woods", "a06-metals", "a07-polymers", "a08-biodegradable-polymers-composites", "a09-smart-modern-materials", "a10-enhancement-of-materials", "a11-paper-board-forming-processes", "a12-polymer-processes", "a13-metal-processes-1", "a14-metal-processes-2-addition-fabrication", "a15-metal-processes-3-fasteners-joining-wasting", "a16-wood-processes", "a17-adhesives-fixings-jigs-fixtures", "a18-finishes-1-paper-board-polymers", "a19-finishes-2-metals", "a20-finishes-3-wood", "a21-scales-of-production", "a22-efficient-use-of-materials", "a23-computer-systems-sub-assembly", "a24-cad-cam-virtual-modelling", "a25-rapid-prototyping-edi-ppc", "a26-product-development-improvement", "a27-product-development-inclusive-design", "a28-safe-working-practices", "a29-safety-in-products-services", "a30-intellectual-property", "a31-registered-designs-trademarks-open-design", "a32-design-for-manufacturing-maintenance-repair-disposal", "a33-feasibility-studies", "a34-enterprise-marketing", "a35-design-communication", "a36-modern-manufacturing-systems", "b01-design-methods-processes", "b02-design-influences-styles-movements", "b03-designers-their-work", "b04-socio-economic-influences", "b05-major-developments-in-technology", "b06a-sustainable-materials-ethical-production", "b06b-cultural-inclusive-social-design", "b07-product-life-cycle", "b08a-design-brief-research-ideas"],
       "comingUp": { "topic": "b08b-modelling-planning-evaluation" }
     }
   }
