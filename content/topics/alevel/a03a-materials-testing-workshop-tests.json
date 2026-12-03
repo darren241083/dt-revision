@@ -120,7 +120,12 @@
           "term": "One person measuring",
           "ask": "Why might it matter who reads the ruler in a test?",
           "tags": [],
-          "text": "Different people can read the same measurement differently. One person measuring means a single person takes all the test measurements, so they are read the same way. Repeating measurements helps spot unusual readings."
+          "text": "Different people can read the same measurement differently. One person measuring means a single person takes all the test measurements, so they are read the same way. Repeating measurements helps spot unusual readings.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/one-person-measuring.webp",
+            "alt": "An adult's hands lining up a plastic strip against a steel rule on a workbench.",
+            "credit": "AI-generated image"
+          }
         },
         {
           "term": "Describing a test",
