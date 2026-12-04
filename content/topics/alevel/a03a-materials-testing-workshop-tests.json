@@ -416,7 +416,12 @@
           "imageOnReveal": true,
           "ask": "How could you find out which metal stands up best to rain and weather?",
           "tags": [],
-          "text": "Leave equal-sized samples outside, exposed to the weather, for a set length of time. A workshop corrosion test is a way to compare how well materials resist the effects of the weather."
+          "text": "Leave equal-sized samples outside, exposed to the weather, for a set length of time. A workshop corrosion test is a way to compare how well materials resist the effects of the weather.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/workshop-corrosion-test.webp",
+            "alt": "Metal sample strips on a wooden rack outdoors in the rain, some rusting more than others.",
+            "credit": "AI-generated image"
+          }
         },
         {
           "term": "Visual inspection",
