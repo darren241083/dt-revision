@@ -119,7 +119,12 @@
           "term": "Controlled conditions",
           "ask": "Apart from the size of the samples, what else could change a result if it wasn't kept the same?",
           "tags": [],
-          "text": "The surroundings and the way the test is done. Controlled conditions means the same environmental conditions and the same testing equipment and technique every time, including the force applied and where it is applied."
+          "text": "The surroundings and the way the test is done. Controlled conditions means the same environmental conditions and the same testing equipment and technique every time, including the force applied and where it is applied.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/controlled-conditions.webp",
+            "alt": "Controlled conditions",
+            "credit": "--"
+          }
         },
         {
           "term": "One person measuring",
