@@ -194,7 +194,12 @@
           "term": "Deflection under load",
           "ask": "Two strips carry the same weights. One stretches much less. What does that tell you?",
           "tags": [],
-          "text": "It has more tensile strength. Deflection under load is how far the sample stretches as the weights are added. Less deflection under load means more tensile strength."
+          "text": "It has more tensile strength. Deflection under load is how far the sample stretches as the weights are added. Less deflection under load means more tensile strength.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/deflection-under-load.webp",
+            "alt": "Deflection under load",
+            "credit": "--"
+          }
         },
         {
           "term": "Necking",
