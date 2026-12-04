@@ -122,7 +122,12 @@
           "term": "People, tools and machines",
           "ask": "What has to come together for a factory to work efficiently?",
           "tags": [],
-          "text": "Skilled people, tools, robots and machines combined for efficient output."
+          "text": "Skilled people, tools, robots and machines combined for efficient output.",
+          "image": {
+            "file": "assets/img/gcse/g01-new-technologies-industry-enterprise/people-tools-and-machines.webp",
+            "alt": "A worker in ear defenders operating a milling machine in a workshop.",
+            "credit": "AI-generated image"
+          }
         },
         {
           "term": "Consumer demand",
