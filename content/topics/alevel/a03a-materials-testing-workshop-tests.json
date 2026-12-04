@@ -500,7 +500,12 @@
           "term": "Shorter heating time",
           "ask": "Heat reaches the far end of one bar in 40 seconds and of another in 3 minutes. Which conducts heat better?",
           "tags": [],
-          "text": "The 40-second bar conducts heat better. A shorter heating time is a sign of higher thermal conductivity: the sooner the far end reaches the set temperature, the better the material conducts heat."
+          "text": "The 40-second bar conducts heat better. A shorter heating time is a sign of higher thermal conductivity: the sooner the far end reaches the set temperature, the better the material conducts heat.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/shorter-heating-time.webp",
+            "alt": "Shorter heating time",
+            "credit": "--"
+          }
         }
       ],
       "check": [
