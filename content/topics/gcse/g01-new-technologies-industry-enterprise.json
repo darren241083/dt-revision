@@ -150,7 +150,12 @@
           "term": "Continuous improvement",
           "ask": "How could a factory get a little more efficient every year without one big change?",
           "tags": [],
-          "text": "Small, regular process changes that raise efficiency and cut energy use and harm."
+          "text": "Small, regular process changes that raise efficiency and cut energy use and harm.",
+          "image": {
+            "file": "assets/img/gcse/g01-new-technologies-industry-enterprise/continuous-improvement.webp",
+            "alt": "Continuous improvement",
+            "credit": "--"
+          }
         }
       ],
       "check": [
