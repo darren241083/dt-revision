@@ -97,7 +97,12 @@
           "term": "Materials testing",
           "ask": "Two plastics look almost the same. How could you find out which suits your product better?",
           "tags": [],
-          "text": "Test them both and compare the results. Materials testing is used to help select the most appropriate material for a product or application. A good conclusion links the property measured to what the product needs."
+          "text": "Test them both and compare the results. Materials testing is used to help select the most appropriate material for a product or application. A good conclusion links the property measured to what the product needs.",
+          "image": {
+            "file": "assets/img/alevel/a03a-materials-testing-workshop-tests/materials-testing.webp",
+            "alt": "Materials testing",
+            "credit": "--"
+          }
         },
         {
           "term": "Fair test",
