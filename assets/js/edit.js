@@ -722,11 +722,37 @@ async function yearsDialog() {
     courses = JSON.parse(await readText("site/content/courses.json"));
   } catch (e) { fill(body, h("p", { class: "dlg-status bad" }, problem(e))); return; }
 
+  // Open / lock: on a topic page each year group of its level gets a Locked | Open switch for
+  // this topic (other year groups get none); elsewhere the switch is for the year's This lesson pick. Choosing a This lesson
+  // topic locks it for that year (the teacher opens it once taught); Taught leaves the lock alone.
+  const here = ctx?.topic?.();
   const forms = Object.entries(courses.years).map(([y, yr]) => {
     const course = courses.levels[yr.level];
     const pick = h("select", {}, h("option", { value: "" }, "— none —"),
       course.topics.map((tp) => h("option", { value: tp.id }, `${tp.code} ${tp.title}`)));
     pick.value = yr.comingUp?.topic || "";
+    const locked = new Set(yr.locked || []);
+    const onPage = here && yr.level === ctx.level;
+    const target = () => (here ? (onPage ? here.id : "") : pick.value);
+    const lockBtn = h("button", { type: "button" }, icon("lock"), "Locked");
+    const openBtn = h("button", { type: "button" }, "Open");
+    const lockName = h("span", { class: "lock-name" });
+    const lockRow = h("div", { class: "year-lock" },
+      h("span", { class: "year-lock-label" }, onPage ? "This topic" : "This lesson", lockName),
+      h("div", { class: "lock-switch", role: "group", "aria-label": `Open or locked for ${yr.name}` }, lockBtn, openBtn));
+    const drawLock = () => {
+      const id = target();
+      lockRow.hidden = !id;
+      if (!id) return;
+      const tp = course.topics.find((x) => x.id === id);
+      lockName.textContent = tp ? `${tp.code} ${tp.title}` : id;
+      lockBtn.setAttribute("aria-pressed", String(locked.has(id)));
+      openBtn.setAttribute("aria-pressed", String(!locked.has(id)));
+    };
+    lockBtn.addEventListener("click", () => { locked.add(target()); drawLock(); });
+    openBtn.addEventListener("click", () => { locked.delete(target()); drawLock(); });
+    pick.addEventListener("change", () => { if (pick.value) locked.add(pick.value); drawLock(); });
+    drawLock();
     const taught = new Set(yr.taught);
     const count = h("span", {});
     const boxes = course.topics.map((tp) => {
@@ -739,10 +765,12 @@ async function yearsDialog() {
     const el = h("fieldset", { class: "year" },
       h("legend", {}, `${yr.name} · ${course.short}`),
       h("div", { class: "year-row" }, field("This lesson", pick)),
+      lockRow,
       h("details", {}, h("summary", {}, "Taught ", count), h("div", { class: "year-topics" }, boxes)));
     return { y, el, read: () => ({
       taught: course.topics.map((tp) => tp.id).filter((tid) => taught.has(tid)),
-      comingUp: pick.value ? { topic: pick.value } : null
+      comingUp: pick.value ? { topic: pick.value } : null,
+      locked: course.topics.map((tp) => tp.id).filter((tid) => locked.has(tid))
     }) };
   });
   fill(body, forms.map((f) => f.el));
@@ -753,7 +781,10 @@ async function yearsDialog() {
     say(msg, "Saving…");
     try {
       const fresh = JSON.parse(await readText("site/content/courses.json"));
-      forms.forEach((f) => Object.assign(fresh.years[f.y], f.read()));
+      forms.forEach((f) => {
+        const yr = Object.assign(fresh.years[f.y], f.read());
+        if (!yr.locked.length) delete yr.locked;
+      });
       await commit([{ path: "site/content/courses.json", text: formatCourses(fresh) }], "Year groups update");
       say(msg, "Saved. Live in about a minute.", "good");
       ctx?.savedCourses?.(fresh);

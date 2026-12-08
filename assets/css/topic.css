@@ -247,3 +247,23 @@ html.teach .rail { width: 240px; padding: 28px 18px; }
 .chunk-parts-sep { color: var(--dot-grey); }
 .part-strip { display: none; margin: -8px 0 0; }
 @media (max-width: 767px) { .part-strip { display: flex; } }
+
+/* ---------- Open / lock (lesson format v2) ---------- */
+/* Locked: the padlock notice under the title, and the Before the lesson card as three steps. */
+.lock-card { display: flex; align-items: center; gap: 16px; padding: 22px 24px; }
+.lock-card p { margin: 0; color: var(--ink); font-size: 1.25rem; font-weight: 700; }
+.lock-icon { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--seg); color: var(--ink); }
+.lock-icon .ico { width: 26px; height: 26px; }
+.pr-steps { display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.pr-steps > li { display: flex; gap: 14px; }
+.pr-steps > li + li { padding-top: 18px; border-top: 1px solid var(--rule); }
+.pr-n { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--teal); color: #FFFFFF; font-weight: 800; }
+.pr-step { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; flex: 1; min-width: 0; padding-top: 4px; }
+.pr-step h3 { margin: 0; color: var(--ink); font-size: 1.125rem; font-weight: 800; }
+.pr-step .book { align-self: stretch; }
+.pr-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; align-self: stretch; }
+.pr-choice .tabpanel { align-self: stretch; }
+.pr-meta { margin: 0; color: var(--body); font-size: .9375rem; }
+.pr-meta .pr-sides { font-size: .8125rem; }
+.pr-printq { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 0 16px; }
+.pr-printq .ico { width: 20px; height: 20px; }

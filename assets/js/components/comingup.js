@@ -2,11 +2,12 @@
 // Listen (audio) for before the lesson.
 
 import { h, icon } from "../dom.js";
-import { topicHref, mmss, yearShort } from "../data.js";
+import { isV2, topicHref, mmss, yearShort } from "../data.js";
 
 // y: year id. year: courses.years[y]. course: courses.levels[year.level].
-// topic: the loaded topic JSON when the page is built, else null.
-export function comingUpCard({ y, year, course, topic, headingLevel = "h2" }) {
+// topic: the loaded topic JSON when the page is built, else null. locked: the page is Locked for
+// this year (then a Print link joins Read and Listen).
+export function comingUpCard({ y, year, course, topic, locked = false, headingLevel = "h2" }) {
   const entry = year.comingUp && course.topics.find((t) => t.id === year.comingUp.topic);
   const head = h("div", { class: "coming-head" },
     h("span", { class: "label coming-kicker" }, `This lesson · ${yearShort(y)}`));
@@ -31,5 +32,7 @@ export function comingUpCard({ y, year, course, topic, headingLevel = "h2" }) {
     h("span", { class: "coming-spec" }, `${entry.code} · ${entry.spec.join(" · ")}`),
     h("div", { class: "coming-pre" },
       h("span", { class: "label" }, listen ? "Before the lesson · pick one" : "Before the lesson"),
-      h("div", { class: "tiles" + (listen ? " two" : "") }, read, listen)));
+      h("div", { class: "tiles" + (listen ? " two" : "") }, read, listen),
+      locked && href && h("a", { class: "coming-print", href: topicHref(entry.id, y, "#print") }, icon("print"),
+        topic && isV2(topic) ? "Print question sheet" : "Print lesson notes sheet")));
 }

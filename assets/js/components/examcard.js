@@ -17,6 +17,22 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const metaLine = (q) => [q.series, q.paper && `Paper ${q.paper}`, q.question && `Question ${q.question}`,
   q.marks && plural(q.marks, "mark")].filter(Boolean).join(" · ");
 
+// The exam reference as plain lines, for the question sheet: one per reference for a list, and
+// nothing when there is no reference (the sheet then prints the site-written question).
+export function examRefLines(T, booklets) {
+  const kind = examKind(T.exam);
+  const books = booklets?.[T.level] || {};
+  const title = (id) => books[id]?.title || `Booklet ${id}`;
+  if (kind === "question") return [`${title(T.exam.booklet)} · Page ${T.exam.page} · ${metaLine(T.exam)}`];
+  if (kind === "section") {
+    const s = T.exam;
+    const pages = s.pageTo && s.pageTo !== s.pageFrom ? `Pages ${s.pageFrom}–${s.pageTo}` : `Page ${s.pageFrom}`;
+    return [[title(s.booklet), s.topic, pages, s.questions && plural(s.questions, "question")].filter(Boolean).join(" · ")];
+  }
+  if (kind === "list") return T.exam.slice(0, 4).map((q) => `${title(q.booklet)} · Page ${q.page} · ${metaLine(q)}`);
+  return [];
+}
+
 export function examStage(T, booklets) {
   const kind = examKind(T.exam);
   if (!kind) {

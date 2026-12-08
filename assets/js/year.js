@@ -6,7 +6,7 @@
 
 import { h, icon, fill } from "./dom.js";
 import * as store from "./store.js";
-import { loadCourses, loadTopics, statusFor, STATUS_TEXT, topicHref, YEAR_IDS, yearShort } from "./data.js";
+import { isLocked, isV2, loadCourses, loadTopics, statusFor, STATUS_TEXT, topicHref, YEAR_IDS, yearShort } from "./data.js";
 import { siteBar } from "./nav.js";
 import { comingUpCard } from "./components/comingup.js";
 import { quiz } from "./components/quiz.js";
@@ -22,8 +22,17 @@ const viewFor = () => (location.hash === "#mixed" ? "mixed" : "list");
 
 /* ---------- Topic list ---------- */
 
+// The print link's name: the question sheet on v2 pages, else the Lesson notes sheet.
+const printLabel = (T) => (T && isV2(T) ? "Print question sheet" : "Print");
+
 function actions(t, status) {
   const T = loaded.get(t.id);
+  // Locked for this year (lesson format v2): Read, Listen and Print only.
+  if (t.built && status !== "not" && isLocked(year, t.id)) {
+    return [h("a", { class: "act soft", href: topicHref(t.id, y) }, "Read"),
+      T?.audio && h("a", { class: "act soft", href: topicHref(t.id, y, "#listen") }, "Listen"),
+      h("a", { class: "act line", href: topicHref(t.id, y, "#print") }, printLabel(T))];
+  }
   if (status === "taught") {
     return [h("a", { class: "act dark", href: topicHref(t.id, y, "#revise/recall") }, "Revise"),
       T?.audio && h("a", { class: "act line", href: topicHref(t.id, y, "#listen") }, "Listen"),
@@ -153,7 +162,7 @@ function listView() {
             }, label))),
           h("p", { class: "sr-only filter-status", "aria-live": "polite" }))),
       h("div", { class: "year-top" },
-        comingUpCard({ y, year, course, topic: coming || null }),
+        comingUpCard({ y, year, course, topic: coming || null, locked: !!coming && isLocked(year, year.comingUp.topic) }),
         mixedCard()),
       course.sections.map(sectionList)));
 }

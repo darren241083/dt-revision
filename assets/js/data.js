@@ -66,6 +66,14 @@ export function loadBooklets() {
 // courses.json years.*.locked (v2): built pages Locked for that year. Missing means none.
 export const isLocked = (year, id) => Array.isArray(year?.locked) && year.locked.includes(id);
 
+// A page's lock for a pupil: "locked" when their year group has it locked, "open" when not. With
+// no year known: "ask" when any year group of that level has it locked (the pupil picks a year),
+// else "open". Edit mode always sees the full page (the topic page checks that first).
+export function lockFor(courses, level, id, y) {
+  if (y && courses.years[y]) return isLocked(courses.years[y], id) ? "locked" : "open";
+  return Object.values(courses.years).some((yr) => yr.level === level && isLocked(yr, id)) ? "ask" : "open";
+}
+
 // Loads several built topics; one that fails to load is left out. Returns Map id → topic.
 export async function loadTopics(level, ids) {
   const out = new Map();

@@ -123,3 +123,79 @@
 .print-sheet.tight .ln-examq { margin-top: .4mm !important; }
 .print-sheet.tight .ln-score, .print-sheet.tight .ln-mark { padding: .5mm 2mm; }
 .print-sheet.tight .ln-score i, .print-sheet.tight .ln-mark i { height: 4.5mm; }
+
+/* ======================= Question sheet (lesson format v2) =======================
+   Same page rules as above (12mm margins, measured at 186mm wide, only the sheet prints).
+   Each question: full width, then the answer lines (8mm apart) beside a dashed box of the same
+   height, about 270px (71mm) wide. Black-and-white friendly. */
+
+.qs-page { display: flex; flex-direction: column; gap: 3mm; height: 272mm; overflow: hidden; }
+.qs-page + .qs-page { break-before: page; }
+.qs-page.natural { height: auto; }
+.qs-cont { padding-bottom: 1.5mm; border-bottom: .3mm solid #000000; font-family: var(--f-mono); font-size: 7.5pt; }
+.qs-cont b { font-family: var(--f-body); font-size: 9pt; font-weight: 800; }
+
+/* Header */
+.qs-head { display: flex; flex-direction: column; gap: 1.5mm; padding-bottom: 2mm; border-bottom: .6mm solid #000000; }
+.qs-titlerow { display: flex; align-items: flex-end; gap: 8mm; }
+.qs-titles { flex: 1; min-width: 0; }
+.qs-head h1 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.qs-meta { margin-top: 1.2mm !important; font-family: var(--f-mono); font-size: 7.5pt; }
+.qs-name { display: flex; align-items: flex-end; gap: 2mm; flex: none; width: 62mm; font-size: 9pt; }
+.qs-name i { flex: 1; height: 7mm; border-bottom: .3mm solid #000000; }
+.qs-read { font-size: 9pt; }
+.qs-key { display: flex; flex-wrap: wrap; gap: 1mm 7mm; font-size: 8pt; }
+.qs-key > span { display: inline-flex; align-items: center; gap: 1.5mm; }
+.qs-key-lines { display: inline-block; width: 6mm; height: 2.6mm; border-top: .25mm solid var(--ln-rule); border-bottom: .25mm solid var(--ln-rule); }
+.qs-key-box { display: inline-block; width: 5mm; height: 3.2mm; border: .3mm dashed #000000; border-radius: .8mm; }
+
+/* A chunk and its questions */
+.qs-chunk h2 { display: flex; align-items: baseline; gap: 2mm; padding-bottom: 1mm; border-bottom: .3mm solid #000000; font-size: 11pt; font-weight: 800; }
+.qs-cnum { color: var(--ln-teal); font-size: 12pt; }
+.qs-contd { color: var(--ln-grey); font-size: 9pt; font-weight: 400; }
+.qs-pages { margin-left: auto; color: var(--ln-grey); font-family: var(--f-mono); font-size: 7.5pt; font-weight: 400; }
+.qs-q { margin-top: 2.5mm; }
+.qs-qtext { display: flex; align-items: baseline; gap: 2mm; font-size: 9.5pt; font-weight: 700; line-height: 1.3; }
+.qs-qnum { flex: none; color: var(--ln-teal); font-weight: 800; }
+.qs-think { flex: none; margin-left: auto; padding: 0 1.5mm; border: .3mm solid #000000; border-radius: 1mm; font-family: var(--f-mono); font-size: 6.5pt; font-weight: 400; text-transform: uppercase; letter-spacing: .04em; }
+.qs-row { display: grid; grid-template-columns: minmax(0, 1fr) 71mm; column-gap: 6mm; }
+.qs-lines { display: flex; flex-direction: column; height: calc(var(--rows) * 8mm); }
+.qs-line { display: flex; align-items: flex-end; flex: none; min-width: 0; height: 8mm; padding: 0 0 .9mm 1mm; border-bottom: .25mm solid var(--ln-rule); overflow: hidden; }
+.qs-box { position: relative; height: calc(var(--rows) * 8mm); margin-top: 1.5mm; padding: 1.5mm 2mm; border: .3mm dashed #000000; border-radius: 2mm; overflow: hidden; font-size: 8pt; line-height: 1.3; }
+.qs-sheet.blank .qs-box::before { content: "Corrections and follow-up"; color: var(--ln-grey); font-family: var(--f-mono); font-size: 6pt; }
+
+/* In the lesson */
+.qs-inhead { padding-top: 2mm; border-top: .6mm solid #000000; font-size: 11pt; font-weight: 800; }
+.qs-part h3 { margin: 1.5mm 0 .5mm; font-size: 9.5pt; font-weight: 800; }
+.qs-donow li { display: grid; grid-template-columns: 5mm minmax(0, 1fr) 92mm; align-items: end; column-gap: 2mm; }
+.qs-pnum { padding-bottom: 1mm; color: var(--ln-teal); font-weight: 800; }
+.qs-dq { padding-bottom: 1mm; font-size: 8.5pt; line-height: 1.25; }
+.qs-applygrid { display: flex; flex-direction: column; gap: 1mm; }
+.qs-applyrow { display: grid; grid-template-columns: 52mm minmax(0, 1fr); align-items: start; column-gap: 3mm; }
+.qs-alabel { display: flex; gap: 1.5mm; padding-top: 3mm; font-size: 8.5pt; font-weight: 700; }
+.qs-alabel b { color: var(--ln-teal); }
+.qs-alines { display: flex; flex-direction: column; }
+.qs-refs li { font-size: 9.5pt; font-weight: 700; line-height: 1.5; }
+.qs-written-q { font-size: 9pt; font-weight: 700; }
+/* Room left on the last side: one Notes box, down to the foot of the side. */
+.qs-notes { display: flex; flex-direction: column; flex: 1 0 auto; min-height: 20mm; padding: 1.5mm 2mm; border: .3mm solid #000000; border-radius: 2mm; }
+.qs-notes h3 { margin: 0; color: var(--ln-grey); font-family: var(--f-mono); font-size: 7pt; font-weight: 400; text-transform: uppercase; letter-spacing: .04em; }
+
+/* Filled in: the answer written on the lines, the follow-up and its detail in the box, key words bold. */
+.print-sheet .kw { padding: 0; border-radius: 0; background: none; color: inherit; font-weight: 800; }
+.qs-written { background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(8mm - .25mm), var(--ln-rule) calc(8mm - .25mm), var(--ln-rule) 8mm); overflow: hidden; }
+.qs-written p { padding: 0 1mm; color: #1A1A1A; font-size: 9pt; line-height: 8mm; }
+.qs-written.small p { font-size: 8pt; }
+.qs-written.smaller p { font-size: 7.5pt; line-height: 4mm; }
+.qs-fuq { font-weight: 800; }
+.qs-fut { margin-top: .8mm !important; color: #1A1A1A; }
+.qs-box.small { font-size: 7.2pt; }
+.qs-box.smaller { font-size: 6.5pt; line-height: 1.2; }
+.qs-ink { white-space: nowrap; color: #1A1A1A; font-size: 8.5pt; line-height: 1.15; }
+.qs-line.wrap .qs-ink { white-space: normal; font-size: 7pt; line-height: 1.1; }
+
+/* Tight: a sheet that fits on fewer sides with closer spacing (never fewer lines). */
+.qs-sheet.tight .qs-page { gap: 1.5mm; }
+.qs-sheet.tight .qs-q { margin-top: 1.2mm; }
+.qs-sheet.tight .qs-head { gap: .8mm; padding-bottom: 1.2mm; }
+.qs-sheet.tight .qs-part h3 { margin-top: .8mm; }

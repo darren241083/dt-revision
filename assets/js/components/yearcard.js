@@ -5,7 +5,7 @@
 // Only one card plays audio at a time; changing a card's topic stops its audio.
 
 import { h, icon, fill } from "../dom.js";
-import { statusFor, topicHref, mmss, yearShort } from "../data.js";
+import { isLocked, isV2, statusFor, topicHref, mmss, yearShort } from "../data.js";
 
 const STATUS = {
   coming: ["lesson", "This lesson"],
@@ -87,13 +87,18 @@ export function yearCard({ y, year, course, topics }) {
       type: "button", class: "ycard-back",
       onclick: () => { show(lessonId); select.focus(); }
     }, "Back to this lesson");
+    // Locked for this year (lesson format v2): Read and Print only (Listen is above).
+    const locked = t.built && isLocked(year, t.id);
     fill(foot,
-      t.built
-        ? h("a", { class: "ycard-open", href: topicHref(t.id, y), "aria-label": `Open topic: ${t.title}` },
-          "Open topic", h("span", { "aria-hidden": "true" }, "→"))
-        : h("p", { class: "ycard-soon" }, "Page coming soon"),
-      (st === "taught" && t.built || back) && h("div", { class: "ycard-acts" },
-        st === "taught" && t.built && h("a", { class: "ycard-btn revise", href: topicHref(t.id, y, "#revise/recall") }, "Revise"),
+      !t.built ? h("p", { class: "ycard-soon" }, "Page coming soon")
+        : locked ? h("a", { class: "ycard-open", href: topicHref(t.id, y), "aria-label": `Read: ${t.title}` },
+          "Read", h("span", { "aria-hidden": "true" }, "→"))
+        : h("a", { class: "ycard-open", href: topicHref(t.id, y), "aria-label": `Open topic: ${t.title}` },
+          "Open topic", h("span", { "aria-hidden": "true" }, "→")),
+      (st === "taught" && t.built && !locked || locked || back) && h("div", { class: "ycard-acts" },
+        st === "taught" && t.built && !locked && h("a", { class: "ycard-btn revise", href: topicHref(t.id, y, "#revise/recall") }, "Revise"),
+        locked && h("a", { class: "ycard-btn print", href: topicHref(t.id, y, "#print") },
+          T && isV2(T) ? "Print question sheet" : "Print lesson notes sheet"),
         back));
   }
 

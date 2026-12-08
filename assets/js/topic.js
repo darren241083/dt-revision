@@ -6,15 +6,21 @@
 //   #lesson/learn/<chunk>   one Learn chunk (v2: its Questions step)
 //   #lesson/learn/<chunk>/apply   v2 only: the chunk's Apply step
 //   #revise/<stage>         a Revise-mode stage
-//   #print, #print/filled   topic overview, Before the lesson card in view, that Lesson notes
-//                           sheet ready to print (Ctrl+P prints it)
+//   #print, #print/filled   topic overview, Before the lesson card in view, that sheet ready to
+//                           print (Ctrl+P prints it): the question sheet on v2 pages, else the
+//                           Lesson notes sheet
+// Open / lock (v2 decision, courses.json years.*.locked): a page Locked for the pupil's year
+// shows only the breadcrumb, tags, title, the Before the lesson card as three steps and a
+// padlock notice; stage addresses fall back to it and the filled-in sheet is not offered. With
+// no year known and the page locked for some year of its level, the pupil picks a year first.
+// Edit mode always sees the full page. A soft lock: the content files are not hidden.
 //   #listen                 topic overview with the Listen tab open
 // ?y=y11 is the year group the pupil came from (breadcrumb); default is the remembered year.
 // Which stages have been visited lives in memory only and clears when the page is left.
 
 import { h, icon, hint, shuffle } from "./dom.js";
 import * as store from "./store.js";
-import { findTopic, isV2, loadBooklets, loadCourses, loadTopic, loadTopics, YEAR_IDS, yearShort } from "./data.js";
+import { findTopic, isV2, loadBooklets, loadCourses, loadTopic, loadTopics, lockFor, setCourses, topicHref, YEAR_IDS, yearShort } from "./data.js";
 import { doNowTopUp } from "./questions.js";
 import { timer } from "./components/timer.js";
 import { revealGroup } from "./components/reveal.js";
@@ -31,6 +37,8 @@ import { lessonPair, revisePair } from "./components/written.js";
 import { audioPlayer } from "./components/audio.js";
 import { organiser } from "./components/organiser.js";
 import { printSheet, fitSheet, fitFilled, SHEETS } from "./components/printsheet.js";
+import { questionSheet, fitQuestionSheet, fitQuestionFilled, QSHEETS } from "./components/qsheet.js";
+import { editState } from "./editslot.js";
 import { editEntry } from "./editentry.js";
 
 const MATERIAL = { timber: "Timber", polymer: "Polymer" };
@@ -91,6 +99,8 @@ const session = { quiz: null, written: null, organiser: null, doNow: null };
 
 const S = {
   topic: null, level: null, course: null, entry: null, section: null, year: null,
+  courses: null, // courses.json (the year groups' locked lists)
+  lock: "open", // "open", "locked" or "ask" (no year known): see lockState()
   booklets: null, // content/booklets.json (v2 exam card titles and links)
   v2: false, // lesson format v2 (every chunk has sheet questions); see data.js isV2
   view: "overview",
@@ -191,11 +201,12 @@ function topbar() {
           h("li", {}, S.year ? h("a", { href: `year.html?y=${S.year}` }, yearShort(S.year)) : S.course.short),
           S.section && h("li", { class: "crumb-section" }, S.section.name),
           h("li", { class: "crumb-topic" }, current))),
-      h("div", { class: "modes", role: "group", "aria-label": "Mode" },
-        Object.entries(MODES).map(([m, def]) =>
-          h("button", { type: "button", "aria-pressed": String(S.mode === m), onclick: () => switchMode(m) }, def.label))),
-      h("button", { type: "button", class: "teach-btn", "aria-pressed": String(teach), onclick: toggleTeach },
-        icon("board"), h("span", { class: "teach-label" }, teach ? "Teaching mode on" : "Teaching mode")),
+      S.lock === "open" && [
+        h("div", { class: "modes", role: "group", "aria-label": "Mode" },
+          Object.entries(MODES).map(([m, def]) =>
+            h("button", { type: "button", "aria-pressed": String(S.mode === m), onclick: () => switchMode(m) }, def.label))),
+        h("button", { type: "button", class: "teach-btn", "aria-pressed": String(teach), onclick: toggleTeach },
+          icon("board"), h("span", { class: "teach-label" }, teach ? "Teaching mode on" : "Teaching mode"))],
       edit.button());
   }
   topbarEl.replaceChildren(h("div", { class: "topbar-in" }, kids));
@@ -203,15 +214,17 @@ function topbar() {
 
 /* ---------- Overview ---------- */
 
+const tags = (T) => h("div", { class: "tags" },
+  h("span", { class: `tag ${S.level}` }, S.course.short),
+  h("span", { class: "tag" }, `${S.course.board} ${S.course.spec}`),
+  h("span", { class: "tag" }, T.spec.join(" · ")),
+  T.materials.map((m) => h("span", { class: `tag ${m}` }, MATERIAL[m])));
+
 function overview() {
   const T = S.topic;
   return h("main", { id: "main", class: "overview" },
     h("section", { class: "ov-main" },
-      h("div", { class: "tags" },
-        h("span", { class: `tag ${S.level}` }, S.course.short),
-        h("span", { class: "tag" }, `${S.course.board} ${S.course.spec}`),
-        h("span", { class: "tag" }, T.spec.join(" · ")),
-        T.materials.map((m) => h("span", { class: `tag ${m}` }, MATERIAL[m]))),
+      tags(T),
       h("h1", { id: "page-title", tabindex: "-1" }, T.title),
       h("div", { class: "card needs" },
         h("h2", { class: "label" }, "What you need to know"),
@@ -226,17 +239,56 @@ function overview() {
     preRead());
 }
 
-function preRead() {
+// Locked for this year group: title, the Before the lesson card as three steps, and the notice.
+function lockedView() {
+  const T = S.topic;
+  return h("main", { id: "main", class: "overview locked" },
+    h("section", { class: "ov-main" },
+      tags(T),
+      h("h1", { id: "page-title", tabindex: "-1" }, T.title),
+      h("section", { class: "card lock-card", role: "note" },
+        h("span", { class: "lock-icon", "aria-hidden": "true" }, icon("lock")),
+        h("p", {}, "The lesson opens after it has been taught"))),
+    preRead(true));
+}
+
+// No year known, and the page is locked for some year group of its level: pick a year first.
+function chooserView() {
+  const years = YEAR_IDS.filter((y) => S.courses.years[y].level === S.level);
+  return h("main", { id: "main", class: "message" },
+    h("h1", { id: "page-title", tabindex: "-1" }, "Pick your year"),
+    h("p", {}, S.topic.title),
+    h("div", { class: "btn-row" }, years.map((y) =>
+      h("a", { class: "btn-line", href: topicHref(S.entry.id, y, location.hash) }, S.courses.years[y].name))));
+}
+
+const questionCount = (T) => T.chunks.reduce((n, c) => n + (c.questions?.length || 0), 0);
+
+// locked: the card as three steps (1 Read or Listen, 2 Answer the questions + Print, 3 Bring your
+// sheet) and no filled-in sheet. Otherwise as before: Read / Listen, and the Print row.
+function preRead(locked = false) {
   const T = S.topic;
   const pages = `p${T.book.pages}`;
   const read = () => h("div", { class: "book" }, icon("book"),
     h("span", {}, h("b", {}, `Book ${pages}`), h("span", {}, T.book.title)));
+  const wrap = (...kids) => h("section", { class: "preread" + (locked ? " preread-steps" : ""), id: "preread", "aria-labelledby": "preread-title" }, ...kids);
+  const steps = (choice) => h("ol", { class: "pr-steps" },
+    h("li", {}, h("span", { class: "pr-n", "aria-hidden": "true" }, "1"),
+      h("div", { class: "pr-step" }, h("h3", {}, T.audio ? "Read the book pages or listen" : "Read the book pages"), choice)),
+    h("li", {}, h("span", { class: "pr-n", "aria-hidden": "true" }, "2"),
+      h("div", { class: "pr-step" },
+        h("h3", {}, S.v2 ? "Answer the questions" : "Print the lesson notes sheet"),
+        h("p", { class: "pr-meta" }, S.v2 && `${questionCount(T)} questions · `, h("span", { class: "pr-sides", "aria-live": "polite" }, "A4")),
+        h("button", { type: "button", class: "btn-dark pr-printq", onclick: () => printNow(false) }, icon("print"),
+          S.v2 ? "Print question sheet" : "Print lesson notes sheet"))),
+    h("li", {}, h("span", { class: "pr-n", "aria-hidden": "true" }, "3"),
+      h("div", { class: "pr-step" }, h("h3", {}, "Bring your sheet to the lesson"))));
 
   // No audio: just the book, no tabs.
   if (!T.audio) {
-    return h("section", { class: "preread", id: "preread", "aria-labelledby": "preread-title" },
+    return wrap(
       h("div", { class: "preread-head" }, h("h2", { id: "preread-title" }, "Before the lesson")),
-      read(), printRow());
+      locked ? steps(read()) : [read(), printRow()]);
   }
 
   // The player is made once, so switching tabs doesn't stop the audio.
@@ -270,7 +322,11 @@ function preRead() {
   }, t.label)));
   show(current);
 
-  return h("section", { class: "preread", id: "preread", "aria-labelledby": "preread-title" },
+  if (locked) {
+    return wrap(h("div", { class: "preread-head" }, h("h2", { id: "preread-title" }, "Before the lesson")),
+      steps(h("div", { class: "pr-choice" }, h("span", { class: "pick" }, "Pick one"), tablist, panel)));
+  }
+  return wrap(
     h("div", { class: "preread-head" },
       h("h2", { id: "preread-title" }, "Before the lesson"),
       h("span", { class: "pick" }, "Pick one")),
@@ -299,7 +355,8 @@ const learnIndex = () => MODES.lesson.stages.findIndex((s) => s.id === "learn");
 // view, and Ctrl+P prints the sheet. The year and home Print links come here. On the plain
 // overview the sheet is still laid out (off-screen) so the card can show its real side count.
 const printArmed = () => /^#print(\/|$)/.test(decodeURIComponent(location.hash));
-const printFilled = () => decodeURIComponent(location.hash) === "#print/filled";
+// The filled-in sheet only when the page is open for this year group (or in edit mode).
+const printFilled = () => decodeURIComponent(location.hash) === "#print/filled" && S.lock === "open";
 
 // The blank sheet sets the layout (notes lines, columns, sides); the filled sheet copies it.
 // Only the latest call finishes, so quick re-renders never leave two sheets behind.
@@ -309,21 +366,24 @@ async function mountSheet(filled) {
   await document.fonts?.ready;
   if (job !== sheetJob) return null;
   document.querySelectorAll(".print-sheet").forEach((s) => s.remove());
-  const opts = { doNow: session.doNow || S.topic.doNow };
-  let sheet = printSheet(S.topic, S.course, opts);
+  // v2 pages: the question sheet; others: the Lesson notes sheet. Same steps for both.
+  const [make, fit1, fitF] = S.v2 ? [questionSheet, fitQuestionSheet, fitQuestionFilled] : [printSheet, fitSheet, fitFilled];
+  const opts = { doNow: session.doNow || S.topic.doNow, booklets: S.booklets };
+  let sheet = make(S.topic, S.course, opts);
   document.body.append(sheet);
   // Laying the sheet out starts its fonts loading; measure only once they are in.
   sheet.classList.add("measure");
   void sheet.offsetHeight;
   await document.fonts?.ready;
   if (job !== sheetJob) { sheet.remove(); return null; }
-  const fit = fitSheet(sheet);
+  const fit = fit1(sheet);
   if (filled) {
     sheet.remove();
-    sheet = printSheet(S.topic, S.course, { ...opts, filled: true, plan: fit.plan });
+    sheet = make(S.topic, S.course, { ...opts, filled: true, plan: fit.plan });
     document.body.append(sheet);
-    fitFilled(sheet);
+    fitF(sheet);
   }
+  sheet.dataset.lines = (fit.lines || []).join(",");
   sheet.dataset.sides = fit.sides;
   document.querySelectorAll(".pr-sides").forEach((el) => { el.textContent = `A4 · ${fit.sides} sides`; });
   return sheet;
@@ -334,6 +394,7 @@ function unmountSheet() {
   document.documentElement.classList.remove("has-sheet");
 }
 async function printNow(filled) {
+  filled = filled && S.lock === "open";
   history.replaceState(null, "", filled ? "#print/filled" : "#print");
   if (!(await mountSheet(filled))) return;
   document.documentElement.classList.add("has-sheet");
@@ -345,7 +406,7 @@ const printRow = () => h("div", { class: "pr-print", role: "group", "aria-labell
   h("span", { class: "pr-label" }, icon("print"),
     h("span", {}, h("b", { id: "pr-print-label" }, "Print"), h("span", { class: "pr-sides", "aria-live": "polite" }, "A4"))),
   h("span", { class: "pr-btns" },
-    h("button", { type: "button", class: "btn-line", onclick: () => printNow(false) }, SHEETS.blank),
+    h("button", { type: "button", class: "btn-line", onclick: () => printNow(false) }, S.v2 ? QSHEETS.blank : SHEETS.blank),
     h("button", { type: "button", class: "btn-line", onclick: () => printNow(true) }, "Filled in")));
 
 // Where a quiz question's chunk is taught, for "Fix these first".
@@ -537,8 +598,19 @@ document.addEventListener("keydown", (e) => {
 
 /* ---------- Render ---------- */
 
+// The page's lock for this visit: edit mode always sees the full page.
+function lockState() {
+  return editState.on ? "open" : lockFor(S.courses, S.level, S.entry.id, S.year);
+}
+
 function render(moved) {
-  const r = parseHash();
+  S.lock = lockState();
+  let r = parseHash();
+  // Locked (or no year yet): no stage by address, and no filled-in sheet.
+  if (S.lock !== "open" && (r.view === "stage" || location.hash === "#print/filled")) {
+    history.replaceState(null, "", location.hash === "#print/filled" ? "#print" : location.pathname + location.search);
+    r = { view: "overview" };
+  }
   S.view = r.view;
   if (r.view === "stage") {
     Object.assign(S, { mode: r.mode, stage: r.stage, chunk: r.chunk, part: r.part });
@@ -547,8 +619,10 @@ function render(moved) {
   }
   document.documentElement.classList.toggle("in-stage", S.view === "stage");
   topbar();
-  app.replaceChildren(S.view === "overview" ? overview() : stageView());
-  if (S.view === "overview") {
+  app.replaceChildren(S.lock === "ask" ? chooserView() : S.lock === "locked" ? lockedView()
+    : S.view === "overview" ? overview() : stageView());
+  if (S.lock === "ask") unmountSheet();
+  else if (S.view === "overview") {
     const armed = printArmed();
     document.documentElement.classList.toggle("has-sheet", false);
     mountSheet(armed && printFilled()).then((sheet) => {
@@ -635,6 +709,9 @@ async function init() {
   } catch {
     return message("This page didn't load", "Check your connection and try again.");
   }
+  S.courses = await loadCourses();
+  const asked = new URLSearchParams(location.search).get("y");
+  if (YEAR_IDS.includes(asked) && !YEAR_IDS.includes(store.get("year"))) store.set("year", asked);
   Object.assign(S, {
     level: found.level, course: found.course, entry: found.entry, year: await yearFor(found.level),
     section: found.course.sections.find((s) => s.ref === found.entry.section) || null
@@ -648,6 +725,9 @@ async function init() {
 
 /* ---------- Teacher edit mode (loaded only when asked for) ---------- */
 
-const edit = editEntry(() => ({ topic: () => S.topic, level: S.level, rerender: () => render(false) }), () => !!S.topic);
+const edit = editEntry(() => ({
+  topic: () => S.topic, level: S.level, rerender: () => render(false),
+  savedCourses: (fresh) => { setCourses(fresh); S.courses = fresh; render(false); }
+}), () => !!S.topic);
 
 init();

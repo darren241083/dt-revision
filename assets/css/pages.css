@@ -237,3 +237,9 @@ html[data-level="alevel"] .yearpage .eyebrow { color: var(--alevel); }
   .filter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .year-quiz { gap: 20px; padding: 20px 16px 40px; }
 }
+
+/* Locked pages (lesson format v2): the Print link beside Read / Listen. */
+.ycard-btn.print { border-color: var(--ink); background: var(--card); color: var(--ink); }
+.coming-print { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: var(--tap); margin-top: 10px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 10px; color: var(--ink); font-weight: 700; text-decoration: none; }
+.coming-print:hover { text-decoration: underline; }
+.coming-print .ico { width: 20px; height: 20px; color: var(--teal); }
