@@ -364,7 +364,12 @@
           "followUp": {
             "q": "Name three kinds of test a commercial product might go through.",
             "text": "Any three: **load and fatigue**, **impact and drop**, **electrical safety**, flammability, water resistance, usability trials, and packaging and transport tests.",
-            "imageOnReveal": true
+            "imageOnReveal": true,
+            "image": {
+              "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q9-follow-up.webp",
+              "alt": "A technician tests a desk lamp with an electrical tester on a workshop bench.",
+              "credit": "AI-generated image"
+            }
           },
           "covers": [
             "Testing before sale"
