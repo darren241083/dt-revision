@@ -1,0 +1,698 @@
+{
+  "id": "b09a-critical-analysis-evaluation",
+  "level": "alevel",
+  "title": "Critical analysis and evaluation",
+  "titleMark": "evaluation",
+  "spec": [
+    "3.2.5"
+  ],
+  "section": "2",
+  "materials": [],
+  "book": {
+    "title": "My Revision Notes: AQA A Level Design and Technology: Product Design",
+    "pages": "139–140"
+  },
+  "lesson": {
+    "part": 1,
+    "of": 2
+  },
+  "audio": null,
+  "needs": [
+    "Explain what critical analysis and evaluation mean.",
+    "Describe how a specification is used to check ideas and the final design.",
+    "Describe how a commercial product is analysed, including product disassembly.",
+    "Explain why products are tested before they go on sale, and the cost of a product recall."
+  ],
+  "doNow": [
+    {
+      "q": "What does the critical path in a CPA network show?",
+      "a": "The longest chain of dependent tasks, which sets the shortest possible project time.",
+      "from": "3.2.4"
+    },
+    {
+      "q": "What is planned obsolescence?",
+      "a": "Designing and making products that need replacing on a regular basis.",
+      "from": "3.2.3.4"
+    },
+    {
+      "q": "What does SCAMPER stand for?",
+      "a": "Substitute, combine, adapt, modify, put to another use, eliminate, reverse.",
+      "from": "3.2.4"
+    }
+  ],
+  "chunks": [
+    {
+      "id": "analyse",
+      "label": "Analysing and evaluating a design",
+      "icon": "search",
+      "pages": "139",
+      "summary": "Judging a design objectively against its specification, during ideas and at the end.",
+      "items": [
+        {
+          "term": "Critical analysis",
+          "tags": [],
+          "text": "Critical analysis is an in-depth, objective study of the elements of a design, linked to research. It keeps what you observe separate from your judgement, and backs each judgement with evidence."
+        },
+        {
+          "term": "Evaluation",
+          "tags": [],
+          "text": "Evaluation tests how effectively an idea or product meets its specification criteria. A strong evaluation says what was tested, what happened, why it matters and what should change next."
+        },
+        {
+          "term": "Specification",
+          "tags": [],
+          "text": "A specification is a set of criteria that the final design must address. Investigations during the design process provide its basis, and strong criteria can be measured or tested."
+        },
+        {
+          "term": "A child's toy",
+          "tags": [],
+          "text": "For a child's toy the criteria could cover ease of storage in a toy box, a spending limit for materials, strength for heavy use with a margin for safety, colour, methods that suit the workshop, and sizes that suit the age range.",
+          "image": {
+            "file": "assets/img/alevel/b09a-critical-analysis-evaluation/a-child-s-toy.webp",
+            "alt": "A plain wooden rocking horse toy standing on a shop floor.",
+            "credit": "WrS.tm.pl · Public Domain",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "Methodical checking",
+          "tags": [],
+          "text": "Checking each criterion methodically while ideas are being generated makes it more likely that the design will succeed when the final, objective evaluation takes place."
+        },
+        {
+          "term": "Addressing issues",
+          "tags": [],
+          "text": "A final evaluation should include ideas for fixing the issues it raises. A toy that failed to fit its toy box could get specific size changes, a simple folding mechanism, or a kit form that stores more easily."
+        }
+      ],
+      "questions": [
+        {
+          "q": "In your own words, give the meanings of critical analysis and evaluation.",
+          "a": "**Critical analysis** is an in-depth, **objective** study of the elements of a design, linked to research. **Evaluation** tests how well an idea or product meets its **specification** criteria.",
+          "followUp": {
+            "q": "What makes an evaluation strong, rather than just a list of opinions?",
+            "text": "It says **what was tested**, what happened, why it matters and **what should change next**. Words like \"good\" or \"strong\" need **evidence** behind them."
+          },
+          "covers": [
+            "Critical analysis",
+            "Evaluation"
+          ]
+        },
+        {
+          "q": "Name four things the specification for a child's toy should consider.",
+          "a": "Any four: **ease of storage** in a toy box; a **spending limit** for materials; strength for heavy use with a **safety margin**; colour; methods that suit the workshop; **anthropometric** sizes for the age range.",
+          "followUp": {
+            "q": "Where do the criteria in a specification come from in the first place?",
+            "text": "From the **investigations** carried out during the design process. Good criteria can be **measured or tested**, so the final design can be judged against them."
+          },
+          "covers": [
+            "Specification",
+            "A child's toy"
+          ]
+        },
+        {
+          "q": "Why is it worth checking ideas against the specification while you generate them, and what should you add if the final evaluation finds a problem?",
+          "a": "Checking each point **methodically** as ideas develop makes the design more likely to **succeed** at the final evaluation. If a problem is found, add **ideas for modifications** that would fix it.",
+          "think": true,
+          "followUp": {
+            "q": "A toy failed its \"ease of storage\" criterion because it didn't fit the toy box. Give three modification ideas.",
+            "text": "Specific changes to its **dimensions**, sketches of a simple **folding mechanism**, or sketches of a **kit form** that packs away more easily.",
+            "imageOnReveal": true
+          },
+          "covers": [
+            "Methodical checking",
+            "Addressing issues"
+          ]
+        }
+      ],
+      "useIt": {
+        "type": "order",
+        "title": "Put the design checks in order",
+        "q": "A designer is developing a child's toy. In what order do these happen?",
+        "steps": [
+          "Carry out investigations",
+          "Write the specification from what was found",
+          "Generate ideas, checking each against the specification",
+          "Carry out the final, objective evaluation",
+          "Suggest modifications for any criteria not met"
+        ]
+      }
+    },
+    {
+      "id": "products",
+      "label": "Analysing commercial products",
+      "icon": "tool",
+      "pages": "139",
+      "summary": "Studying an existing product: who it is for, what it should do, and how it was made.",
+      "items": [
+        {
+          "term": "Target market and purpose",
+          "tags": [],
+          "text": "Analysing a commercial product usually starts by identifying its target market and its purpose. A useful analysis can also look at function, user needs, materials, manufacture, safety and cost."
+        },
+        {
+          "term": "Likely specification",
+          "tags": [],
+          "text": "The analysis works out the specification criteria the product was probably designed to meet, and judges how well it meets each one."
+        },
+        {
+          "term": "Product disassembly",
+          "tags": [],
+          "text": "Product disassembly is taking a product apart to study how it was made and its other features. Taking it apart, measuring and testing it gives design lessons; the aim is not to copy it."
+        },
+        {
+          "term": "Safety and handle size",
+          "tags": [],
+          "text": "Inside an electric drill, a cable clamp is a safety feature. The size of the handle shows anthropometrics: designing for the measurements of the people who will use it.",
+          "image": {
+            "file": "assets/img/alevel/b09a-critical-analysis-evaluation/safety-and-handle-size.webp",
+            "alt": "An orange cordless electric drill lying on a wooden surface.",
+            "credit": "Fructibus · CC0",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "Moulding, brushes and copper",
+          "tags": [],
+          "text": "The drill's casing has integral injection-moulded features, made as part of the moulding. Its brushes can be replaced for maintenance, and copper is used because it is an excellent electrical conductor."
+        },
+        {
+          "term": "Good points too",
+          "tags": [],
+          "text": "A critical analysis of a product should not concentrate only on its weaknesses. It should also note the positive, desirable features found in the in-depth, objective study."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Give three things an analysis of a commercial product might include.",
+          "a": "Identifying its **target market** and **purpose**; its likely **specification criteria** and how well they are met; and **disassembly** to study how it was made.",
+          "followUp": {
+            "q": "Why might a designer take an existing product apart?",
+            "text": "To study how it was **made** and how it works, and to measure and test it. The aim is to learn **design lessons**, not to **copy** the product.",
+            "image": {
+              "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q4-follow-up.webp",
+              "alt": "The plastic casing of a games controller opened up, with its wiring and small parts laid out.",
+              "credit": "repaired by Dmitry G · CC BY-SA 3.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Target market and purpose",
+            "Likely specification",
+            "Product disassembly"
+          ]
+        },
+        {
+          "q": "Taking apart an electric drill shows features linked to safety, anthropometrics, manufacture, maintenance and materials. Name the feature for each.",
+          "a": "Safety: a **cable clamp**. Anthropometrics: the **handle size**. Manufacture: integral injection-moulded features. Maintenance: **replaceable brushes**. Materials: **copper**, for conductivity.",
+          "followUp": {
+            "q": "Why is copper used for the parts that carry the electric current?",
+            "text": "Copper is an **excellent electrical conductor**. It is also **ductile** and easy to form, which is why it is used for **wiring**.",
+            "image": {
+              "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q5-follow-up.webp",
+              "alt": "Close-up of copper wire windings inside an electric motor.",
+              "credit": "Raimond Spekking · CC BY-SA 4.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Safety and handle size",
+            "Moulding, brushes and copper"
+          ]
+        },
+        {
+          "q": "A pupil's analysis of a drill lists only its faults. Why is that a weak analysis, and what should be added?",
+          "a": "A critical analysis is an **in-depth, objective** study, so it should be **balanced**. It should also note the **positive, desirable features**, such as replaceable brushes that make maintenance easy.",
+          "think": true,
+          "followUp": {
+            "q": "How can an analysis turn a weakness it finds into useful design work?",
+            "text": "Say **why** it is a weakness, propose a **change** to the shape or size, model the new version, then **test** whether it works better. An uncomfortable handle is an example."
+          },
+          "covers": [
+            "Good points too"
+          ]
+        }
+      ],
+      "useIt": {
+        "type": "match",
+        "title": "What does each feature show?",
+        "pairs": [
+          {
+            "term": "Cable clamp",
+            "def": "Safety"
+          },
+          {
+            "term": "Handle size",
+            "def": "Anthropometrics"
+          },
+          {
+            "term": "Integral injection-moulded features",
+            "def": "Manufacture"
+          },
+          {
+            "term": "Replaceable brushes",
+            "def": "Maintenance"
+          },
+          {
+            "term": "Copper parts",
+            "def": "Material properties: conducts electricity"
+          },
+          {
+            "term": "Product disassembly",
+            "def": "Taking a product apart to study how it was made"
+          }
+        ]
+      }
+    },
+    {
+      "id": "testing",
+      "label": "Testing before sale",
+      "icon": "shield",
+      "pages": "140",
+      "summary": "Industrial and commercial testing that makes products safe before they reach the market.",
+      "items": [
+        {
+          "term": "Testing before sale",
+          "tags": [],
+          "text": "Careful testing and evaluation are needed before a product goes on the market. Commercial products may have load, drop, electrical safety, flammability and water-resistance tests, among others."
+        },
+        {
+          "term": "Product recall",
+          "tags": [],
+          "text": "A product recall is the removal of a product from sale and its return to the manufacturer so a fault can be put right. It can cost more than 1000 times as much as fixing the problem at the design stage."
+        },
+        {
+          "term": "Recall examples",
+          "tags": [],
+          "text": "Lithium-ion batteries in the Boeing 787 Dreamliner aircraft, and current limiters in Mercedes-Benz cars, have both been recalled. Both were a potential fire risk."
+        },
+        {
+          "term": "Test facilities",
+          "tags": [],
+          "text": "Manufacturers test products in special facilities, such as anechoic chambers and wind tunnels. Tests should reflect the conditions the product will meet in use and the standards that apply.",
+          "image": {
+            "file": "assets/img/alevel/b09a-critical-analysis-evaluation/test-facilities.webp",
+            "alt": "An anechoic chamber: a test room lined with grey foam wedges on the walls and ceiling.",
+            "credit": "Adamantios · CC BY-SA 3.0",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "Independent checks",
+          "tags": [],
+          "text": "Some products are scrutinised by independent, third-party organisations to check that they comply with legislation. Standards bodies publish agreed requirements and test methods, so products can be assessed consistently."
+        }
+      ],
+      "questions": [
+        {
+          "q": "In your own words, say what happens in a product recall, and how its cost compares with fixing the fault earlier.",
+          "a": "The product is **removed from sale** and returned to the manufacturer so the **fault can be fixed**. It can cost more than **1000 times as much** as fixing it at the **design stage**.",
+          "followUp": {
+            "q": "Give two products that have been recalled, and the risk they shared.",
+            "text": "**Lithium-ion batteries** in the Boeing 787 Dreamliner, and **current limiters** in Mercedes-Benz cars. Both were a potential **fire risk**.",
+            "imageOnReveal": true,
+            "image": {
+              "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q7-follow-up.webp",
+              "alt": "A Boeing 787 Dreamliner airliner flying overhead against a cloudy sky.",
+              "credit": "New York-air · CC BY-SA 4.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Product recall",
+            "Recall examples"
+          ]
+        },
+        {
+          "q": "Name two test facilities manufacturers use, and who else may check a product before it is sold.",
+          "a": "**Anechoic chambers** and **wind tunnels**. Some products are also checked by **independent, third-party organisations** to make sure they comply with **legislation**.",
+          "followUp": {
+            "q": "What makes a test useful, rather than just a box to tick?",
+            "text": "It should reflect the **foreseeable conditions of use** and the **standards** that apply. Accelerated tests copy repeated or severe use in a **shorter time**.",
+            "image": {
+              "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q8-follow-up.webp",
+              "alt": "A materials testing machine in a laboratory, with a computer screen showing the test results.",
+              "credit": "Intel Free Press · CC BY-SA 2.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Test facilities",
+            "Independent checks"
+          ]
+        },
+        {
+          "q": "Why is it worth paying for safety testing before a product goes on the market?",
+          "a": "Product safety is vital to **avoid harm** to users. Finding and fixing a fault **before launch** costs far less than a **product recall**, which can cost more than 1000 times as much.",
+          "think": true,
+          "followUp": {
+            "q": "Name three kinds of test a commercial product might go through.",
+            "text": "Any three: **load and fatigue**, **impact and drop**, **electrical safety**, flammability, water resistance, usability trials, and packaging and transport tests.",
+            "imageOnReveal": true
+          },
+          "covers": [
+            "Testing before sale"
+          ]
+        }
+      ],
+      "useIt": {
+        "type": "whatAmI",
+        "title": "What am I?",
+        "rounds": [
+          {
+            "clues": [
+              "I take a product off sale.",
+              "I send it back to the manufacturer to be fixed.",
+              "I can cost over 1000 times more than fixing the fault at the design stage."
+            ],
+            "answer": "Product recall",
+            "options": [
+              "Product recall",
+              "Wind tunnel",
+              "Evaluation",
+              "Specification"
+            ]
+          },
+          {
+            "clues": [
+              "I am not the designer or the manufacturer.",
+              "I scrutinise some products before they go on sale.",
+              "I check that they comply with legislation."
+            ],
+            "answer": "Third-party organisation",
+            "options": [
+              "Third-party organisation",
+              "Production engineer",
+              "Design team",
+              "Client"
+            ]
+          },
+          {
+            "clues": [
+              "I happen before a product goes on the market.",
+              "I include load, drop and electrical safety checks.",
+              "Finding a fault with me costs far less than a recall."
+            ],
+            "answer": "Safety testing",
+            "options": [
+              "Safety testing",
+              "Product recall",
+              "Product disassembly",
+              "Mood board"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "term": "Critical analysis",
+      "def": "An in-depth, objective study of the elements of a design."
+    },
+    {
+      "term": "Evaluation",
+      "def": "A judgement of how effectively a design meets its specification."
+    },
+    {
+      "term": "Specification",
+      "def": "The key criteria a design must address."
+    },
+    {
+      "term": "Anthropometrics",
+      "def": "The measurement of human body dimensions."
+    },
+    {
+      "term": "Product disassembly",
+      "def": "Taking a product apart to study how it was made."
+    },
+    {
+      "term": "Product recall",
+      "def": "Taking a product off sale and returning it to the manufacturer to fix a fault."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What is critical analysis?",
+      "options": [
+        "An in-depth, objective study of the elements of a design",
+        "A quick opinion of whether a design looks good",
+        "A list of the materials a product uses",
+        "A sketch of a design idea"
+      ],
+      "answer": 0,
+      "why": "It is in-depth, linked to research and objective.",
+      "chunk": "analyse"
+    },
+    {
+      "q": "What does evaluation test?",
+      "options": [
+        "How well an idea or product meets its specification criteria",
+        "How much the product will sell for",
+        "How quickly the product can be made",
+        "How many ideas were generated"
+      ],
+      "answer": 0,
+      "why": "Evaluation reports on how effectively a design meets its specification.",
+      "chunk": "analyse"
+    },
+    {
+      "q": "The specification is based on the investigations carried out during the design process.",
+      "tf": true,
+      "why": "Investigations provide the basis for the specification.",
+      "chunk": "analyse"
+    },
+    {
+      "q": "Which of these is a criterion for a child's toy?",
+      "options": [
+        "Ease of storage in a toy box",
+        "A wind tunnel test",
+        "Replaceable brushes",
+        "A product recall"
+      ],
+      "answer": 0,
+      "why": "Storage, cost, strength, colour, workshop methods and sizes for the age range are all toy criteria.",
+      "chunk": "analyse"
+    },
+    {
+      "q": "Ideas should only be checked against the specification once the final design is finished.",
+      "tf": false,
+      "why": "Checking methodically while ideas are generated makes success at the final evaluation more likely.",
+      "chunk": "analyse"
+    },
+    {
+      "q": "A toy failed its \"ease of storage\" criterion. Which modification idea fits?",
+      "options": [
+        "A simple folding mechanism",
+        "A brighter colour",
+        "A higher spending limit",
+        "A cable clamp"
+      ],
+      "answer": 0,
+      "why": "Size changes, a folding mechanism or a kit form would help it fit the toy box.",
+      "chunk": "analyse"
+    },
+    {
+      "q": "A strong evaluation says what should change next.",
+      "tf": true,
+      "why": "It says what was tested, what happened, why it matters and what should change next.",
+      "chunk": "analyse"
+    },
+    {
+      "q": "Which of these is usually part of analysing a commercial product?",
+      "options": [
+        "Identifying its target market and purpose",
+        "Writing its design brief",
+        "Planning its critical path",
+        "Choosing its advertising"
+      ],
+      "answer": 0,
+      "why": "Analysis identifies who the product is for and what it is for.",
+      "chunk": "products"
+    },
+    {
+      "q": "What is product disassembly used for?",
+      "options": [
+        "Studying how a product was made",
+        "Copying a product exactly",
+        "Removing a product from sale",
+        "Testing a product in a wind tunnel"
+      ],
+      "answer": 0,
+      "why": "Taking a product apart shows how it was made; the aim is design lessons, not a copy.",
+      "chunk": "products"
+    },
+    {
+      "q": "On the electric drill, which feature is linked to anthropometrics?",
+      "options": [
+        "Handle size",
+        "Cable clamp",
+        "Replaceable brushes",
+        "Copper parts"
+      ],
+      "answer": 0,
+      "why": "The handle is sized for the people who will hold it.",
+      "chunk": "products"
+    },
+    {
+      "q": "Why are the drill's brushes replaceable?",
+      "options": [
+        "For maintenance",
+        "For safety",
+        "For anthropometrics",
+        "For conductivity"
+      ],
+      "answer": 0,
+      "why": "Parts that can be replaced make the drill easier to maintain.",
+      "chunk": "products"
+    },
+    {
+      "q": "Why is copper used inside the drill?",
+      "options": [
+        "It is an excellent electrical conductor",
+        "It is the hardest metal",
+        "It is a good insulator",
+        "It never needs maintenance"
+      ],
+      "answer": 0,
+      "why": "Copper conducts electricity well and is easy to form into wiring.",
+      "chunk": "products"
+    },
+    {
+      "q": "A critical analysis of a product should concentrate only on its weaknesses.",
+      "tf": false,
+      "why": "It should also note positive, desirable features.",
+      "chunk": "products"
+    },
+    {
+      "q": "The drill's cable clamp is a safety feature.",
+      "tf": true,
+      "why": "The book links the cable clamp to safety.",
+      "chunk": "products"
+    },
+    {
+      "q": "What is a product recall?",
+      "options": [
+        "Removing a product from sale and returning it to the manufacturer to fix a fault",
+        "Bringing out an improved version of a product",
+        "Testing a product in an anechoic chamber",
+        "Asking users what they remember about a product"
+      ],
+      "answer": 0,
+      "why": "A recall takes the product off sale so the fault can be put right.",
+      "chunk": "testing"
+    },
+    {
+      "q": "Compared with fixing a fault at the design stage, a recall can cost more than…",
+      "options": [
+        "1000 times as much",
+        "twice as much",
+        "10 times as much",
+        "the same"
+      ],
+      "answer": 0,
+      "why": "That is why safety problems should be found before launch.",
+      "chunk": "testing"
+    },
+    {
+      "q": "Lithium-ion batteries in the Boeing 787 Dreamliner were recalled because they were a potential fire risk.",
+      "tf": true,
+      "why": "Current limiters in Mercedes-Benz cars were recalled for the same risk.",
+      "chunk": "testing"
+    },
+    {
+      "q": "Which of these is a test facility manufacturers use?",
+      "options": [
+        "Wind tunnel",
+        "Mood board",
+        "Spreadsheet timeline",
+        "Kit form"
+      ],
+      "answer": 0,
+      "why": "Anechoic chambers and wind tunnels are test facilities.",
+      "chunk": "testing"
+    },
+    {
+      "q": "Some products are checked by independent, third-party organisations to make sure they comply with legislation.",
+      "tf": true,
+      "why": "Independent scrutiny checks legislation compliance.",
+      "chunk": "testing"
+    },
+    {
+      "q": "Why should commercial tests reflect foreseeable conditions of use?",
+      "options": [
+        "So the results show how the product will really perform",
+        "So the test takes less time",
+        "So the product looks better",
+        "So no standards need to apply"
+      ],
+      "answer": 0,
+      "why": "A test only tells you something useful if it matches real use.",
+      "chunk": "testing"
+    }
+  ],
+  "written": [
+    {
+      "type": "describe",
+      "q": "Describe how a designer could critically analyse an existing commercial product, such as an electric drill.",
+      "marks": 4,
+      "points": [
+        "Identify the product's target market.",
+        "Identify the product's purpose.",
+        "Work out its likely specification criteria.",
+        "Judge how well it meets each criterion.",
+        "Take it apart (disassembly) to study how it was made.",
+        "Note features such as the cable clamp for safety or the handle size for anthropometrics.",
+        "Include its positive, desirable features, not only its weaknesses."
+      ],
+      "model": "The designer would identify who the drill is for and what it is for. They would work out the specification criteria it was probably designed to meet, and judge how well it meets each one. Taking it apart would show how it was made, such as its injection-moulded casing and replaceable brushes. The analysis should note its good features as well as its weaknesses.",
+      "note": "1 mark per point described, up to 4."
+    },
+    {
+      "type": "explain",
+      "q": "Explain why manufacturers test products carefully before they go on the market.",
+      "marks": 4,
+      "points": [
+        "Product safety is vital to avoid harm to users.",
+        "A fault found after launch can lead to a product recall.",
+        "A recall can cost more than 1000 times as much as fixing the fault at the design stage.",
+        "Some products must comply with legislation, and are checked by third-party organisations.",
+        "Tests that reflect real conditions of use show how the product will really perform."
+      ],
+      "model": "Safety is vital so that the product does not harm the people who use it. If a fault is only found after launch, the product may have to be recalled, which can cost more than 1000 times as much as fixing it at the design stage. Some products must also comply with legislation, and independent organisations check this before sale.",
+      "note": "1 mark per point explained, up to 4."
+    },
+    {
+      "type": "compare",
+      "q": "Compare critical analysis and evaluation.",
+      "marks": 4,
+      "points": [
+        "Critical analysis is an in-depth, objective study of the elements of a design.",
+        "Evaluation tests how well an idea or product meets its specification criteria.",
+        "Critical analysis is often carried out on existing commercial products; evaluation is carried out on your own ideas and product.",
+        "Both should be objective and backed by evidence.",
+        "Both should note good points as well as problems, and lead to ideas for modifications."
+      ],
+      "model": "Critical analysis is an in-depth, objective study of the elements of a design, often an existing commercial product, while evaluation tests how well your own ideas or product meet the specification. Both should be objective and backed by evidence, and both should note good features as well as problems so that they lead to ideas for modifications.",
+      "note": "1 mark per valid point of comparison, up to 4."
+    }
+  ],
+  "exam": {
+    "booklet": "5",
+    "page": 4,
+    "series": "June 2024",
+    "paper": "2",
+    "question": "12",
+    "marks": 2
+  },
+  "related": [
+    {
+      "id": "b08b-modelling-planning-evaluation",
+      "spec": "3.2.4"
+    },
+    {
+      "id": "b09b-third-party-feedback",
+      "spec": "3.2.5"
+    }
+  ]
+}

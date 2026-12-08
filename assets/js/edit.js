@@ -304,10 +304,36 @@ async function toWebp(file) {
   return { blob, width: w, height: hgt };
 }
 
+// A follow-up's image slot (v2 pages) is named after its sheet question: "Q4 follow-up".
+function followUpName(t, chunk, q) {
+  let n = 0;
+  for (const c of t.chunks) {
+    if (c === chunk) return `Q${n + q + 1} follow-up`;
+    n += (c.questions || []).length;
+  }
+  return null;
+}
+
+// Every slot that holds a single image: items, and the follow-ups of v2 sheet questions.
+function imageSlots(t) {
+  const out = [];
+  for (const c of t.chunks) {
+    for (const it of c.items) out.push({ chunk: c, obj: it, name: it.term, onReveal: !!it.imageOnReveal,
+      ref: { kind: "item", chunk: c.id, term: it.term } });
+    (c.questions || []).forEach((q, i) => q.followUp && out.push({ chunk: c, obj: q.followUp,
+      name: followUpName(t, c, i), onReveal: !!q.followUp.imageOnReveal, ref: { kind: "followup", chunk: c.id, q: i } }));
+  }
+  return out;
+}
+
 function findTarget(t, ref) {
   const chunk = t.chunks.find((c) => c.id === ref.chunk);
   if (!chunk) return null;
   if (ref.kind === "diagram") return chunk.diagram ? { chunk, obj: chunk.diagram, name: chunk.diagram.title || chunk.label } : null;
+  if (ref.kind === "followup") {
+    const fu = chunk.questions?.[ref.q]?.followUp;
+    return fu ? { chunk, obj: fu, name: followUpName(t, chunk, ref.q) } : null;
+  }
   const item = chunk.items.find((it) => it.term === ref.term);
   return item ? { chunk, obj: item, name: item.term } : null;
 }
@@ -389,8 +415,9 @@ async function imageDialog(ref) {
   const alt = h("input", { type: "text", value: now?.alt || target.obj.alt || name });
   const credit = h("input", { type: "text", value: now?.credit || "", placeholder: "e.g. Jane Smith · CC BY 4.0" });
   // Items only: a short teacher-written caption shown under the image (never used for questions,
-  // prints or audio). Saved with the image; an empty box removes it.
-  const caption = !isDiagram && h("textarea", { rows: 3 }, target.obj.caption || "");
+  // prints or audio). Saved with the image; an empty box removes it. Follow-ups have none.
+  const hasCaption = ref.kind === "item";
+  const caption = hasCaption && h("textarea", { rows: 3 }, target.obj.caption || "");
   const msg = status();
   let ready = null;
   const save = h("button", { type: "button", class: "btn-dark", disabled: true }, now ? "Save new image" : "Save image");
@@ -455,7 +482,7 @@ async function imageDialog(ref) {
 
   const details = () => ({ alt: alt.value.trim(), credit: credit.value.trim() });
   const setCaption = (o) => {
-    if (isDiagram) return;
+    if (!hasCaption) return;
     const c = caption.value.replace(/\s+/g, " ").trim();
     if (c) o.caption = c; else delete o.caption;
   };
@@ -799,9 +826,7 @@ async function yearsDialog() {
 function uncheckedCount() {
   const t = ctx?.topic?.();
   if (!t) return null;
-  let n = 0;
-  for (const c of t.chunks) for (const it of c.items) if (it.image?.unchecked) n++;
-  return n;
+  return imageSlots(t).filter((x) => x.obj.image?.unchecked).length;
 }
 
 const refresh = () => { ctx.rerender(); drawBar(); };
@@ -837,26 +862,24 @@ async function markChecked(ref, report = flash) {
 // Change opens the image panel; closing it comes back here while any are left.
 function reviewDialog() {
   if (needToken()) return;
-  const list = [];
-  for (const c of ctx.topic().chunks) for (const it of c.items) if (it.image?.unchecked) list.push({ chunk: c, it });
+  const list = imageSlots(ctx.topic()).filter((x) => x.obj.image?.unchecked);
   const count = h("p", { class: "rev-count", "aria-live": "polite" });
   const setCount = () => {
-    const n = list.filter((x) => x.it.image?.unchecked).length;
+    const n = list.filter((x) => x.obj.image?.unchecked).length;
     count.textContent = n ? `${n} of ${list.length} left to check` : "All checked.";
   };
   const grid = h("div", { class: "rev-grid" });
   const dlg = dialog("Review unchecked images", count, grid);
   dlg.classList.add("edit-dlg-wide");
-  for (const { chunk, it } of list) {
-    const ref = { kind: "item", chunk: chunk.id, term: it.term };
+  for (const { chunk, obj: it, name, onReveal, ref } of list) {
     const note = status();
-    const ok = h("button", { type: "button", class: "btn-dark", "aria-label": `Looks good: ${it.term}` }, icon("check"), "Looks good");
-    const change = h("button", { type: "button", class: "btn-line", "aria-label": `Change image: ${it.term}` }, icon("image"), "Change");
+    const ok = h("button", { type: "button", class: "btn-dark", "aria-label": `Looks good: ${name}` }, icon("check"), "Looks good");
+    const change = h("button", { type: "button", class: "btn-line", "aria-label": `Change image: ${name}` }, icon("image"), "Change");
     const btns = h("div", { class: "rev-btns" }, ok, change);
     const card = h("article", { class: "rev-card" },
       h("span", { class: "rev-img" }, h("img", { src: it.image.file, alt: it.image.alt || "" })),
-      h("h3", {}, it.term),
-      h("p", { class: "rev-chunk" }, chunk.label, it.imageOnReveal && h("span", { class: "rev-tag" }, "On reveal")),
+      h("h3", {}, name),
+      h("p", { class: "rev-chunk" }, chunk.label, onReveal && h("span", { class: "rev-tag" }, "On reveal")),
       it.image.alt && h("p", { class: "rev-alt" }, it.image.alt),
       it.image.credit && h("small", { class: "rev-credit" }, it.image.credit),
       btns, note);

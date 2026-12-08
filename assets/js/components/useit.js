@@ -7,6 +7,7 @@
 //   whatAmI  rounds[{ clues[], answer, options[] }]: each row is a round
 //   oddOne   { q, items[{ n, why }] }: each row is an item and why it could be the odd one out
 //   hotspot  the chunk's diagram (or its own), with the existing Explore / Name the parts
+// Its heading is the activity's own `title` ("Which model would you make?") or the form's name.
 
 import { h, fill, hint, shuffle } from "../dom.js";
 import { hotspot } from "./learn.js";
@@ -21,7 +22,7 @@ const lcFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 export function useItStep(chunk) {
   const u = chunk.useIt;
   const head = h("div", { class: "comp-head ui-head" },
-    h("h2", { id: `ui-${chunk.id}` }, TITLES[u.type] || "Apply"),
+    h("h2", { id: `ui-${chunk.id}` }, u.title || TITLES[u.type] || "Apply"),
     h("div", { class: "hints" }, hint("people", "Everyone answers"), hint("clock", "If time")));
 
   if (u.type === "hotspot") {
