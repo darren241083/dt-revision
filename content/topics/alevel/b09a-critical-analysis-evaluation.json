@@ -243,7 +243,12 @@
           "think": true,
           "followUp": {
             "q": "How can an analysis turn a weakness it finds into useful design work?",
-            "text": "Say **why** it is a weakness, propose a **change** to the shape or size, model the new version, then **test** whether it works better. An uncomfortable handle is an example."
+            "text": "Say **why** it is a weakness, propose a **change** to the shape or size, model the new version, then **test** whether it works better. An uncomfortable handle is an example.",
+            "image": {
+              "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q6-follow-up.webp",
+              "alt": "A designer sketches new handle shapes in a sketchbook beside a foam handle model.",
+              "credit": "AI-generated image"
+            }
           },
           "covers": [
             "Good points too"
