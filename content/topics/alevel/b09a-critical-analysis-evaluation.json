@@ -94,7 +94,12 @@
           "a": "**Critical analysis** is an in-depth, **objective** study of the elements of a design, linked to research. **Evaluation** tests how well an idea or product meets its **specification** criteria.",
           "followUp": {
             "q": "What makes an evaluation strong, rather than just a list of opinions?",
-            "text": "It says **what was tested**, what happened, why it matters and **what should change next**. Words like \"good\" or \"strong\" need **evidence** behind them."
+            "text": "It says **what was tested**, what happened, why it matters and **what should change next**. Words like \"good\" or \"strong\" need **evidence** behind them.",
+            "image": {
+              "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q1-follow-up.webp",
+              "alt": "A designer ticks off a printed checklist beside a small robot-arm prototype on a workshop bench.",
+              "credit": "AI-generated image"
+            }
           },
           "covers": [
             "Critical analysis",
