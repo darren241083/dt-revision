@@ -1,0 +1,742 @@
+{
+  "id": "b09b-third-party-feedback",
+  "level": "alevel",
+  "title": "Third-party feedback",
+  "titleMark": "feedback",
+  "spec": [
+    "3.2.5"
+  ],
+  "section": "2",
+  "materials": [],
+  "book": {
+    "title": "My Revision Notes: AQA A Level Design and Technology: Product Design",
+    "pages": "140–141"
+  },
+  "lesson": {
+    "part": 2,
+    "of": 2
+  },
+  "audio": null,
+  "needs": [
+    "Explain what third-party feedback is and why it helps designers improve products.",
+    "Describe BSI standards, with examples, and what the BSI Kitemark and CE mark show.",
+    "Describe how focus groups are run and what designers can learn from their activities."
+  ],
+  "doNow": [
+    {
+      "q": "Electric drill: which feature shows safety, and which shows anthropometrics?",
+      "a": "Safety: the cable clamp. Anthropometrics: the size of the handle.",
+      "from": "3.2.5"
+    },
+    {
+      "q": "Name the three kinds of model a designer might make.",
+      "a": "Sketch models, scale models and full-size models.",
+      "from": "3.2.4"
+    },
+    {
+      "q": "Name the stages of the product life cycle, in order.",
+      "a": "Introduction, evolution and growth, maturity, decline (then replacement).",
+      "from": "3.2.3.4"
+    }
+  ],
+  "chunks": [
+    {
+      "id": "feedback",
+      "label": "Why use third-party feedback",
+      "icon": "people",
+      "pages": "140",
+      "summary": "Independent, unbiased views from outside the design team, used to improve ideas and products.",
+      "items": [
+        {
+          "term": "Third-party feedback",
+          "tags": [],
+          "text": "Third-party feedback is independent, unbiased opinion of ideas and products from people outside the design team. It brings in views beyond the designer's own assumptions, from people such as users, clients, technicians, experts and retailers."
+        },
+        {
+          "term": "Independent evaluations",
+          "tags": [],
+          "text": "Designers need to use independent evaluations of their ideas and their products, not only their own. The feedback should lead to modifications: listing comments without showing what changed, and why, is not a complete evaluation."
+        },
+        {
+          "term": "Greater chance of success",
+          "tags": [],
+          "text": "Modifications and developments based on third-party feedback have a greater chance of success. They reflect unbiased views rather than the design team's own views and assumptions."
+        }
+      ],
+      "questions": [
+        {
+          "q": "In your own words, explain what third-party feedback is.",
+          "a": "**Independent**, **unbiased** opinions about a design or product from people **outside the design team**. It gives an **objective** view.",
+          "followUp": {
+            "q": "Who might give third-party feedback on a new product?",
+            "text": "People such as **users**, clients, technicians, **manufacturing specialists**, experts and retailers. They bring views beyond the **designer's own assumptions**."
+          },
+          "covers": [
+            "Third-party feedback"
+          ]
+        },
+        {
+          "q": "Name two things designers need independent evaluations of, and say what that feedback should lead to.",
+          "a": "Their **ideas** and their **products**. The feedback should inform **modifications and developments** to the design.",
+          "followUp": {
+            "q": "A designer collects people's comments and lists them in their folder. Is that a complete evaluation?",
+            "text": "No. A complete evaluation shows **what changed** because of the feedback, and **why**. Just reporting comments is **not complete**."
+          },
+          "covers": [
+            "Independent evaluations"
+          ]
+        },
+        {
+          "q": "Why are changes based on third-party feedback more likely to succeed than changes based only on the design team's views?",
+          "a": "They reflect **unbiased**, independent views, not just the **design team's own** views. People outside the team see past the designer's **assumptions**, so the changes have a greater **chance of success**.",
+          "think": true,
+          "followUp": {
+            "q": "How can a designer make the feedback they collect as objective as possible?",
+            "text": "Ask **neutral questions**, test with **more than one person**, and choose people who **represent the intended users**. Record what people do, as well as what they say."
+          },
+          "covers": [
+            "Greater chance of success"
+          ]
+        }
+      ],
+      "useIt": {
+        "type": "whatAmI",
+        "title": "What am I?",
+        "rounds": [
+          {
+            "clues": [
+              "I come from people outside the design team.",
+              "I am independent and unbiased.",
+              "I give an objective view of ideas and products."
+            ],
+            "answer": "Third-party feedback",
+            "options": [
+              "Third-party feedback",
+              "The design team's opinion",
+              "A product recall",
+              "A specification"
+            ]
+          },
+          {
+            "clues": [
+              "I am a change made to a design after it has been evaluated.",
+              "I have a greater chance of success when I reflect unbiased views.",
+              "A complete evaluation shows what I am and why I was made."
+            ],
+            "answer": "A modification",
+            "options": [
+              "A modification",
+              "A mood board",
+              "A standard",
+              "A focus group"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "standards",
+      "label": "Standards and certification",
+      "icon": "shield",
+      "pages": "140",
+      "summary": "BSI quality and safety standards, and the marks that show a product has been certified.",
+      "items": [
+        {
+          "term": "Standards",
+          "tags": [],
+          "text": "Standards are requirements for processes and products, often set by legislation. The British Standards Institution (BSI) offers quality and safety certification standards, which can define dimensions, test methods and safety requirements."
+        },
+        {
+          "term": "BS 8887",
+          "tags": [],
+          "text": "BS 8887 is a BSI standard covering how products are manufactured, assembled and disassembled, and how they are processed at the end of their life."
+        },
+        {
+          "term": "BS 1363",
+          "tags": [],
+          "text": "BS 1363 is the standard for 13-amp plugs, sockets and related equipment. It is one example of a quality and safety certification standard.",
+          "image": {
+            "file": "assets/img/alevel/b09b-third-party-feedback/bs-1363.webp",
+            "alt": "A white UK three-pin plug beside a white wall socket.",
+            "credit": "Basic_earth_pin_operated_shutter_socket.jpg : Deucharman ( talk ). Original uploader was Deucharman at en.wikipedia derivative work: Maca eglarest ( talk ) · Public Domain",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "ASTM F3078",
+          "tags": [],
+          "text": "ASTM F3078 covers x-ray analysis of paint samples to check for lead in toys. Checking the chemical content of the materials and finishes used on children's toys is part of making them safe."
+        },
+        {
+          "term": "BSI Kitemark and CE mark",
+          "tags": [],
+          "text": "The BSI Kitemark and the CE mark are symbols on products that show certification has been achieved. They show that the product conforms to the standards that apply to it.",
+          "image": {
+            "file": "assets/img/alevel/b09b-third-party-feedback/bsi-kitemark-and-ce-mark.webp",
+            "alt": "The letters CE painted in large pale blue shapes on a dark wall.",
+            "credit": "bixentro · CC BY 2.0",
+            "unchecked": true
+          }
+        }
+      ],
+      "questions": [
+        {
+          "q": "Name the three example standards on the page, and give what each one covers.",
+          "a": "BS 8887: manufacture, assembly, disassembly and **end-of-life processing**. BS 1363: **13-amp plugs**, sockets and related equipment. ASTM F3078: x-ray checks of paint for **lead in toys**.",
+          "followUp": {
+            "q": "Why would a toy maker have the paint and finishes on a toy tested before it is sold?",
+            "text": "To check that the **chemical content** of the materials and finishes is safe, such as no **lead** in the paint. Standards set agreed **test methods**, so every product is checked the same way.",
+            "image": {
+              "file": "assets/img/alevel/b09b-third-party-feedback/q4-follow-up.webp",
+              "alt": "A pile of brightly painted wooden spinning tops.",
+              "credit": "Art Projects MKCL KF · CC BY-SA 4.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "BS 8887",
+            "BS 1363",
+            "ASTM F3078"
+          ]
+        },
+        {
+          "q": "Say what standards are, and name the UK body that offers quality and safety certification standards.",
+          "a": "Standards are **requirements for processes and products**, often set by **legislation**. The **British Standards Institution (BSI)** offers them.",
+          "followUp": {
+            "q": "What kinds of thing can a British Standard define?",
+            "text": "**Dimensions**, **test methods**, **safety requirements** and accepted good practice. This means products can be assessed consistently.",
+            "image": {
+              "file": "assets/img/alevel/b09b-third-party-feedback/q5-follow-up.webp",
+              "alt": "Close-up of the main and vernier scales on a metal caliper.",
+              "credit": "Peter Southwood · CC BY-SA 3.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Standards"
+          ]
+        },
+        {
+          "q": "A company says its new electric heater is safe. Why does a BSI Kitemark or CE mark on the heater give buyers more confidence than the company's own claim?",
+          "a": "The mark shows the heater has achieved **certification**: it **conforms to the standards** that apply. That is an **independent** check, not just the maker's own opinion.",
+          "think": true,
+          "followUp": {
+            "q": "Can one mark show that a product meets every requirement that applies to it?",
+            "text": "No. Designers must find out **which standards or directives apply** to their product, rather than assume that **one mark covers every requirement**.",
+            "image": {
+              "file": "assets/img/alevel/b09b-third-party-feedback/q6-follow-up.webp",
+              "alt": "A product rating label with the CE mark beside a block of compliance text.",
+              "credit": "Marc Mongenet · CC BY-SA 4.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "BSI Kitemark and CE mark"
+          ]
+        }
+      ],
+      "useIt": {
+        "type": "match",
+        "title": "What does each one cover?",
+        "pairs": [
+          {
+            "term": "BS 8887",
+            "def": "Manufacture, assembly, disassembly and end-of-life processing"
+          },
+          {
+            "term": "BS 1363",
+            "def": "13-amp plugs, sockets and related equipment"
+          },
+          {
+            "term": "ASTM F3078",
+            "def": "X-ray analysis of paint for lead in toys"
+          },
+          {
+            "term": "BSI Kitemark and CE mark",
+            "def": "Show that certification has been achieved"
+          },
+          {
+            "term": "Standards",
+            "def": "Requirements for processes and products"
+          }
+        ]
+      }
+    },
+    {
+      "id": "focus",
+      "label": "Focus groups",
+      "icon": "target",
+      "pages": "140–141",
+      "summary": "Members of the public, paid to give their views, so products appeal to the people who will buy them.",
+      "items": [
+        {
+          "term": "Focus groups",
+          "tags": [],
+          "text": "Focus groups are market research sessions with members of particular demographic groups. Run by independent market research organisations, they play a key role in making sure products appeal to consumers to buy and use."
+        },
+        {
+          "term": "Market research",
+          "tags": [],
+          "text": "Market research is independent inquiry into how consumers use products. It can look at competing products, price points, trends, gaps and customer behaviour, and it should inform design decisions."
+        },
+        {
+          "term": "Demographic group",
+          "tags": [],
+          "text": "A demographic group is a specific category of the population. Focus group members are members of the public from the demographic groups that suit the product."
+        },
+        {
+          "term": "How a focus group works",
+          "tags": [],
+          "text": "Members of the public are invited and paid to attend meetings where they give their views on products. Various activities are carried out during the meetings, and the results are recorded."
+        },
+        {
+          "term": "Questioning, handling and videos",
+          "tags": [],
+          "text": "Direct questioning and group discussions can show the right price level for a product. Handling the products shows how comfortable they are to use, and videos and presentations show how likely an advertising strategy is to succeed."
+        },
+        {
+          "term": "Sketching, suggestions and mood boards",
+          "tags": [],
+          "text": "Sketching ideas and logos tests the strength of a brand identity. Suggestions for improvement can show how easy control panels or screens are to navigate, and creating mood boards shows favourite colours for products."
+        },
+        {
+          "term": "Throughout the design process",
+          "tags": [],
+          "text": "Focus groups take part in activities throughout the design process, not only in the final evaluation of the product. Group discussion shows shared attitudes, but the findings are qualitative and may not represent the whole population."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Who are focus group members, who organises the group, and how are members persuaded to attend?",
+          "a": "Members of the public from the right **demographic groups**. It is organised by independent **market research organisations**, and members are **invited and paid** to attend meetings, where their views and activities are recorded.",
+          "followUp": {
+            "q": "What is market research, and what can it look at?",
+            "text": "Independent inquiry into how **consumers use products**. It can look at **competing products**, price points, trends, gaps and customer behaviour, to **inform design decisions**."
+          },
+          "covers": [
+            "Focus groups",
+            "Market research",
+            "Demographic group",
+            "How a focus group works"
+          ]
+        },
+        {
+          "q": "Complete: direct questioning shows … ; handling the products shows … ; creating mood boards shows … .",
+          "a": "Direct questioning and discussion: the right **pricing level**. Handling the products: how **comfortable** they are to use. Mood boards: **favourite colours** for products.",
+          "followUp": {
+            "q": "What could videos, sketching logos and suggestions for improvement each tell a designer?",
+            "text": "Videos and presentations: whether an **advertising strategy** is likely to succeed. Sketching ideas and logos: the strength of the **brand identity**. Suggestions for improvement: how easy **control panels or screens** are to navigate.",
+            "imageOnReveal": true,
+            "image": {
+              "file": "assets/img/alevel/b09b-third-party-feedback/q8-follow-up.webp",
+              "alt": "A touchscreen display in a light wooden frame on a desk.",
+              "credit": "Barney Livingston from Brighton, UK · CC BY-SA 2.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Questioning, handling and videos",
+            "Sketching, suggestions and mood boards"
+          ]
+        },
+        {
+          "q": "A team shows a focus group only the finished product. What is missed, and when else could the group help?",
+          "a": "Focus groups can help **throughout the design process**, not just at the **final evaluation**. Early on, sketching logos or making mood boards could shape the **brand identity and colours** before the design is fixed.",
+          "think": true,
+          "followUp": {
+            "q": "Can a designer assume a focus group's views are true of everyone who might buy the product?",
+            "text": "No. **Group dynamics** can sway what people say, so the findings are **qualitative evidence**. They may not represent the **whole population**.",
+            "image": {
+              "file": "assets/img/alevel/b09b-third-party-feedback/q9-follow-up.webp",
+              "alt": "A group of adults sitting around a small table in a meeting room, talking.",
+              "credit": "Ngozi Stella Udechukwu · CC BY-SA 4.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Throughout the design process"
+          ]
+        }
+      ],
+      "useIt": {
+        "type": "which",
+        "title": "Which focus group activity would you use?",
+        "scenarios": [
+          {
+            "q": "A company is launching a new reusable water bottle and needs to decide what to charge for it.",
+            "tools": [
+              "Direct questioning and group discussions",
+              "Creating mood boards",
+              "Sketching ideas and logos",
+              "Physical interaction with products"
+            ],
+            "tool": 0,
+            "reasons": [
+              "Asking people directly can show the right pricing level",
+              "It shows people's favourite colours for products",
+              "It tests the strength of a brand identity",
+              "It shows how comfortable a product is to use"
+            ],
+            "reason": 0
+          },
+          {
+            "q": "A team is designing a new hairdryer and wants to know whether its handle feels good to hold.",
+            "tools": [
+              "Physical interaction with products",
+              "Videos and presentations",
+              "Direct questioning and group discussions",
+              "Creating mood boards"
+            ],
+            "tool": 0,
+            "reasons": [
+              "Handling the product shows how comfortable it is to use",
+              "It shows how likely an advertising strategy is to succeed",
+              "It shows the right pricing level",
+              "It shows people's favourite colours for products"
+            ],
+            "reason": 0
+          },
+          {
+            "q": "A coffee machine has a new touchscreen, and the makers want to know if people can find their way around it.",
+            "tools": [
+              "Suggestions for product improvement",
+              "Sketching ideas and logos",
+              "Videos and presentations",
+              "Creating mood boards"
+            ],
+            "tool": 0,
+            "reasons": [
+              "Suggestions can show how easy control panels or screens are to navigate",
+              "It tests the strength of a brand identity",
+              "It shows how likely an advertising strategy is to succeed",
+              "It shows people's favourite colours for products"
+            ],
+            "reason": 0
+          }
+        ]
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "term": "Third-party feedback",
+      "def": "Independent, unbiased opinions from people outside the design team."
+    },
+    {
+      "term": "Standards",
+      "def": "Requirements for processes and products, often set by legislation."
+    },
+    {
+      "term": "BSI Kitemark and CE mark",
+      "def": "Symbols on products showing they conform to standards."
+    },
+    {
+      "term": "Focus group",
+      "def": "Market research with members of particular demographic groups."
+    },
+    {
+      "term": "Market research",
+      "def": "Independent inquiry into how consumers use products."
+    },
+    {
+      "term": "Demographic group",
+      "def": "A specific category of the population."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What is third-party feedback?",
+      "options": [
+        "Independent, unbiased opinions from people outside the design team",
+        "The design team's own review of its work",
+        "A notice that a product is being recalled",
+        "The list of criteria a design must meet"
+      ],
+      "answer": 0,
+      "why": "It gives an objective, independent view of ideas and products.",
+      "chunk": "feedback"
+    },
+    {
+      "q": "Modifications based on unbiased views have a greater chance of success than those based only on the design team's views.",
+      "tf": true,
+      "why": "Outside views get past the design team's own assumptions.",
+      "chunk": "feedback"
+    },
+    {
+      "q": "Listing people's comments, without showing what changed, is a complete evaluation.",
+      "tf": false,
+      "why": "Feedback should lead to modifications, and the evaluation should show what changed and why.",
+      "chunk": "feedback"
+    },
+    {
+      "q": "Which of these would NOT give third-party feedback on a product?",
+      "options": [
+        "The design team who created it",
+        "A user",
+        "A retailer",
+        "A technician"
+      ],
+      "answer": 0,
+      "why": "Third-party feedback comes from people outside the design team.",
+      "chunk": "feedback"
+    },
+    {
+      "q": "Which of these helps make feedback more objective?",
+      "options": [
+        "Asking neutral questions",
+        "Asking only one person",
+        "Asking leading questions",
+        "Recording only what people say"
+      ],
+      "answer": 0,
+      "why": "Neutral questions, several people and recording what people do all help.",
+      "chunk": "feedback"
+    },
+    {
+      "q": "What does BS 1363 cover?",
+      "options": [
+        "13-amp plugs, sockets and related equipment",
+        "Lead in the paint on toys",
+        "End-of-life processing of products",
+        "How focus groups are run"
+      ],
+      "answer": 0,
+      "why": "BS 1363 is the standard for 13-amp plugs and sockets.",
+      "chunk": "standards"
+    },
+    {
+      "q": "Which standard covers x-ray analysis of paint samples to check for lead in toys?",
+      "options": [
+        "ASTM F3078",
+        "BS 8887",
+        "BS 1363",
+        "CE mark"
+      ],
+      "answer": 0,
+      "why": "ASTM F3078 checks paint on toys for lead.",
+      "chunk": "standards"
+    },
+    {
+      "q": "BS 8887 covers…",
+      "options": [
+        "manufacture, assembly, disassembly and end-of-life processing",
+        "13-amp plugs and sockets",
+        "lead in toy paint",
+        "pricing levels for products"
+      ],
+      "answer": 0,
+      "why": "BS 8887 follows a product from manufacture to the end of its life.",
+      "chunk": "standards"
+    },
+    {
+      "q": "The BSI Kitemark and the CE mark show that certification has been achieved.",
+      "tf": true,
+      "why": "They are symbols on products that conform to standards.",
+      "chunk": "standards"
+    },
+    {
+      "q": "What are standards?",
+      "options": [
+        "Requirements for processes and products",
+        "Opinions given by users in a focus group",
+        "The design team's favourite ideas",
+        "Symbols for recycling"
+      ],
+      "answer": 0,
+      "why": "Standards are requirements, often set by legislation, for processes and products.",
+      "chunk": "standards"
+    },
+    {
+      "q": "One mark on a product always shows that it meets every requirement that applies to it.",
+      "tf": false,
+      "why": "Designers must find out which standards or directives apply to their product.",
+      "chunk": "standards"
+    },
+    {
+      "q": "Who organises focus groups?",
+      "options": [
+        "Independent market research organisations",
+        "The British Standards Institution",
+        "The product's design team",
+        "Retailers"
+      ],
+      "answer": 0,
+      "why": "Independent organisations keep the feedback unbiased.",
+      "chunk": "focus"
+    },
+    {
+      "q": "What is a demographic group?",
+      "options": [
+        "A specific category of the population",
+        "A team of designers",
+        "A set of safety standards",
+        "A group of competing products"
+      ],
+      "answer": 0,
+      "why": "Focus group members come from the demographic groups that suit the product.",
+      "chunk": "focus"
+    },
+    {
+      "q": "Focus group members are invited and paid to attend meetings and give their views.",
+      "tf": true,
+      "why": "They are members of the public, paid to take part.",
+      "chunk": "focus"
+    },
+    {
+      "q": "Which focus group activity can show the right pricing level for a product?",
+      "options": [
+        "Direct questioning and group discussions",
+        "Creating mood boards",
+        "Sketching ideas and logos",
+        "Physical interaction with products"
+      ],
+      "answer": 0,
+      "why": "Asking people directly shows what they would pay.",
+      "chunk": "focus"
+    },
+    {
+      "q": "In a focus group, creating mood boards can show…",
+      "options": [
+        "favourite colours for products",
+        "the right pricing level",
+        "how comfortable a product is",
+        "how easy a screen is to navigate"
+      ],
+      "answer": 0,
+      "why": "Mood boards show the colours people like.",
+      "chunk": "focus"
+    },
+    {
+      "q": "In a focus group, sketching ideas and logos can test…",
+      "options": [
+        "the strength of a brand identity",
+        "the right pricing level",
+        "how comfortable a product is",
+        "the lead content of paint"
+      ],
+      "answer": 0,
+      "why": "Logos and sketches show how strong a brand identity is.",
+      "chunk": "focus"
+    },
+    {
+      "q": "Which focus group activity shows how comfortable a product is to use?",
+      "options": [
+        "Physical interaction with products",
+        "Videos and presentations",
+        "Creating mood boards",
+        "Sketching ideas and logos"
+      ],
+      "answer": 0,
+      "why": "People need to handle a product to judge its comfort.",
+      "chunk": "focus"
+    },
+    {
+      "q": "Focus groups should only be used in the final evaluation of a product.",
+      "tf": false,
+      "why": "They take part in activities throughout the design process.",
+      "chunk": "focus"
+    },
+    {
+      "q": "A focus group's findings always represent the whole population.",
+      "tf": false,
+      "why": "Group dynamics can sway answers, so findings are qualitative evidence.",
+      "chunk": "focus"
+    },
+    {
+      "q": "What is market research?",
+      "options": [
+        "Independent inquiry into how consumers use products",
+        "Testing a product in a wind tunnel",
+        "Writing a design specification",
+        "Certifying a product to a standard"
+      ],
+      "answer": 0,
+      "why": "It looks at products, prices, trends and customer behaviour to inform decisions.",
+      "chunk": "focus"
+    }
+  ],
+  "written": [
+    {
+      "type": "explain",
+      "q": "Explain why designers use third-party feedback when developing a product.",
+      "marks": 4,
+      "points": [
+        "It gives independent, unbiased opinions from people outside the design team.",
+        "It brings views beyond the designer's own assumptions.",
+        "Modifications based on unbiased views have a greater chance of success.",
+        "The feedback informs modifications and developments to ideas and products.",
+        "Certification to standards, such as the BSI Kitemark, gives an independent check of safety and quality.",
+        "Focus groups help make sure the product appeals to consumers to buy and use."
+      ],
+      "model": "Third-party feedback gives independent, unbiased opinions from people outside the design team, so it gets past the designer's own assumptions. Modifications based on these views have a greater chance of success than changes based only on the team's views. Certification to standards gives an independent check of safety and quality, and focus groups help make sure the product appeals to the people who will buy and use it.",
+      "note": "1 mark per point explained, up to 4."
+    },
+    {
+      "type": "describe",
+      "q": "Describe how a focus group could be used to help develop a new hairdryer.",
+      "marks": 4,
+      "points": [
+        "An independent market research organisation organises the focus group.",
+        "Members of the public are chosen from the demographic groups the hairdryer is aimed at.",
+        "They are invited and paid to attend meetings and give their views.",
+        "Handling the hairdryer shows how comfortable it is to use.",
+        "Direct questioning and group discussion show the right pricing level.",
+        "Activities such as mood boards or sketching logos show favourite colours or brand identity.",
+        "The activities are recorded, and the group can be used throughout the design process."
+      ],
+      "model": "An independent market research organisation would invite members of the public from the demographic groups the hairdryer is aimed at, and pay them to attend meetings. They could handle prototypes to show how comfortable the hairdryer is to hold, and discuss what they would pay for it. Mood boards could show their favourite colours. The activities would be recorded and used to modify the design.",
+      "note": "1 mark per point described, up to 4."
+    },
+    {
+      "type": "evaluate",
+      "q": "Evaluate the use of focus groups in the testing and evaluation of products.",
+      "marks": 6,
+      "points": [
+        "Members come from the product's target demographic groups, so their views are relevant.",
+        "They are organised independently, so the feedback is unbiased rather than the design team's view.",
+        "A range of activities shows pricing, comfort, advertising, brand identity, ease of use of controls and favourite colours.",
+        "They can be used throughout the design process, not only at the final evaluation.",
+        "Group dynamics can sway what people say, so findings are qualitative evidence.",
+        "A small group may not represent the whole population.",
+        "Justified conclusion, e.g. valuable for making products appeal to consumers, as long as findings are checked with other evidence."
+      ],
+      "model": "Focus groups are organised by independent market research organisations, using members of the public from the product's target demographic groups, so the feedback is unbiased and relevant to the people who will buy it. A range of activities can show the right price, how comfortable a product is, how easy its controls are to navigate and which colours people prefer, and they can be used throughout the design process rather than only at the end. However, group dynamics can sway what people say, so the findings are qualitative and a small group may not represent the whole population. Overall, focus groups are valuable for making sure products appeal to consumers, as long as their findings are treated with care and checked with other evidence.",
+      "note": "Tick the points made, then use the levels under the model answer to decide the mark.",
+      "levels": [
+        {
+          "level": 3,
+          "marks": "5–6",
+          "text": "Detailed, balanced points on both sides, with a justified conclusion."
+        },
+        {
+          "level": 2,
+          "marks": "3–4",
+          "text": "Some points, mostly on one side, or a conclusion that isn't justified."
+        },
+        {
+          "level": 1,
+          "marks": "1–2",
+          "text": "Simple points, with no conclusion."
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "booklet": "4",
+    "page": 8,
+    "series": "June 2023",
+    "paper": "2",
+    "question": "7",
+    "marks": 4
+  },
+  "related": [
+    {
+      "id": "b09a-critical-analysis-evaluation",
+      "spec": "3.2.5"
+    },
+    {
+      "id": "b08a-design-brief-research-ideas",
+      "spec": "3.2.4"
+    }
+  ]
+}
