@@ -130,7 +130,12 @@
           "followUp": {
             "q": "A toy failed its \"ease of storage\" criterion because it didn't fit the toy box. Give three modification ideas.",
             "text": "Specific changes to its **dimensions**, sketches of a simple **folding mechanism**, or sketches of a **kit form** that packs away more easily.",
-            "imageOnReveal": true
+            "imageOnReveal": true,
+            "image": {
+              "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q3-follow-up.webp",
+              "alt": "Flat wooden toy parts laid out beside sketches of how the kit folds and packs into a box.",
+              "credit": "AI-generated image"
+            }
           },
           "covers": [
             "Methodical checking",
