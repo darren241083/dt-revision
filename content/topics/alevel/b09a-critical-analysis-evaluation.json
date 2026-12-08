@@ -16,7 +16,10 @@
     "part": 1,
     "of": 2
   },
-  "audio": null,
+  "audio": {
+    "file": "assets/audio/alevel/b09a-critical-analysis-evaluation.m4a",
+    "length": 338
+  },
   "needs": [
     "Explain what critical analysis and evaluation mean.",
     "Describe how a specification is used to check ideas and the final design.",
