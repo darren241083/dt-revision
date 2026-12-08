@@ -15,6 +15,12 @@ export function h(tag, attrs = {}, ...kids) {
   return el;
 }
 
+// Key words: text marked "**sketch model**" (sheet answers and follow-up details) becomes a
+// highlighted <strong class="kw">: bold on a teal tint, so it still shows in black and white.
+export const marked = (text) => String(text ?? "").split(/\*\*(.+?)\*\*/g)
+  .map((part, i) => (i % 2 ? h("strong", { class: "kw" }, part) : part));
+export const unmarked = (text) => String(text ?? "").replace(/\*\*(.+?)\*\*/g, "$1");
+
 // Line icons, 24×24, drawn with currentColor.
 const ICONS = {
   tap: '<path d="M9 11V5a1.5 1.5 0 0 1 3 0v5"/><path d="M12 10V8.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.7-2.3L4.5 15.8a1.6 1.6 0 0 1 2.4-2.1L9 15.5"/>',

@@ -37,6 +37,35 @@ export function loadTopic(level, id) {
   return topics.get(key);
 }
 
+// Lesson format v2 (7 Dec 2026): a topic is v2 when every chunk has sheet questions. Any other
+// topic keeps the old Lesson mode and Lesson notes sheet until it is converted.
+export function isV2(topic) {
+  const chunks = topic?.chunks;
+  return Array.isArray(chunks) && chunks.length > 0 &&
+    chunks.every((c) => Array.isArray(c.questions) && c.questions.length > 0);
+}
+
+// v2 exam reference: a single question ({booklet, page, series, paper?, question, marks}; GCSE
+// has no paper), a list of up to four of those (GCSE), a booklet section
+// ({booklet, topic, pageFrom, pageTo, questions}), or null.
+export function examKind(exam) {
+  if (Array.isArray(exam)) return exam.length ? "list" : null;
+  if (!exam || typeof exam !== "object") return null;
+  if (exam.pageFrom != null) return "section";
+  if (exam.page != null) return "question";
+  return null;
+}
+
+// content/booklets.json: { <level>: { <booklet id>: { title, link } } }. Missing file: no titles.
+let booklets;
+export function loadBooklets() {
+  booklets ||= fetchJSON("content/booklets.json").catch(() => ({}));
+  return booklets;
+}
+
+// courses.json years.*.locked (v2): built pages Locked for that year. Missing means none.
+export const isLocked = (year, id) => Array.isArray(year?.locked) && year.locked.includes(id);
+
 // Loads several built topics; one that fails to load is left out. Returns Map id → topic.
 export async function loadTopics(level, ids) {
   const out = new Map();

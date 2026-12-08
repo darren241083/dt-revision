@@ -124,7 +124,7 @@ function stepThrough(it, chunk) {
 
 /* ---------- Hotspot diagram ---------- */
 
-function hotspot(d, chunk) {
+export function hotspot(d, chunk) {
   const parts = d.parts;
   let mode = "explore", cur = 0;
   const seen = new Set([0]);

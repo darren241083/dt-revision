@@ -3,7 +3,8 @@
 // Views, kept in the URL hash so Back works and a stage can be linked to:
 //   (no hash)               topic overview
 //   #lesson/<stage>         a Lesson-mode stage
-//   #lesson/learn/<chunk>   one Learn chunk
+//   #lesson/learn/<chunk>   one Learn chunk (v2: its Questions step)
+//   #lesson/learn/<chunk>/apply   v2 only: the chunk's Apply step
 //   #revise/<stage>         a Revise-mode stage
 //   #print, #print/filled   topic overview, Before the lesson card in view, that Lesson notes
 //                           sheet ready to print (Ctrl+P prints it)
@@ -13,13 +14,16 @@
 
 import { h, icon, hint, shuffle } from "./dom.js";
 import * as store from "./store.js";
-import { findTopic, loadCourses, loadTopic, loadTopics, YEAR_IDS, yearShort } from "./data.js";
+import { findTopic, isV2, loadBooklets, loadCourses, loadTopic, loadTopics, YEAR_IDS, yearShort } from "./data.js";
 import { doNowTopUp } from "./questions.js";
 import { timer } from "./components/timer.js";
 import { revealGroup } from "./components/reveal.js";
 import { whatAmI } from "./components/whatami.js";
 import { mindMap } from "./components/mindmap.js";
 import { learnChunk, learnStep, quickCheck } from "./components/learn.js";
+import { questionCards, questionsStep } from "./components/sheetq.js";
+import { useItStep } from "./components/useit.js";
+import { examStage } from "./components/examcard.js";
 import { whichTool, oddOneOut } from "./components/apply.js";
 import { matchPairs, putInOrder } from "./components/recall.js";
 import { quiz, fixList, fixRows } from "./components/quiz.js";
@@ -70,15 +74,30 @@ const MODES = {
   }
 };
 
+// Lesson format v2 (docs: lesson format v2): three Lesson stages. Learn has two steps per chunk,
+// Questions then Apply (Apply only when the chunk has useIt). Revise mode is the same for both.
+const LESSON_V2 = [
+  { id: "do-now", label: "Do now", sub: "Earlier topics", title: "Do now",
+    hints: [["tap", "Tap a card to reveal"]], tip: "Answers on whiteboards. Walk the room and scan the question sheets meanwhile." },
+  { id: "learn", label: "Learn", sub: (t) => `${t.chunks.length} chunks`,
+    tip: "Reveal the answer, ask the follow-up, then show the detail. Pupils correct their sheets as you go." },
+  { id: "exam", label: "Exam question", sub: "From the booklet", title: "Exam question",
+    tip: "Cover, answer, slide, improve, compare." }
+];
+const hasApply = (c) => !!(c && c.useIt && c.useIt.type);
+
 // Results from this visit only (quiz progress and answers). Never saved.
 const session = { quiz: null, written: null, organiser: null, doNow: null };
 
 const S = {
   topic: null, level: null, course: null, entry: null, section: null, year: null,
+  booklets: null, // content/booklets.json (v2 exam card titles and links)
+  v2: false, // lesson format v2 (every chunk has sheet questions); see data.js isV2
   view: "overview",
   mode: store.get("mode", "revise") === "lesson" ? "lesson" : "revise",
   stage: 0,
   chunk: 0,
+  part: "q", // v2 Learn step: "q" (Questions) or "apply"
   visited: { lesson: new Set(), revise: new Set() }
 };
 
@@ -103,32 +122,42 @@ applyTeach();
 
 /* ---------- Routing ---------- */
 
-function hashFor(mode, stage, chunk = 0) {
+function hashFor(mode, stage, chunk = 0, part = "q") {
   const st = MODES[mode].stages[stage];
-  return `#${mode}/${st.id}` + (st.id === "learn" ? `/${S.topic.chunks[chunk].id}` : "");
+  if (st.id !== "learn") return `#${mode}/${st.id}`;
+  const apply = S.v2 && mode === "lesson" && part === "apply" && hasApply(S.topic.chunks[chunk]);
+  return `#${mode}/learn/${S.topic.chunks[chunk].id}` + (apply ? "/apply" : "");
 }
 
 function parseHash() {
-  const [mode, stageId, chunkId] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const [mode, stageId, chunkId, partId] = decodeURIComponent(location.hash.slice(1)).split("/");
   if (!MODES[mode]) return { view: "overview" };
   const stages = MODES[mode].stages;
   const stage = Math.max(0, stages.findIndex((s) => s.id === stageId));
   const chunk = stages[stage].id === "learn" ? Math.max(0, S.topic.chunks.findIndex((c) => c.id === chunkId)) : 0;
-  return { view: "stage", mode, stage, chunk };
+  const part = S.v2 && mode === "lesson" && stages[stage].id === "learn" && partId === "apply" && hasApply(S.topic.chunks[chunk]) ? "apply" : "q";
+  return { view: "stage", mode, stage, chunk, part };
 }
 
-// Every place Back/Next can land in a mode, in order. Learn is one place per chunk.
+// Every place Back/Next can land in a mode, in order. Learn is one place per chunk; in v2 Lesson
+// mode, two per chunk (Questions, then Apply when the chunk has one).
 function sequence(mode) {
+  const v2 = S.v2 && mode === "lesson";
   return MODES[mode].stages.flatMap((st, stage) =>
-    st.id === "learn" ? S.topic.chunks.map((_, chunk) => ({ stage, chunk })) : [{ stage, chunk: 0 }]);
+    st.id !== "learn" ? [{ stage, chunk: 0, part: "q" }]
+      : S.topic.chunks.flatMap((c, chunk) => v2 && hasApply(c)
+        ? [{ stage, chunk, part: "q" }, { stage, chunk, part: "apply" }]
+        : [{ stage, chunk, part: "q" }]));
 }
 function neighbours() {
   const seq = sequence(S.mode);
-  const i = seq.findIndex((p) => p.stage === S.stage && p.chunk === S.chunk);
+  const i = seq.findIndex((p) => p.stage === S.stage && p.chunk === S.chunk && p.part === S.part);
   return { prev: seq[i - 1] || null, next: seq[i + 1] || null };
 }
-const placeLabel = (p) => isLearn(S.mode, p.stage) ? S.topic.chunks[p.chunk].label : MODES[S.mode].stages[p.stage].label;
-const go = (p) => { location.hash = p ? hashFor(S.mode, p.stage, p.chunk) : ""; };
+const placeLabel = (p) => !isLearn(S.mode, p.stage) ? MODES[S.mode].stages[p.stage].label
+  : p.part === "apply" ? "Apply" : S.topic.chunks[p.chunk].label;
+const placeHash = (p) => hashFor(S.mode, p.stage, p.chunk, p.part);
+const go = (p) => { location.hash = p ? placeHash(p) : ""; };
 
 function switchMode(mode) {
   if (S.view === "stage" && mode === S.mode) return;
@@ -139,7 +168,8 @@ function switchMode(mode) {
 
 /* ---------- Visited (memory only) ---------- */
 
-const visitKey = (mode, stage, chunk) => isLearn(mode, stage) ? `learn:${S.topic.chunks[chunk].id}` : MODES[mode].stages[stage].id;
+const visitKey = (mode, stage, chunk, part) => !isLearn(mode, stage) ? MODES[mode].stages[stage].id
+  : `learn:${S.topic.chunks[chunk].id}` + (part === "apply" ? "/apply" : "");
 function isDone(stage) {
   const v = S.visited[S.mode];
   if (isLearn(S.mode, stage)) return S.topic.chunks.every((c) => v.has(`learn:${c.id}`));
@@ -189,7 +219,7 @@ function overview() {
       h("div", { class: "starts" },
         h("a", { class: "start lesson", href: hashFor("lesson", 0) },
           h("span", { class: "start-title" }, "Start the lesson →"),
-          h("span", { class: "start-sub" }, "Do now, big picture, learn, apply, recall, test")),
+          h("span", { class: "start-sub" }, S.v2 ? "Do now, learn, exam question" : "Do now, big picture, learn, apply, recall, test")),
         h("a", { class: "start revise", href: hashFor("revise", 0) },
           h("span", { class: "start-title" }, "Revise →"),
           h("span", { class: "start-sub" }, "Recall, test, fix, whole topic")))),
@@ -255,6 +285,7 @@ function stageView() {
     rail(),
     h("main", { id: "main", class: "stage" },
       st.id === "learn" && chunkList("chunk-strip"),
+      st.id === "learn" && S.v2 && S.mode === "lesson" && partStrip(),
       stageHead(st),
       stageBody(st),
       stageFoot()));
@@ -343,14 +374,33 @@ function stageBody(st) {
     case "whole":
       return organiser(T, session);
     case "do-now":
-      return [revealGroup(session.doNow || T.doNow), T.starter && whatAmI(T.starter)];
+      // v2: earlier-topic questions only (the question sheet is the pre-read check), no starter.
+      return [revealGroup(session.doNow || T.doNow), !S.v2 && T.starter && whatAmI(T.starter)];
     case "big-picture":
       return mindMap(T, { overview: true, side: framePanel(T) });
     case "learn":
+      if (S.v2 && S.mode === "lesson") return S.part === "apply" ? v2ApplyStep(T.chunks[S.chunk]) : v2QuestionsStep(T, S.chunk);
       return learnChunk(T.chunks[S.chunk], T.chunks[S.chunk - 1]);
+    case "exam":
+      return v2ExamStage(T);
     default:
       return h("div", { class: "card placeholder" }, "Coming soon");
   }
+}
+
+/* ---------- v2 Lesson stages ---------- */
+
+// Sheet questions are numbered across the page: chunk 1 is Q1–Q3, chunk 2 Q4–Q6 …
+const firstQ = (T, chunk) => T.chunks.slice(0, chunk).reduce((n, c) => n + (c.questions?.length || 0), 0) + 1;
+
+function v2QuestionsStep(T, chunk) {
+  return questionCards(T.chunks[chunk], firstQ(T, chunk));
+}
+function v2ApplyStep(c) {
+  return useItStep(c);
+}
+function v2ExamStage(T) {
+  return examStage(T, S.booklets);
 }
 
 // Big picture: "What we'll look at" beside the static map. It frames the lesson (the big question
@@ -401,13 +451,29 @@ function rail() {
 
 function chunkList(cls) {
   const learn = MODES[S.mode].stages.findIndex((s) => s.id === "learn");
+  const v2 = S.v2 && S.mode === "lesson";
   return h("ol", { class: cls, "aria-label": "Learn chunks" }, S.topic.chunks.map((c, i) => {
     const now = learn === S.stage && i === S.chunk;
     const done = S.visited[S.mode].has(`learn:${c.id}`);
-    return h("li", {}, h("a", { href: hashFor(S.mode, learn, i), class: done && !now ? "done" : null, "aria-current": now ? "step" : null },
-      h("span", { class: "cdot", "aria-hidden": "true" }), c.label));
+    return h("li", {}, h("a", { href: hashFor(S.mode, learn, i), class: done && !now ? "done" : null, "aria-current": now && !v2 ? "step" : now ? "true" : null },
+      h("span", { class: "cdot", "aria-hidden": "true" }), c.label),
+      // v2: the current chunk shows its two steps, Questions · Apply.
+      v2 && now && cls === "chunks" && h("p", { class: "chunk-parts" },
+        partLink("Questions", hashFor(S.mode, learn, i, "q"), S.part === "q"),
+        hasApply(c) && [h("span", { class: "chunk-parts-sep", "aria-hidden": "true" }, " · "),
+          partLink("Apply", hashFor(S.mode, learn, i, "apply"), S.part === "apply")]));
   }));
 }
+// Phones: the rail's chunk list is hidden, so the current chunk's two steps sit under the strip.
+function partStrip() {
+  const learn = MODES.lesson.stages.findIndex((s) => s.id === "learn");
+  const c = S.topic.chunks[S.chunk];
+  return h("p", { class: "chunk-parts part-strip" },
+    partLink("Questions", hashFor("lesson", learn, S.chunk, "q"), S.part === "q"),
+    hasApply(c) && [h("span", { class: "chunk-parts-sep", "aria-hidden": "true" }, " · "),
+      partLink("Apply", hashFor("lesson", learn, S.chunk, "apply"), S.part === "apply")]);
+}
+const partLink = (label, href, now) => h("a", { href, class: now ? "now" : null, "aria-current": now ? "step" : null }, label);
 
 function stageHead(st) {
   const T = S.topic;
@@ -418,6 +484,7 @@ function stageHead(st) {
     kicker += ` · Chunk ${S.chunk + 1} of ${T.chunks.length} · Book p${c.pages}`;
     title = c.label;
     lead = c.summary;
+    if (S.v2 && S.mode === "lesson" && S.part === "apply") { title = "Apply"; lead = c.label; }
   }
   return h("header", { class: "stage-head" },
     h("div", { class: "stage-titles" },
@@ -433,9 +500,9 @@ function stageHead(st) {
 function stageFoot() {
   const { prev, next } = neighbours();
   return h("nav", { class: "stage-foot", "aria-label": "Back and next" },
-    h("a", { class: "back", href: prev ? hashFor(S.mode, prev.stage, prev.chunk) : "#" }, "← ", prev ? placeLabel(prev) : "Topic overview"),
+    h("a", { class: "back", href: prev ? placeHash(prev) : "#" }, "← ", prev ? placeLabel(prev) : "Topic overview"),
     next
-      ? h("a", { class: "next", href: hashFor(S.mode, next.stage, next.chunk) }, `Next: ${placeLabel(next)} →`)
+      ? h("a", { class: "next", href: placeHash(next) }, `Next: ${placeLabel(next)} →`)
       : h("a", { class: "next", href: "#" }, "Back to the topic →"));
 }
 
@@ -443,12 +510,21 @@ function stageFoot() {
 
 // In a Learn chunk, Next first reveals the chunk's next hidden item and Back hides the last one
 // shown; only then do they move between chunks and stages.
+// v2 Lesson mode: in a chunk's Questions step, Next / Back step each card's beats, card by card.
 const inLearn = () => S.view === "stage" && isLearn(S.mode, S.stage);
-const presentNext = () => { if (!(inLearn() && learnStep(1))) go(neighbours().next); };
-const presentBack = () => { if (!(inLearn() && learnStep(-1))) go(neighbours().prev); };
+const v2Learn = () => S.v2 && S.mode === "lesson";
+const stepIn = (dir, dry) => inLearn() && (v2Learn() ? S.part === "q" && questionsStep(dir, dry) : learnStep(dir, dry));
+const presentNext = () => { if (!stepIn(1)) go(neighbours().next); refreshPresent(); };
+const presentBack = () => { if (!stepIn(-1)) go(neighbours().prev); refreshPresent(); };
 const present = h("div", { class: "present", role: "group", "aria-label": "Presenter controls" },
   h("button", { type: "button", onclick: presentBack }, "‹ Back"),
   h("button", { type: "button", onclick: presentNext }, "Next ›"));
+
+function refreshPresent() {
+  const { prev, next } = S.view === "stage" ? neighbours() : {};
+  present.children[0].disabled = !prev && !stepIn(-1, true);
+  present.children[1].disabled = !next && !stepIn(1, true);
+}
 
 // Presentation clickers send Page Up / Page Down.
 document.addEventListener("keydown", (e) => {
@@ -465,9 +541,9 @@ function render(moved) {
   const r = parseHash();
   S.view = r.view;
   if (r.view === "stage") {
-    Object.assign(S, { mode: r.mode, stage: r.stage, chunk: r.chunk });
+    Object.assign(S, { mode: r.mode, stage: r.stage, chunk: r.chunk, part: r.part });
     store.set("mode", S.mode);
-    S.visited[S.mode].add(visitKey(S.mode, S.stage, S.chunk));
+    S.visited[S.mode].add(visitKey(S.mode, S.stage, S.chunk, S.part));
   }
   document.documentElement.classList.toggle("in-stage", S.view === "stage");
   topbar();
@@ -480,16 +556,14 @@ function render(moved) {
     });
   } else unmountSheet();
 
-  const { prev, next } = S.view === "stage" ? neighbours() : {};
-  present.children[0].disabled = !prev && !(inLearn() && learnStep(-1, true));
-  present.children[1].disabled = !next && !(inLearn() && learnStep(1, true));
+  refreshPresent();
 
   const st = S.view === "stage" ? MODES[S.mode].stages[S.stage] : null;
-  const where = st ? (st.id === "learn" ? S.topic.chunks[S.chunk].label : st.label) + " · " : "";
+  const where = st ? (st.id === "learn" ? S.topic.chunks[S.chunk].label + (S.part === "apply" ? " · Apply" : "") : st.label) + " · " : "";
   document.title = `${where}${S.topic.title} · D&T Revision`;
 
   // Keep the current step visible in the phone strip.
-  app.querySelectorAll(".steps [aria-current], .chunk-strip [aria-current]").forEach((el) => {
+  app.querySelectorAll(".steps [aria-current=step], .chunk-strip [aria-current]").forEach((el) => {
     const strip = el.closest("ol");
     if (strip.scrollWidth > strip.clientWidth) strip.scrollLeft = el.offsetLeft - (strip.clientWidth - el.offsetWidth) / 2;
   });
@@ -520,15 +594,25 @@ async function yearFor(level) {
 
 // Do now needs 2 questions from earlier topics. If the topic lists fewer, the rest are drawn
 // from the quiz banks of earlier built topics in this level (up to 5 of them are loaded).
+// v2 pages show only earlier-topic questions (2–4, any pre-read ones are dropped), and top up from
+// the topics that year group has been taught, when the year is known.
 async function topUpDoNow() {
   const T = S.topic;
-  if ((T.doNow || []).filter((d) => !/^pre-read/i.test(d.from || "")).length >= 2) return;
+  const earlier = (d) => !/^pre-read/i.test(d.from || "");
+  const base = S.v2 ? (T.doNow || []).filter(earlier).slice(0, 4) : (T.doNow || []);
+  if (S.v2) session.doNow = base;
+  if (base.filter(earlier).length >= 2) return;
   const list = S.course.topics, at = list.indexOf(S.entry);
-  const before = list.slice(0, Math.max(0, at)).filter((t) => t.built);
+  let before = list.slice(0, Math.max(0, at)).filter((t) => t.built);
+  if (S.v2 && S.year) {
+    const taught = (await loadCourses()).years[S.year]?.taught || [];
+    const live = before.filter((t) => taught.includes(t.id));
+    if (live.length) before = live;
+  }
   if (!before.length) return;
   const picked = shuffle(before).slice(0, 5);
   const loaded = await loadTopics(S.level, picked.map((t) => t.id));
-  session.doNow = doNowTopUp(T.doNow || [], picked.filter((t) => loaded.has(t.id)).map((entry) => ({ entry, topic: loaded.get(entry.id) })));
+  session.doNow = doNowTopUp(base, picked.filter((t) => loaded.has(t.id)).map((entry) => ({ entry, topic: loaded.get(entry.id) })));
 }
 
 async function init() {
@@ -543,6 +627,11 @@ async function init() {
         h("p", { class: "book" }, icon("book"), h("span", {}, h("b", {}, `Book p${found.entry.pages}`), h("span", {}, found.course.book))));
     }
     S.topic = await loadTopic(found.level, found.entry.id);
+    S.v2 = isV2(S.topic);
+    if (S.v2) {
+      MODES.lesson.stages = LESSON_V2;
+      S.booklets = await loadBooklets();
+    }
   } catch {
     return message("This page didn't load", "Check your connection and try again.");
   }

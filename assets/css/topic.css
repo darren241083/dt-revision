@@ -236,3 +236,14 @@ html.teach .rail { width: 240px; padding: 28px 18px; }
   .topbar-in:has(.edit-btn) .crumbs { flex: 1 1 calc(100% - var(--tap) - 10px); min-width: 0; }
   .topbar-in .edit-btn { order: 4; }
 }
+
+/* ---------- Lesson format v2 ---------- */
+/* Learn: the current chunk's two steps, Questions · Apply, under it in the rail (and under the
+   chunk strip on phones). */
+.chunk-parts { display: flex; align-items: center; flex-wrap: wrap; margin: 0 0 4px 18px; font-size: .875rem; color: var(--muted); }
+.chunks .chunk-parts a, .chunk-parts a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 8px; border-radius: 8px; background: none; color: var(--muted); font-size: .875rem; font-weight: 500; text-decoration: none; }
+.chunk-parts a:hover { color: var(--ink); text-decoration: underline; }
+.chunks .chunk-parts a.now, .chunk-parts a.now { color: var(--ink); font-weight: 800; text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.chunk-parts-sep { color: var(--dot-grey); }
+.part-strip { display: none; margin: -8px 0 0; }
+@media (max-width: 767px) { .part-strip { display: flex; } }
