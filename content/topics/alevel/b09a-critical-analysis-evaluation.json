@@ -106,7 +106,12 @@
           "a": "Any four: **ease of storage** in a toy box; a **spending limit** for materials; strength for heavy use with a **safety margin**; colour; methods that suit the workshop; **anthropometric** sizes for the age range.",
           "followUp": {
             "q": "Where do the criteria in a specification come from in the first place?",
-            "text": "From the **investigations** carried out during the design process. Good criteria can be **measured or tested**, so the final design can be judged against them."
+            "text": "From the **investigations** carried out during the design process. Good criteria can be **measured or tested**, so the final design can be judged against them.",
+            "image": {
+              "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q2-follow-up.webp",
+              "alt": "A designer wearing safety glasses measures a handheld product with callipers.",
+              "credit": "AI-generated image"
+            }
           },
           "covers": [
             "Specification",
