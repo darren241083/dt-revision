@@ -921,8 +921,7 @@
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q16-follow-up.svg",
               "alt": "Hexagons tessellated across a sheet, with a datum corner and two arrows for the axes.",
-              "credit": "DT",
-              "unchecked": true
+              "credit": "DT"
             }
           },
           "covers": [
