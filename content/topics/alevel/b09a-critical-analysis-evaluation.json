@@ -91,9 +91,21 @@
         {
           "q": "In your own words, give the meanings of critical analysis and evaluation.",
           "a": "**Critical analysis** is an in-depth, **objective** study of the elements of a design, linked to research. **Evaluation** tests how well an idea or product meets its **specification** criteria.",
+          "say": [
+            "**Critical analysis** → in-depth, **objective** study of a design",
+            "Studies its elements, linked to research",
+            "**Evaluation** → idea or product tested against **specification** criteria"
+          ],
+          "watch": "Swapping them: analysis studies the design; evaluation tests it against the spec",
           "followUp": {
             "q": "What makes an evaluation strong, rather than just a list of opinions?",
             "text": "It says **what was tested**, what happened, why it matters and **what should change next**. Words like \"good\" or \"strong\" need **evidence** behind them.",
+            "say": [
+              "Says **what was tested** and what happened",
+              "Says why it matters",
+              "Says **what should change next**",
+              "\"Good\" or \"strong\" needs **evidence** behind it"
+            ],
             "image": {
               "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q1-follow-up.webp",
               "alt": "A designer ticks off a printed checklist beside a small robot-arm prototype on a workshop bench.",
@@ -108,9 +120,22 @@
         {
           "q": "Name four things the specification for a child's toy should consider.",
           "a": "Any four: **ease of storage** in a toy box; a **spending limit** for materials; strength for heavy use with a **safety margin**; colour; methods that suit the workshop; **anthropometric** sizes for the age range.",
+          "say": [
+            "Any four: **ease of storage** in a toy box",
+            "**Spending limit** for materials",
+            "Strength for heavy use, with a **safety margin**",
+            "Colour; methods that suit the workshop",
+            "**Anthropometric** sizes for the age range"
+          ],
+          "watch": "Vague one-word answers like \"safe\" or \"cheap\" with no detail",
           "followUp": {
             "q": "Where do the criteria in a specification come from in the first place?",
             "text": "From the **investigations** carried out during the design process. Good criteria can be **measured or tested**, so the final design can be judged against them.",
+            "say": [
+              "From **investigations** during the design process",
+              "Good criteria can be **measured or tested**",
+              "So the final design can be judged against them"
+            ],
             "image": {
               "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q2-follow-up.webp",
               "alt": "A designer wearing safety glasses measures a handheld product with callipers.",
@@ -125,10 +150,21 @@
         {
           "q": "Why is it worth checking ideas against the specification while you generate them, and what should you add if the final evaluation finds a problem?",
           "a": "Checking each point **methodically** as ideas develop makes the design more likely to **succeed** at the final evaluation. If a problem is found, add **ideas for modifications** that would fix it.",
+          "say": [
+            "Check each point **methodically** as ideas develop",
+            "More likely to **succeed** at the final evaluation",
+            "Problem found → add **ideas for modifications**"
+          ],
+          "watch": "Answering only the first half: push for the modifications",
           "think": true,
           "followUp": {
             "q": "A toy failed its \"ease of storage\" criterion because it didn't fit the toy box. Give three modification ideas.",
             "text": "Specific changes to its **dimensions**, sketches of a simple **folding mechanism**, or sketches of a **kit form** that packs away more easily.",
+            "say": [
+              "Specific changes to its **dimensions**",
+              "Sketches of a simple **folding mechanism**",
+              "Sketches of a **kit form** that packs away"
+            ],
             "imageOnReveal": true,
             "image": {
               "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q3-follow-up.webp",
@@ -202,9 +238,20 @@
         {
           "q": "Give three things an analysis of a commercial product might include.",
           "a": "Identifying its **target market** and **purpose**; its likely **specification criteria** and how well they are met; and **disassembly** to study how it was made.",
+          "say": [
+            "Identify its **target market** and **purpose**",
+            "Likely **specification criteria**, and how well met",
+            "**Disassembly** → study how it was made"
+          ],
+          "watch": "Describing what it looks like instead of analysing it",
           "followUp": {
             "q": "Why might a designer take an existing product apart?",
             "text": "To study how it was **made** and how it works, and to measure and test it. The aim is to learn **design lessons**, not to **copy** the product.",
+            "say": [
+              "See how it was **made** and how it works",
+              "Measure it and test it",
+              "Learn **design lessons**, not **copy** it"
+            ],
             "image": {
               "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q4-follow-up.webp",
               "alt": "The plastic casing of a games controller opened up, with its wiring and small parts laid out.",
@@ -220,9 +267,22 @@
         {
           "q": "Taking apart an electric drill shows features linked to safety, anthropometrics, manufacture, maintenance and materials. Name the feature for each.",
           "a": "Safety: a **cable clamp**. Anthropometrics: the **handle size**. Manufacture: integral injection-moulded features. Maintenance: **replaceable brushes**. Materials: **copper**, for conductivity.",
+          "say": [
+            "Safety → **cable clamp**",
+            "Anthropometrics → **handle size**",
+            "Manufacture → integral injection-moulded features",
+            "Maintenance → **replaceable brushes**",
+            "Materials → **copper**, for conductivity"
+          ],
+          "watch": "Mixing up which feature goes with which heading",
           "followUp": {
             "q": "Why is copper used for the parts that carry the electric current?",
             "text": "Copper is an **excellent electrical conductor**. It is also **ductile** and easy to form, which is why it is used for **wiring**.",
+            "say": [
+              "**Excellent electrical conductor**",
+              "**Ductile** and easy to form",
+              "So it is used for **wiring**"
+            ],
             "image": {
               "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q5-follow-up.webp",
               "alt": "Close-up of copper wire windings inside an electric motor.",
@@ -237,10 +297,24 @@
         {
           "q": "A pupil's analysis of a drill lists only its faults. Why is that a weak analysis, and what should be added?",
           "a": "A critical analysis is an **in-depth, objective** study, so it should be **balanced**. It should also note the **positive, desirable features**, such as replaceable brushes that make maintenance easy.",
+          "say": [
+            "Critical analysis is **in-depth, objective**",
+            "So it should be **balanced**",
+            "Add the **positive, desirable features**",
+            "Example: replaceable brushes → easy maintenance"
+          ],
+          "watch": "Saying \"add more faults\" instead of the good features",
           "think": true,
           "followUp": {
             "q": "How can an analysis turn a weakness it finds into useful design work?",
             "text": "Say **why** it is a weakness, propose a **change** to the shape or size, model the new version, then **test** whether it works better. An uncomfortable handle is an example.",
+            "say": [
+              "Say **why** it is a weakness",
+              "Propose a **change** to the shape or size",
+              "Model the new version",
+              "**Test** whether it works better",
+              "Example: an uncomfortable handle"
+            ],
             "image": {
               "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q6-follow-up.webp",
               "alt": "A designer sketches new handle shapes in a sketchbook beside a foam handle model.",
@@ -325,9 +399,21 @@
         {
           "q": "In your own words, say what happens in a product recall, and how its cost compares with fixing the fault earlier.",
           "a": "The product is **removed from sale** and returned to the manufacturer so the **fault can be fixed**. It can cost more than **1000 times as much** as fixing it at the **design stage**.",
+          "say": [
+            "**Removed from sale**, returned to the manufacturer",
+            "So the **fault can be fixed**",
+            "Can cost more than **1000 times as much**",
+            "…as fixing it at the **design stage**"
+          ],
+          "watch": "Getting the cost the wrong way round, or just \"costs more\"",
           "followUp": {
             "q": "Give two products that have been recalled, and the risk they shared.",
             "text": "**Lithium-ion batteries** in the Boeing 787 Dreamliner, and **current limiters** in Mercedes-Benz cars. Both were a potential **fire risk**.",
+            "say": [
+              "Boeing 787 Dreamliner → **lithium-ion batteries**",
+              "Mercedes-Benz cars → **current limiters**",
+              "Both: a potential **fire risk**"
+            ],
             "imageOnReveal": true,
             "image": {
               "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q7-follow-up.webp",
@@ -343,9 +429,22 @@
         {
           "q": "Name two test facilities manufacturers use, and who else may check a product before it is sold.",
           "a": "**Anechoic chambers** and **wind tunnels**. Some products are also checked by **independent, third-party organisations** to make sure they comply with **legislation**.",
+          "say": [
+            "**Anechoic chambers**",
+            "**Wind tunnels**",
+            "**Independent, third-party organisations** check some products",
+            "To make sure they comply with **legislation**"
+          ],
+          "watch": "Naming tests (like a drop test) instead of facilities",
           "followUp": {
             "q": "What makes a test useful, rather than just a box to tick?",
             "text": "It should reflect the **foreseeable conditions of use** and the **standards** that apply. Accelerated tests copy repeated or severe use in a **shorter time**.",
+            "say": [
+              "Reflects the **foreseeable conditions of use**",
+              "And the **standards** that apply",
+              "Accelerated tests: repeated or severe use",
+              "…copied in a **shorter time**"
+            ],
             "image": {
               "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q8-follow-up.webp",
               "alt": "A materials testing machine in a laboratory, with a computer screen showing the test results.",
@@ -360,10 +459,23 @@
         {
           "q": "Why is it worth paying for safety testing before a product goes on the market?",
           "a": "Product safety is vital to **avoid harm** to users. Finding and fixing a fault **before launch** costs far less than a **product recall**, which can cost more than 1000 times as much.",
+          "say": [
+            "Safety is vital to **avoid harm** to users",
+            "Fixing a fault **before launch** costs far less",
+            "A **product recall** can cost over 1000 times as much"
+          ],
+          "watch": "Giving only the cost: make sure they say avoiding harm too",
           "think": true,
           "followUp": {
             "q": "Name three kinds of test a commercial product might go through.",
             "text": "Any three: **load and fatigue**, **impact and drop**, **electrical safety**, flammability, water resistance, usability trials, and packaging and transport tests.",
+            "say": [
+              "Any three: **load and fatigue**",
+              "**Impact and drop**; **electrical safety**",
+              "Flammability; water resistance",
+              "Usability trials",
+              "Packaging and transport tests"
+            ],
             "imageOnReveal": true,
             "image": {
               "file": "assets/img/alevel/b09a-critical-analysis-evaluation/q9-follow-up.webp",

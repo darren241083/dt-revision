@@ -199,3 +199,47 @@
 .qs-sheet.tight .qs-q { margin-top: 1.2mm; }
 .qs-sheet.tight .qs-head { gap: .8mm; padding-bottom: 1.2mm; }
 .qs-sheet.tight .qs-part h3 { margin-top: .8mm; }
+
+/* ---------- Teacher notes (lesson format v2, edit mode only, 9 Dec 2026) ----------
+   A4, 12mm margins, black and white, body 11pt, bullets throughout, key words bold.
+   fitTeacherNotes (tnotes.js) puts the blocks on the pages; every gap between blocks is padding
+   inside a block, so the measured heights add up exactly. A question never splits. */
+.tn-sheet { font-size: 11pt; line-height: 1.32; }
+.tn-page + .tn-page { break-before: page; }
+.tn-page > *, .tn-flow > * { break-inside: avoid; }
+.tn-sheet h2 { font-size: 13.5pt; font-weight: 800; line-height: 1.2; }
+.tn-sheet h3 { margin: 1.2mm 0 .4mm; font-family: var(--f-mono); font-size: 11pt; font-weight: 500; letter-spacing: .03em; text-transform: uppercase; }
+.print-sheet .tn-bul { padding-left: 5mm; list-style: disc; }
+.tn-bul li { padding: .25mm 0; }
+.tn-sec { padding-top: 4.5mm; }
+
+.tn-head { padding-bottom: 2.5mm; border-bottom: .6mm solid #000000; }
+.tn-titlerow { display: flex; align-items: flex-start; justify-content: space-between; gap: 6mm; }
+.tn-head h1 { font-size: 20pt; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
+.tn-copy { flex: none; padding: 1.2mm 2.5mm; border: .5mm solid #000000; border-radius: 1.5mm; font-size: 11pt; font-weight: 800; }
+.tn-meta { margin-top: 1.5mm !important; font-family: var(--f-mono); font-size: 11pt; }
+.tn-hour h2 { padding-bottom: .8mm; }
+
+.tn-donow { padding-top: 1.8mm; }
+.tn-dq { display: flex; gap: 2mm; font-weight: 700; }
+.tn-qnum { flex: none; font-weight: 800; }
+
+.tn-chunk { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; padding-bottom: 1mm; border-bottom: .4mm solid #000000; }
+.tn-chunk-meta { flex: none; font-family: var(--f-mono); font-size: 11pt; font-weight: 400; }
+.tn-q { padding: 2.8mm 0 2.6mm; border-bottom: .25mm solid #9A9A9A; }
+.tn-qhead { display: flex; align-items: baseline; gap: 2mm; font-size: 11.5pt; font-weight: 700; line-height: 1.3; }
+.tn-tag { flex: none; padding: 0 1.5mm; border: .3mm solid #000000; border-radius: 1mm; font-family: var(--f-mono); font-size: 11pt; font-weight: 400; text-transform: uppercase; }
+.tn-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6mm; }
+.tn-fu { padding-left: 4mm; border-left: .3mm dashed #000000; }
+.tn-fq { font-weight: 700; }
+.tn-watch { margin-top: 1.5mm !important; padding: .6mm 0 .6mm 2.2mm; border-left: 1mm solid #000000; }
+
+.tn-apply { padding: 2.5mm 0 1mm; }
+.tn-apply h3 { margin-top: 0; }
+.tn-exam { padding-top: 1.2mm; }
+.tn-fallback { padding-top: 2mm; }
+.tn-fallback h3:first-child { margin-top: 0; }
+.tn-kwrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6mm; padding-top: 1.2mm; }
+.tn-cont { padding-bottom: 1.5mm; border-bottom: .3mm solid #000000; font-family: var(--f-mono); font-size: 11pt; }
+.tn-cont b { font-family: var(--f-body); font-size: 11pt; font-weight: 800; }
+.tn-page > .tn-cont + * { padding-top: 2mm; }

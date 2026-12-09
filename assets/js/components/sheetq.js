@@ -13,19 +13,22 @@
 
 import { h, fill, hint, marked } from "../dom.js";
 import { figure, imageSlot, realText } from "../editslot.js";
+import { remote } from "../remote.js";
 
 const LABELS = ["Reveal answer", "Ask the follow-up", "Show the detail", "Hide"];
 const state = new Map();   // chunk id → { beats: beat per card, cur: card the presenter is on }
 let mounted = null;        // { cards, st } for the chunk on screen
 
-const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+// The presenter's live copy of the projector jumps straight to the place (no smooth scroll).
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches ||
+  document.documentElement.classList.contains("present-mirror");
 
 export function questionCards(chunk, firstNumber) {
   const n = chunk.questions.length;
   let st = state.get(chunk.id);
   if (!st || st.beats.length !== n) state.set(chunk.id, st = { beats: Array(n).fill(0), cur: 0 });
   const cards = chunk.questions.map((q, i) => card(q, firstNumber + i, i));
-  mounted = { cards, st };
+  mounted = { cards, st, id: chunk.id };
 
   function card(q, num, i) {
     const id = `sq-${chunk.id}-${i}`;
@@ -67,6 +70,8 @@ export function questionCards(chunk, firstNumber) {
 
   // The card's own button: next beat, and Hide (after the detail) closes it.
   function press(i) {
+    // Present mode: the presenter window decides, and sends the new state back.
+    if (remote.send) return remote.send({ a: "beat", chunk: chunk.id, i, beat: st.beats[i] >= 3 ? 0 : st.beats[i] + 1 });
     st.cur = i;
     setBeat(i, st.beats[i] >= 3 ? 0 : st.beats[i] + 1);
   }
@@ -85,9 +90,33 @@ function setBeat(i, beat) {
   if (grew) keepInView(cards[i].el);
 }
 
+// Present mode: every chunk's beats and the card the presenter is on ({ <chunk id>: { beats, cur } }).
+export function questionStates() {
+  return Object.fromEntries([...state].map(([id, st]) => [id, { beats: st.beats.slice(), cur: st.cur }]));
+}
+// Present mode: take the presenter's state. Cards on screen redraw; the card that opened further
+// is brought into view (or the presenter's card, when `show` is set, e.g. after moving there).
+export function setQuestionStates(map, show = false) {
+  for (const [id, s] of Object.entries(map || {})) {
+    const st = state.get(id);
+    const old = st ? st.beats.slice() : [];
+    if (st && st.beats.length === s.beats.length) { st.beats = s.beats.slice(); st.cur = s.cur; }
+    else state.set(id, { beats: s.beats.slice(), cur: s.cur });
+    if (!mounted || mounted.id !== id || !mounted.cards[0]?.el.isConnected) continue;
+    mounted.st = state.get(id);
+    let grew = -1;
+    mounted.cards.forEach((c, i) => {
+      if (old[i] !== s.beats[i]) c.draw();
+      if (s.beats[i] > (old[i] || 0)) grew = i;
+    });
+    const target = grew >= 0 ? grew : show ? s.cur : -1;
+    if (target >= 0 && mounted.cards[target]) keepInView(mounted.cards[target].el);
+  }
+}
+
 // Bring the card being opened into view: its bottom if that has gone below the screen, but never
 // its top above the top bar. Checked again when a picture in it loads, as that makes it taller.
-function keepInView(el) {
+export function keepInView(el) {
   const check = () => {
     if (!el.isConnected) return;
     const r = el.getBoundingClientRect();

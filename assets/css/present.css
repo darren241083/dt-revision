@@ -1,0 +1,122 @@
+/* Present mode (lesson format v2, teacher only): the projector window, the presenter's live copy
+   of it, and the presenter view. Sizes in the presenter view are in px so it fits a 1366×768
+   laptop whatever teaching mode's text size is. Numbers, not colour, link badges to notes. */
+
+/* ---------- Projector window and live copy ---------- */
+html.present-follow { scrollbar-width: none; }
+html.present-follow::-webkit-scrollbar { display: none; }
+html.present-follow .topbar, html.present-follow .rail, html.present-follow .stage-foot,
+html.present-follow .teach-tip, html.present-follow .present, html.present-follow .chunk-strip,
+html.present-follow .part-strip, html.present-follow .skip { display: none !important; }
+html.present-follow .path-layout { display: block; min-height: 0; }
+/* The stage sits at the top of the screen (never centred vertically), so nothing moves as cards open. */
+html.present-follow .stage { margin: 0 auto; padding: 28px 56px 96px; }
+.pp-wait { min-height: 60vh; color: var(--muted); font-size: 1.25rem; }
+
+.pp-black { position: fixed; inset: 0; z-index: 1000; background: #000000; }
+html.pp-idle, html.pp-idle * { cursor: none !important; }
+
+/* Progress dots for the current chunk: a dot per question (filled once its detail is shown),
+   the presenter's question larger with a thick ring, a square for Apply. */
+.pp-dots { position: fixed; right: 14px; bottom: 14px; z-index: 40; display: flex; align-items: center; gap: 10px; margin: 0; padding: 8px 14px; border: 1px solid var(--card-border); border-radius: 999px; background: rgba(255, 255, 255, .94); list-style: none; }
+.pp-dots:empty { display: none; }
+.pp-dot { width: 12px; height: 12px; border: 2px solid var(--muted); border-radius: 50%; }
+.pp-dot.done { border-color: var(--teal); background: var(--teal); }
+.pp-dot.pp-sq { border-radius: 3px; }
+.pp-dot.now { width: 18px; height: 18px; border: 3px solid var(--ink); }
+
+.pp-full { position: fixed; top: 50%; left: 50%; z-index: 1001; display: inline-flex; align-items: center; gap: 16px; padding: 28px 40px; border: 0; border-radius: 20px; background: var(--teal); color: #FFFFFF; font-size: 2rem; font-weight: 800; box-shadow: 0 20px 60px -20px rgba(16, 33, 43, .6); transform: translate(-50%, -50%); }
+.pp-full .ico { display: block; width: 40px; height: 40px; }
+
+/* ---------- Present button (top bar) ---------- */
+.present-btn .ico { display: block; width: 18px; height: 18px; fill: currentColor; stroke: none; }
+
+/* ---------- Presenter view ---------- */
+html.presenting, html.presenting body { overflow: hidden; }
+html.presenting body > *:not(.pv) { display: none !important; }
+
+.pv { position: fixed; inset: 0; z-index: 900; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--ground); color: var(--body); font-size: 16px; line-height: 1.4; }
+.pv button { font-family: var(--f-body); }
+
+.pv-top { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 6px 18px; border-bottom: 1px solid var(--card-border); background: var(--card); }
+.pv-title { flex: none; color: var(--teal-dark); font-family: var(--f-mono); font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.pv-topic { flex: 1; min-width: 0; overflow: hidden; color: var(--ink); font-size: 18px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+.pv-code { margin-right: 10px; color: var(--muted); font-family: var(--f-mono); font-size: 14px; font-weight: 500; }
+.pv-top-right { display: flex; flex: none; align-items: center; gap: 10px; }
+.pv-status { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.pv-dot { width: 14px; height: 14px; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--card); }
+.pv-dot.on { border-color: var(--correct); background: var(--correct); }
+.pv-clock { padding: 0 4px; color: var(--ink); font-family: var(--f-mono); font-size: 18px; white-space: nowrap; }
+.pv-btn { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--card); color: var(--ink); font-size: 16px; font-weight: 700; white-space: nowrap; }
+.pv-btn:hover { background: var(--seg); }
+.pv-btn[aria-pressed="true"] { border-color: #000000; background: #000000; color: #FFFFFF; }
+.pv-end { border-color: var(--wrong); color: var(--wrong); }
+.pv-main-btn { border-color: var(--teal); background: var(--teal); color: #FFFFFF; }
+.pv-main-btn:hover { background: var(--teal-dark); }
+
+.pv-main { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 40%); gap: 56px; min-height: 0; padding: 12px 18px 10px; }
+.pv-left { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+.pv-label { color: var(--muted); font-family: var(--f-mono); font-size: 13px; }
+.pv-screen { position: relative; flex: none; overflow: hidden; border: 2px solid var(--ink); border-radius: 6px; background: var(--ground); box-shadow: 0 10px 30px -18px rgba(16, 33, 43, .6); }
+.pv-frame { position: absolute; top: 0; left: 0; border: 0; pointer-events: none; background: var(--ground); transform-origin: 0 0; }
+.pv-chunk { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+.pv-chunk-row { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; }
+.pv-chunk-name { min-width: 0; overflow: hidden; color: var(--ink); font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.pv-chunk-time { flex: none; color: var(--ink); font-family: var(--f-mono); font-size: 15px; white-space: nowrap; }
+.pv-bar { display: block; height: 12px; overflow: hidden; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--card); }
+.pv-bar-fill { display: block; height: 100%; background: var(--teal); }
+.pv-left.is-over .pv-bar-fill { background: repeating-linear-gradient(45deg, var(--ink) 0 5px, var(--unsure) 5px 10px); }
+
+.pv-notes { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: auto; padding: 0 6px 6px 18px; scrollbar-width: thin; }
+.pv-context { margin: 0; color: var(--teal-dark); font-family: var(--f-mono); font-size: 14px; }
+.pv-notes-list { display: flex; flex-direction: column; gap: 12px; }
+.pv-note { position: relative; padding: 12px 16px 14px 26px; border: 2px solid var(--ink); border-radius: 14px; background: var(--card); }
+.pv-note.dashed { border-style: dashed; }
+.pv-num { position: absolute; top: 10px; left: -16px; display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid #FFFFFF; border-radius: 50%; background: var(--ink); color: #FFFFFF; font-size: 16px; font-weight: 800; }
+.pv-note-title { margin: 0 0 6px; color: var(--ink); font-size: 16px; font-weight: 800; letter-spacing: 0; }
+.pv-note-sub { margin: 0 0 6px; color: var(--ink); font-size: 16px; font-weight: 600; font-style: italic; }
+.pv-bullets { margin: 0; padding-left: 1.15em; color: var(--ink); font-size: 18px; line-height: 1.4; }
+.pv-bullets li + li { margin-top: 3px; }
+.pv .kw { padding: 0 3px; border-radius: 4px; background: var(--teal-soft); color: var(--teal-dark); font-weight: 800; }
+.pv-watch { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 10px; padding: 8px 10px; border-left: 5px solid var(--ink); border-radius: 4px; background: var(--unsure-bg); color: var(--ink); font-size: 16px; }
+
+.pv-arrows { position: absolute; inset: 0; z-index: 2; overflow: visible; pointer-events: none; }
+.pv-arrow { fill: none; stroke: #10212B; stroke-width: 2.5; }
+.pv-part { fill: none; stroke: #10212B; stroke-width: 2.5; stroke-dasharray: 7 4; }
+.pv-badge circle { fill: #10212B; stroke: #FFFFFF; stroke-width: 2; }
+.pv-badge text { fill: #FFFFFF; font-family: var(--f-body); font-size: 15px; font-weight: 800; }
+.pv-badge.pv-off circle { fill: #FFFFFF; stroke: #10212B; stroke-dasharray: 4 3; }
+.pv-badge.pv-off text { fill: #10212B; }
+
+.pv-foot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 8px 18px 10px; border-top: 1px solid var(--card-border); background: var(--card); }
+.pv-nav { min-width: 140px; min-height: 64px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 14px; background: var(--card); color: var(--ink); font-size: 20px; font-weight: 800; white-space: nowrap; }
+.pv-next { min-width: 220px; border-color: var(--teal); background: var(--teal); color: #FFFFFF; }
+.pv-next:hover:not(:disabled) { background: var(--teal-dark); }
+.pv-nav:disabled { cursor: not-allowed; opacity: .4; }
+.pv-path-wrap { min-width: 0; overflow-x: auto; scrollbar-width: thin; }
+.pv-path { display: flex; align-items: flex-end; gap: 10px; width: max-content; margin: 0 auto; padding: 2px 6px 7px; list-style: none; }
+.pv-group { display: flex; flex-direction: column; gap: 2px; }
+.pv-group + .pv-group { padding-left: 10px; border-left: 1px solid var(--card-border); }
+.pv-group-label { padding-left: 2px; color: var(--muted); font-family: var(--f-mono); font-size: 11px; line-height: 1.2; }
+.pv-group ol { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.pv-pi { position: relative; min-width: 44px; min-height: 44px; padding: 0 8px; border: 1.5px solid var(--card-border); border-radius: 10px; background: var(--card); color: var(--body); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.pv-tick { position: absolute; bottom: -6px; right: -5px; display: grid; place-items: center; width: 18px; height: 18px; border: 1.5px solid var(--card); border-radius: 50%; background: var(--teal-dark); color: #FFFFFF; font-size: 11px; font-weight: 800; line-height: 1; }
+.pv-pi:hover { border-color: var(--ink); }
+.pv-pi.done { border-color: var(--teal-soft); background: var(--teal-soft); color: var(--teal-dark); }
+.pv-pi.now { border-color: var(--ink); background: var(--ink); color: #FFFFFF; font-weight: 800; outline: 3px solid var(--teal); outline-offset: 2px; }
+
+.pv-dialog-wrap { position: fixed; inset: 0; z-index: 950; display: grid; place-items: center; background: rgba(16, 33, 43, .55); }
+.pv-dialog { display: flex; flex-direction: column; gap: 14px; width: min(580px, 92vw); padding: 28px; border-radius: 20px; background: var(--card); }
+.pv-dialog h2 { font-size: 26px; letter-spacing: -.01em; }
+.pv-dialog ul { margin: 0; padding-left: 1.2em; color: var(--ink); font-size: 18px; }
+.pv-dialog-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 1100px) {
+  .pv-main { grid-template-columns: minmax(0, 1fr) minmax(320px, 42%); gap: 44px; }
+  .pv-title { display: none; }
+}
+
+/* ---------- Print teacher notes button (edit mode, v2) ---------- */
+.pr-btns .pr-teacher { display: inline-flex; align-items: center; gap: 6px; }
+.pr-teacher .ico { width: 18px; height: 18px; }
+.pr-tsides { color: var(--muted); font-family: var(--f-mono); font-size: .75rem; }

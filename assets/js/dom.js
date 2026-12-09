@@ -94,10 +94,25 @@ export function materialDots(tags) {
     h("span", { class: "sr-only" }, ` (${tags.map((t) => MATERIAL[t]).join(" and ")})`));
 }
 
+// Random numbers for shuffle. Present mode seeds them (seedRandom) so the projector and the
+// presenter's live copy shuffle an activity the same way; null goes back to Math.random.
+let rand = Math.random;
+export function seedRandom(seed) {
+  if (seed == null) { rand = Math.random; return; }
+  let a = 2166136261;
+  for (const ch of String(seed)) a = Math.imul(a ^ ch.charCodeAt(0), 16777619);
+  rand = () => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 export function shuffle(list) {
   const a = list.slice();
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rand() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;

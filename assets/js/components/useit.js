@@ -8,9 +8,13 @@
 //   oddOne   { q, items[{ n, why }] }: each row is an item and why it could be the odd one out
 //   hotspot  the chunk's diagram (or its own), with the existing Explore / Name the parts
 // Its heading is the activity's own `title` ("Which model would you make?") or the form's name.
+// Present mode: a Reveal pressed in the projector window goes to the presenter (remote.send),
+// which sends back which rows are open (setApplyRows).
 
 import { h, fill, hint, shuffle } from "../dom.js";
 import { hotspot } from "./learn.js";
+import { remote } from "../remote.js";
+import { keepInView } from "./sheetq.js";
 
 const TITLES = {
   which: "Which one, and why?", order: "Put in order", match: "Match pairs",
@@ -65,14 +69,33 @@ export function useItStep(chunk) {
   const all = h("button", { type: "button", class: "btn-line" }, "Reveal all");
   all.addEventListener("click", () => {
     const open = rows.some((r) => !r.isOpen());
+    if (remote.send) return remote.send({ a: "rowsAll", chunk: chunk.id, open });
     rows.forEach((r) => r.set(open));
     all.textContent = open ? "Hide all" : "Reveal all";
   });
+  rows.forEach((r, i) => { r.onPress = () => remote.send({ a: "row", chunk: chunk.id, i, open: true }); });
+  mountedRows = { id: chunk.id, rows, all };
 
   return h("section", { class: "card useit", "aria-labelledby": `ui-${chunk.id}` },
     head, intro,
     h("ol", { class: "ui-rows" }, rows.map((r) => r.el)),
     rows.length > 1 && h("div", { class: "btn-row" }, all));
+}
+
+let mountedRows = null;
+// Present mode: open exactly these rows ([true, false, …]) of the chunk's activity on the page;
+// a row that has just opened is brought into view.
+export function setApplyRows(chunkId, opens) {
+  const m = mountedRows;
+  if (!m || m.id !== chunkId || !m.all.isConnected) return;
+  let grew = null;
+  m.rows.forEach((r, i) => {
+    const v = !!(opens || [])[i];
+    if (v && !r.isOpen()) grew = r;
+    if (v !== r.isOpen()) r.set(v);
+  });
+  m.all.textContent = m.rows.length && m.rows.every((r) => r.isOpen()) ? "Hide all" : "Reveal all";
+  if (grew) keepInView(grew.el);
 }
 
 // One row: the prompt, then a Reveal button that becomes the answer.
@@ -88,8 +111,12 @@ function row(prompt, answer) {
     fill(ans, open && answer);
     el.classList.toggle("is-open", open);
   }
-  btn.addEventListener("click", () => { set(true); ans.setAttribute("tabindex", "-1"); ans.focus({ preventScroll: true }); });
-  return { el, set, isOpen: () => open };
+  const r = { el, set, isOpen: () => open, onPress: null };
+  btn.addEventListener("click", () => {
+    if (remote.send && r.onPress) return r.onPress();
+    set(true); ans.setAttribute("tabindex", "-1"); ans.focus({ preventScroll: true });
+  });
+  return r;
 }
 
 const letterList = (items) => h("ul", { class: "ui-letters" },

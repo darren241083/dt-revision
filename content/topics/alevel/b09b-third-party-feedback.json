@@ -67,9 +67,21 @@
         {
           "q": "In your own words, explain what third-party feedback is.",
           "a": "**Independent**, **unbiased** opinions about a design or product from people **outside the design team**. It gives an **objective** view.",
+          "say": [
+            "**Independent**, **unbiased** opinions",
+            "About a design or product",
+            "From people **outside the design team**",
+            "Gives an **objective** view"
+          ],
+          "watch": "Just \"other people's opinions\", with no \"outside the team\" or \"unbiased\"",
           "followUp": {
             "q": "Who might give third-party feedback on a new product?",
-            "text": "People such as **users**, clients, technicians, **manufacturing specialists**, experts and retailers. They bring views beyond the **designer's own assumptions**."
+            "text": "People such as **users**, clients, technicians, **manufacturing specialists**, experts and retailers. They bring views beyond the **designer's own assumptions**.",
+            "say": [
+              "**Users**, clients, technicians",
+              "**Manufacturing specialists**, experts, retailers",
+              "Views beyond the **designer's own assumptions**"
+            ]
           },
           "covers": [
             "Third-party feedback"
@@ -78,9 +90,21 @@
         {
           "q": "Name two things designers need independent evaluations of, and say what that feedback should lead to.",
           "a": "Their **ideas** and their **products**. The feedback should inform **modifications and developments** to the design.",
+          "say": [
+            "Their **ideas**",
+            "Their **products**",
+            "Feedback → **modifications and developments**"
+          ],
+          "watch": "Stopping at \"get opinions\" without saying it should lead to changes",
           "followUp": {
             "q": "A designer collects people's comments and lists them in their folder. Is that a complete evaluation?",
-            "text": "No. A complete evaluation shows **what changed** because of the feedback, and **why**. Just reporting comments is **not complete**."
+            "text": "No. A complete evaluation shows **what changed** because of the feedback, and **why**. Just reporting comments is **not complete**.",
+            "say": [
+              "No",
+              "Show **what changed** because of the feedback",
+              "And **why**",
+              "Just reporting comments is **not complete**"
+            ]
           },
           "covers": [
             "Independent evaluations"
@@ -89,10 +113,23 @@
         {
           "q": "Why are changes based on third-party feedback more likely to succeed than changes based only on the design team's views?",
           "a": "They reflect **unbiased**, independent views, not just the **design team's own** views. People outside the team see past the designer's **assumptions**, so the changes have a greater **chance of success**.",
+          "say": [
+            "Reflect **unbiased**, independent views",
+            "Not just the **design team's own** views",
+            "Outsiders see past the designer's **assumptions**",
+            "So a greater **chance of success**"
+          ],
+          "watch": "Saying outsiders \"know more\", rather than that they are unbiased",
           "think": true,
           "followUp": {
             "q": "How can a designer make the feedback they collect as objective as possible?",
-            "text": "Ask **neutral questions**, test with **more than one person**, and choose people who **represent the intended users**. Record what people do, as well as what they say."
+            "text": "Ask **neutral questions**, test with **more than one person**, and choose people who **represent the intended users**. Record what people do, as well as what they say.",
+            "say": [
+              "Ask **neutral questions**",
+              "Test with **more than one person**",
+              "Choose people who **represent the intended users**",
+              "Record what people do, as well as say"
+            ]
           },
           "covers": [
             "Greater chance of success"
@@ -183,9 +220,22 @@
         {
           "q": "Name the three example standards on the page, and give what each one covers.",
           "a": "BS 8887: manufacture, assembly, disassembly and **end-of-life processing**. BS 1363: **13-amp plugs**, sockets and related equipment. ASTM F3078: x-ray checks of paint for **lead in toys**.",
+          "say": [
+            "BS 8887 → manufacture, assembly, disassembly",
+            "…and **end-of-life processing**",
+            "BS 1363 → **13-amp plugs**, sockets, related equipment",
+            "ASTM F3078 → x-ray checks of paint for **lead in toys**"
+          ],
+          "watch": "Mixing up which number covers which",
           "followUp": {
             "q": "Why would a toy maker have the paint and finishes on a toy tested before it is sold?",
             "text": "To check that the **chemical content** of the materials and finishes is safe, such as no **lead** in the paint. Standards set agreed **test methods**, so every product is checked the same way.",
+            "say": [
+              "Check the **chemical content** is safe",
+              "Materials and finishes: no **lead** in the paint",
+              "Standards set agreed **test methods**",
+              "So every product is checked the same way"
+            ],
             "image": {
               "file": "assets/img/alevel/b09b-third-party-feedback/q4-follow-up.webp",
               "alt": "A pile of brightly painted wooden spinning tops.",
@@ -202,9 +252,22 @@
         {
           "q": "Say what standards are, and name the UK body that offers quality and safety certification standards.",
           "a": "Standards are **requirements for processes and products**, often set by **legislation**. The **British Standards Institution (BSI)** offers them.",
+          "say": [
+            "**Requirements for processes and products**",
+            "Often set by **legislation**",
+            "**British Standards Institution (BSI)** offers them"
+          ],
+          "watch": "Saying standards are only about safety: they cover processes and products",
           "followUp": {
             "q": "What kinds of thing can a British Standard define?",
             "text": "**Dimensions**, **test methods**, **safety requirements** and accepted good practice. This means products can be assessed consistently.",
+            "say": [
+              "**Dimensions**",
+              "**Test methods**",
+              "**Safety requirements**",
+              "Accepted good practice",
+              "So products are assessed consistently"
+            ],
             "image": {
               "file": "assets/img/alevel/b09b-third-party-feedback/q5-follow-up.webp",
               "alt": "Close-up of the main and vernier scales on a metal caliper.",
@@ -219,10 +282,22 @@
         {
           "q": "A company says its new electric heater is safe. Why does a BSI Kitemark or CE mark on the heater give buyers more confidence than the company's own claim?",
           "a": "The mark shows the heater has achieved **certification**: it **conforms to the standards** that apply. That is an **independent** check, not just the maker's own opinion.",
+          "say": [
+            "The mark → heater has achieved **certification**",
+            "It **conforms to the standards** that apply",
+            "An **independent** check",
+            "Not just the maker's own opinion"
+          ],
+          "watch": "Saying the mark means \"safe\" without saying who checked it",
           "think": true,
           "followUp": {
             "q": "Can one mark show that a product meets every requirement that applies to it?",
             "text": "No. Designers must find out **which standards or directives apply** to their product, rather than assume that **one mark covers every requirement**.",
+            "say": [
+              "No",
+              "Find out **which standards or directives apply**",
+              "Don't assume **one mark covers every requirement**"
+            ],
             "image": {
               "file": "assets/img/alevel/b09b-third-party-feedback/q6-follow-up.webp",
               "alt": "A product rating label with the CE mark beside a block of compliance text.",
@@ -309,9 +384,22 @@
         {
           "q": "Who are focus group members, who organises the group, and how are members persuaded to attend?",
           "a": "Members of the public from the right **demographic groups**. It is organised by independent **market research organisations**, and members are **invited and paid** to attend meetings, where their views and activities are recorded.",
+          "say": [
+            "Public from the right **demographic groups**",
+            "Run by independent **market research organisations**",
+            "Members are **invited and paid** to attend",
+            "Their views and activities are recorded"
+          ],
+          "watch": "Saying the design team runs it: it is an independent organisation",
           "followUp": {
             "q": "What is market research, and what can it look at?",
-            "text": "Independent inquiry into how **consumers use products**. It can look at **competing products**, price points, trends, gaps and customer behaviour, to **inform design decisions**."
+            "text": "Independent inquiry into how **consumers use products**. It can look at **competing products**, price points, trends, gaps and customer behaviour, to **inform design decisions**.",
+            "say": [
+              "Independent inquiry: how **consumers use products**",
+              "**Competing products**, price points, trends",
+              "Gaps and customer behaviour",
+              "To **inform design decisions**"
+            ]
           },
           "covers": [
             "Focus groups",
@@ -323,9 +411,20 @@
         {
           "q": "Complete: direct questioning shows … ; handling the products shows … ; creating mood boards shows … .",
           "a": "Direct questioning and discussion: the right **pricing level**. Handling the products: how **comfortable** they are to use. Mood boards: **favourite colours** for products.",
+          "say": [
+            "Questioning and discussion → the right **pricing level**",
+            "Handling the products → how **comfortable** to use",
+            "Mood boards → **favourite colours** for products"
+          ],
+          "watch": "Swapping what questioning and handling the products show",
           "followUp": {
             "q": "What could videos, sketching logos and suggestions for improvement each tell a designer?",
             "text": "Videos and presentations: whether an **advertising strategy** is likely to succeed. Sketching ideas and logos: the strength of the **brand identity**. Suggestions for improvement: how easy **control panels or screens** are to navigate.",
+            "say": [
+              "Videos, presentations → will the **advertising strategy** succeed",
+              "Sketching ideas, logos → strength of **brand identity**",
+              "Suggestions → navigating **control panels or screens**"
+            ],
             "imageOnReveal": true,
             "image": {
               "file": "assets/img/alevel/b09b-third-party-feedback/q8-follow-up.webp",
@@ -342,10 +441,23 @@
         {
           "q": "A team shows a focus group only the finished product. What is missed, and when else could the group help?",
           "a": "Focus groups can help **throughout the design process**, not just at the **final evaluation**. Early on, sketching logos or making mood boards could shape the **brand identity and colours** before the design is fixed.",
+          "say": [
+            "Help **throughout the design process**",
+            "Not only at the **final evaluation**",
+            "Early on: sketching logos, making mood boards",
+            "Shapes **brand identity and colours** before it's fixed"
+          ],
+          "watch": "Answering \"what is missed\" but not \"when else\"",
           "think": true,
           "followUp": {
             "q": "Can a designer assume a focus group's views are true of everyone who might buy the product?",
             "text": "No. **Group dynamics** can sway what people say, so the findings are **qualitative evidence**. They may not represent the **whole population**.",
+            "say": [
+              "No",
+              "**Group dynamics** can sway what people say",
+              "So findings are **qualitative evidence**",
+              "May not represent the **whole population**"
+            ],
             "image": {
               "file": "assets/img/alevel/b09b-third-party-feedback/q9-follow-up.webp",
               "alt": "A group of adults sitting around a small table in a meeting room, talking.",

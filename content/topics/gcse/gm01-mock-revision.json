@@ -152,9 +152,23 @@
         {
           "q": "What makes a material smart? What triggers a shape memory alloy, a thermochromic pigment and a photochromic pigment?",
           "a": "A **smart material** changes in response to its surroundings, then changes back. Shape memory alloy (nitinol): **heat**. Thermochromic: a change in **temperature**. Photochromic: **UV light**.",
+          "say": [
+            "**Smart material** → reacts to surroundings, changes back",
+            "Shape memory alloy (nitinol) → **heat**",
+            "Thermochromic → a change in **temperature**",
+            "Photochromic → **UV light**"
+          ],
+          "watch": "Forgetting \"changes back\", or swapping thermochromic and photochromic",
           "followUp": {
             "q": "How is a modern material different from a smart one? Name three modern materials.",
             "text": "Modern materials are **engineered** for better properties but don't react and change back. **Graphene** is thin, strong and conducts; **titanium** is light, strong and doesn't corrode; **metal foam** is stiff but light.",
+            "say": [
+              "Modern → **engineered** for better properties",
+              "They don't react and change back",
+              "**Graphene** → thin, strong, conducts",
+              "**Titanium** → light, strong, doesn't corrode",
+              "**Metal foam** → stiff but light"
+            ],
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q1-follow-up.webp",
               "alt": "Cut block of aluminium foam beside a ruler, showing its many air bubbles.",
@@ -172,9 +186,22 @@
         {
           "q": "What is the difference between ferrous and non-ferrous metals, and between hardwoods and softwoods? Give two examples of each.",
           "a": "**Ferrous** metals contain iron (mild steel, cast iron); **non-ferrous** metals don't (aluminium, copper). **Hardwoods** come from deciduous trees (oak, beech); **softwoods** from coniferous trees (pine, larch).",
+          "say": [
+            "**Ferrous** → contain iron: mild steel, cast iron",
+            "**Non-ferrous** → no iron: aluminium, copper",
+            "**Hardwoods** → deciduous trees: oak, beech",
+            "**Softwoods** → coniferous trees: pine, larch"
+          ],
+          "watch": "Saying hardwoods are hard and softwoods are soft",
           "followUp": {
             "q": "What are alloys and manufactured boards? Give an example of each.",
             "text": "An **alloy** is a metal mixed with other elements to improve it: stainless steel, or brass (copper and zinc). **Manufactured boards** are wood fibres, chips or veneers glued into sheets: MDF, plywood, chipboard.",
+            "say": [
+              "**Alloy** → metal mixed with elements to improve it",
+              "Stainless steel; brass (copper and zinc)",
+              "**Manufactured boards** → fibres, chips or veneers glued",
+              "…into sheets: MDF, plywood, chipboard"
+            ],
             "imageOnReveal": true,
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q2-follow-up.webp",
@@ -194,10 +221,25 @@
         {
           "q": "A motorbike courier's jacket needs panels that protect the rider in a fall but keep the jacket light. Why would a designer choose Kevlar?",
           "a": "Kevlar has a very **high tensile strength** for its weight, so the panels stay **lightweight**. Its tightly woven fibres **absorb impact** energy and spread it out, and it is **heat resistant**. That is why it is used in body armour.",
+          "say": [
+            "Very **high tensile strength** for its weight",
+            "So the panels stay **lightweight**",
+            "Woven fibres **absorb impact** and spread it",
+            "**Heat resistant**",
+            "Hence its use in body armour"
+          ],
+          "watch": "Just \"strong\": push for strong for its weight",
           "think": true,
           "followUp": {
             "q": "What are composites and technical textiles? Give an example of each.",
             "text": "A **composite** combines two or more materials so the result outperforms either one: GRP (glass fibre and resin) or carbon fibre. **Technical textiles** are made for performance: Gore-Tex is waterproof but breathable; Nomex resists fire.",
+            "say": [
+              "**Composite** → 2+ materials, outperforms either one",
+              "GRP (glass fibre and resin); carbon fibre",
+              "**Technical textiles** → made for performance",
+              "Gore-Tex → waterproof but breathable",
+              "Nomex → resists fire"
+            ],
             "imageOnReveal": true,
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q3-follow-up.webp",
@@ -214,9 +256,22 @@
         {
           "q": "Where do natural fibres come from, and what are synthetic fibres made from? Give two examples of each.",
           "a": "Natural fibres come from **plants** (cotton, linen) or **animals** (wool, silk). **Synthetic** fibres are made from **polymers**: polyamide (nylon), polyester, elastane.",
+          "say": [
+            "Natural from **plants**: cotton, linen",
+            "Natural from **animals**: wool, silk",
+            "**Synthetic** → made from **polymers**",
+            "Polyamide (nylon), polyester, elastane"
+          ],
+          "watch": "Putting wool or silk with the plant fibres",
           "followUp": {
             "q": "How can you tell woven, knitted and non-woven fabrics apart?",
             "text": "**Woven**: two sets of yarn crossing at 90°, the warp and the weft. **Knitted**: rows of interlocking loops, so it stretches. **Non-woven**: fibres bonded or felted together with no yarn, so it **doesn't fray**.",
+            "say": [
+              "**Woven** → yarns cross at 90°: warp, weft",
+              "**Knitted** → interlocking loops, so it stretches",
+              "**Non-woven** → bonded or felted fibres, no yarn",
+              "…so it **doesn't fray**"
+            ],
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q4-follow-up.webp",
               "alt": "Knitted fabric on a needle, showing rows of interlocking loops.",
@@ -351,9 +406,21 @@
         {
           "q": "Where are the effort, load and fulcrum in first, second and third class levers? Give an example of each.",
           "a": "First class: the **fulcrum** is in the middle (pliers). Second class: the **load** is in the middle (a wheelbarrow). Third class: the **effort** is in the middle (tweezers).",
+          "say": [
+            "1st class → **fulcrum** in the middle: pliers",
+            "2nd class → **load** in the middle: wheelbarrow",
+            "3rd class → **effort** in the middle: tweezers"
+          ],
+          "watch": "Mixing up 2nd and 3rd class (load or effort in the middle)",
           "followUp": {
             "q": "What do linkages, gears, and pulleys and belts each do, and how would you spot them?",
             "text": "**Linkages** are joined rigid bars that change motion: a bell crank turns it through 90°, a push-pull linkage keeps it the same. **Gears** are meshing toothed wheels; the driven gear turns the opposite way. **Pulleys and belts**: grooved wheels joined by a belt pass on rotary motion.",
+            "say": [
+              "**Linkages** → joined rigid bars that change motion",
+              "Bell crank → turns it 90°; push-pull → same",
+              "**Gears** → meshing teeth; driven gear turns opposite",
+              "**Pulleys and belts** → grooved wheels, belt passes rotation"
+            ],
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q5-follow-up.svg",
               "alt": "A bell crank, a pair of meshing spur gears, and two pulleys joined by a belt.",
@@ -372,9 +439,21 @@
         {
           "q": "In a system, what do input, process and output components do? Give an example of each.",
           "a": "An **input** senses or switches (a switch, an LDR, a temperature sensor). A **process** decides what happens (a **microcontroller**, a timer). An **output** does something (a buzzer, an LED, a lamp).",
+          "say": [
+            "**Input** senses or switches: switch, LDR, temperature sensor",
+            "**Process** decides: **microcontroller**, timer",
+            "**Output** does something: buzzer, LED, lamp"
+          ],
+          "watch": "Calling the microcontroller an input or an output",
           "followUp": {
             "q": "Why do designers draw system diagrams?",
             "text": "Blocks show **input → process → output** in order, which **simplifies** the system and helps **plan** each step of making it. A **feedback** loop shows the result being checked and the system reacting to it.",
+            "say": [
+              "Blocks show **input → process → output** in order",
+              "**Simplifies** the system",
+              "Helps **plan** each step of making it",
+              "**Feedback** loop → result checked, system reacts"
+            ],
             "imageOnReveal": true,
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q6-follow-up.svg",
@@ -390,10 +469,25 @@
         {
           "q": "A small craft business wants to start selling its products abroad. Which enterprise ideas could help it, and what must it respect about culture?",
           "a": "**Crowdfunding** raises money from many people online. **Virtual marketing** sells through websites and social media. A **co-operative** is owned and run by its members. Fair trade gives producers a fair price. It must respect local **beliefs and customs**, such as what colours mean.",
+          "say": [
+            "**Crowdfunding** → money from many people online",
+            "**Virtual marketing** → websites and social media",
+            "**Co-operative** → owned and run by its members",
+            "Fair trade → a fair price for producers",
+            "Respect **beliefs and customs**: what colours mean"
+          ],
+          "watch": "Listing enterprise ideas but forgetting the culture part",
           "think": true,
           "followUp": {
             "q": "If the business grew and automated its workshop, what would it gain and what would it lose?",
             "text": "Gains: **faster**, more **consistent** output that can run non-stop, with people kept away from dangerous tasks. Losses: a high **set-up cost**, jobs lost or retraining needed, no human judgement, and specialist maintenance.",
+            "say": [
+              "Gains: **faster**, more **consistent**, runs non-stop",
+              "Gains: people kept away from dangerous tasks",
+              "Losses: a high **set-up cost**",
+              "Losses: jobs lost or retraining needed",
+              "Losses: no human judgement; specialist maintenance"
+            ],
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q7-follow-up.webp",
               "alt": "Rows of orange robot arms welding car bodies on a production line.",
@@ -412,9 +506,20 @@
         {
           "q": "What is kinetic pumped storage, and what happens to it when demand for electricity is low?",
           "a": "A way to **store energy** using two **reservoirs**, one higher than the other. When demand is **low**, spare electricity **pumps water up** to the higher reservoir.",
+          "say": [
+            "A way to **store energy**",
+            "Two **reservoirs**, one higher than the other",
+            "Demand **low** → spare electricity **pumps water up**"
+          ],
+          "watch": "Getting it backwards: pumping water up when demand is high",
           "followUp": {
             "q": "What happens when demand for electricity is high?",
             "text": "The water is **released** back down through **turbines**, which turn generators and make electricity **quickly**.",
+            "say": [
+              "Water **released** back down",
+              "Through **turbines**, which turn generators",
+              "Makes electricity **quickly**"
+            ],
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q8-follow-up.webp",
               "alt": "Upper reservoir of a pumped storage power station on top of a mountain.",
@@ -598,9 +703,24 @@
         {
           "q": "Give a typical stock form, main process and finish for a timber product, a polymer product and a metal product.",
           "a": "Timber shelf: **planks**, joined with dowels or woodscrews, varnished or oiled. Polymer bottle cap: **granules**, **injection moulded**, self-finishing. Steel panel: sheet, **pressed** to shape, powder coated or galvanised.",
+          "say": [
+            "Timber shelf → **planks**, dowels or woodscrews",
+            "…varnished or oiled",
+            "Bottle cap → **granules**, **injection moulded**, self-finishing",
+            "Steel panel → sheet, **pressed** to shape",
+            "…powder coated or galvanised"
+          ],
+          "watch": "Giving the material, not its stock form (\"pine\", not \"planks\")",
           "followUp": {
             "q": "What are standard components, and why are they used?",
             "text": "Ready-made parts bought in **standard sizes**: screws, nuts and bolts, rivets, hinges and **knock-down fittings**. They save making every part, fit together **consistently**, and KD fittings let flat-pack furniture be put together and taken apart with simple tools.",
+            "say": [
+              "Ready-made parts in **standard sizes**",
+              "Screws, nuts and bolts, rivets, hinges",
+              "**Knock-down fittings** for flat-pack furniture",
+              "Save making every part; fit **consistently**",
+              "KD: put together, taken apart, simple tools"
+            ],
             "imageOnReveal": true,
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q9-follow-up.webp",
@@ -619,9 +739,21 @@
         {
           "q": "Name and describe the forces tension, compression and torsion.",
           "a": "**Tension**: a pull at each end that stretches the material. **Compression**: a push at each end that squeezes it. **Torsion**: a **twisting** force.",
+          "say": [
+            "**Tension** → pull at each end, stretches",
+            "**Compression** → push at each end, squeezes",
+            "**Torsion** → a **twisting** force"
+          ],
+          "watch": "Swapping tension and compression",
           "followUp": {
             "q": "What are shear and bending forces?",
             "text": "**Shear**: forces in opposite, offset directions that slide one part past another, and can cut through it. **Bending**: one side in **tension** and the other in **compression** at the same time, like a shelf loaded in the middle.",
+            "say": [
+              "**Shear** → opposite, offset forces slide parts",
+              "…and can cut through it",
+              "**Bending** → one side **tension**, other **compression**",
+              "Like a shelf loaded in the middle"
+            ],
             "imageOnReveal": true,
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q10-follow-up.svg",
@@ -640,10 +772,24 @@
         {
           "q": "A factory makes plastic garden chairs. How could it reduce pollution and keep its workers safe? Which matters more?",
           "a": "Cut **pollution**: use renewable energy, make fewer journeys, recycle waste, avoid single-use plastic packaging. Keep workers safe: the **Health and Safety at Work Act 1974** requires **training**, safety equipment and safe hours, and the **HSE** enforces it. Safety is a legal duty, so it comes first.",
+          "say": [
+            "Cut **pollution**: renewable energy, fewer journeys",
+            "Recycle waste; no single-use plastic packaging",
+            "**Health and Safety at Work Act 1974**",
+            "Needs **training**, safety equipment, safe hours; **HSE** enforces",
+            "Safety is a legal duty → it comes first"
+          ],
+          "watch": "Not saying which matters more",
           "think": true,
           "followUp": {
             "q": "Why are safety glasses, gloves, ear defenders and the emergency stop needed?",
             "text": "**Safety glasses** or goggles protect the eyes from chemical splashes and flying waste. **Gloves** protect hands from hazardous chemicals (gauntlets for hot metal). **Ear defenders** protect hearing near noisy machines. The **emergency stop** stops a machine quickly when something goes wrong.",
+            "say": [
+              "**Safety glasses** or goggles → eyes: splashes, flying waste",
+              "**Gloves** → hands from chemicals; gauntlets for hot metal",
+              "**Ear defenders** → hearing near noisy machines",
+              "**Emergency stop** → stops a machine quickly"
+            ],
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q11-follow-up.webp",
               "alt": "Safety glasses, ear defenders, gloves and a dust mask laid out on a bench.",
@@ -662,9 +808,24 @@
         {
           "q": "Describe how to saw a piece of material accurately and safely. When would you use a hand saw, and when a machine saw?",
           "a": "**Mark out** the line from a datum, **clamp** the work, drag the saw back to **start the cut**, then use the full blade without pressing hard, and support the end. Hand saws (tenon, coping, hacksaw) suit small, accurate cuts; machine saws (band saw, jigsaw) suit large cuts and curves.",
+          "say": [
+            "**Mark out** from a datum; **clamp** the work",
+            "Drag the saw back to **start the cut**",
+            "Full blade, don't press hard; support the end",
+            "Hand saws (tenon, coping, hacksaw) → small, accurate cuts",
+            "Machine saws (band saw, jigsaw) → large cuts, curves"
+          ],
+          "watch": "Leaving out clamping and supporting the end",
           "followUp": {
             "q": "How do you drill an accurate hole safely, and what is the difference between a through hole and a blind hole?",
             "text": "Mark the centre (a **centre punch** on metal stops the bit drifting), clamp the work, choose the right bit and speed, and keep the guard down. A **through hole** goes right through; a **blind hole** stops part-way, at a depth set with the **depth stop**.",
+            "say": [
+              "Mark the centre; **centre punch** on metal stops drift",
+              "Clamp; right bit and speed; guard down",
+              "**Through hole** → goes right through",
+              "**Blind hole** → stops part-way",
+              "Depth set with the **depth stop**"
+            ],
             "imageOnReveal": true,
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q12-follow-up.svg",
@@ -856,9 +1017,24 @@
         {
           "q": "On a third angle orthographic drawing, where do the views go? What lines show hidden detail and centre lines?",
           "a": "The front view, with the **plan above** it and the **side view to its right**. A third angle symbol is shown on the drawing. Hidden detail: **dashed** lines. Centre lines: **long-short dashed** lines.",
+          "say": [
+            "Front view, **plan above** it",
+            "**Side view to its right**",
+            "Third angle symbol on the drawing",
+            "Hidden detail → **dashed** lines",
+            "Centre lines → **long-short dashed** lines"
+          ],
+          "watch": "First angle by mistake: plan below, or side view on the left",
           "followUp": {
             "q": "How is two-point perspective set up, and why use an exploded drawing instead of an orthographic one?",
             "text": "Two-point perspective: a **horizon line** with **two vanishing points** on it; edges go back to each point and verticals stay vertical. An **exploded drawing** shows every part, hidden ones too, separated and in proportion, so it is easier to see **how the product fits together**.",
+            "say": [
+              "**Horizon line** with **two vanishing points**",
+              "Edges go back to each point; verticals stay vertical",
+              "**Exploded drawing** → every part, hidden ones too",
+              "Separated and in proportion",
+              "Shows **how the product fits together**"
+            ],
             "imageOnReveal": true,
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q13-follow-up.svg",
@@ -878,9 +1054,23 @@
         {
           "q": "A cylindrical mould is 14cm across and 30cm deep. It is filled to 75% with resin. Using π = 3.142, work out the volume of resin to 1 decimal place and to the nearest whole number.",
           "a": "1. **Radius** = 14 ÷ 2 = 7cm. 2. Base area = **πr²** = 3.142 × 49 = 153.958cm². 3. Volume = base area × **height** = 4618.74cm³. 4. 75%: 4618.74 × 0.75 = 3464.055 = **3464.1cm³** (1 d.p.), or 3464cm³ (whole number).",
+          "say": [
+            "**Radius** = 14 ÷ 2 = 7cm",
+            "Base area = **πr²** = 3.142 × 49 = 153.958cm²",
+            "Volume = base area × **height** = 4618.74cm³",
+            "75%: 4618.74 × 0.75 = 3464.055",
+            "= **3464.1cm³** (1 d.p.), or 3464cm³"
+          ],
+          "watch": "Using the diameter (14) instead of the radius",
           "followUp": {
             "q": "240 pine blocks are made and 15% are rejected. How many is that? Another batch had 18 rejects, which was 12% of the batch. How big was that batch?",
             "text": "Percentage of a total: 240 × 15 ÷ 100 = **36** blocks. Working back: 1% = 18 ÷ 12 = 1.5, so 100% = 1.5 × 100 = **150** blocks. Check: 12% of 150 is 18.",
+            "say": [
+              "240 × 15 ÷ 100 = **36** blocks",
+              "Working back: 1% = 18 ÷ 12 = 1.5",
+              "100% = 1.5 × 100 = **150** blocks",
+              "Check: 12% of 150 is 18"
+            ],
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q14-follow-up.webp",
               "alt": "Pile of brightly coloured wooden building blocks.",
@@ -897,10 +1087,25 @@
         {
           "q": "A desk lamp has a weighted round base, a jointed arm and a matt black finish. Analyse and evaluate its aesthetics, ergonomics and function.",
           "a": "Name a feature, say how well it works, then judge. **Aesthetics**: the matt black finish looks modern. **Ergonomics**: the jointed arm aims light where it is needed, reducing strain. **Function**: the weighted base stops it tipping. Overall, well designed for a desk.",
+          "say": [
+            "Feature → how well it works → judge",
+            "**Aesthetics** → matt black finish looks modern",
+            "**Ergonomics** → jointed arm aims light, less strain",
+            "**Function** → weighted base stops it tipping",
+            "Overall: well designed for a desk"
+          ],
+          "watch": "Describing the features with no judgement at the end",
           "think": true,
           "followUp": {
             "q": "What do describe, outline, explain, analyse and evaluate ask you to do? How should a longer answer be set out?",
             "text": "Describe: say what it is like; outline: the main points, briefly. **Explain**: give reasons, using because or so. **Analyse**: break it into parts and show how they link. **Evaluate**: weigh up strengths and weaknesses, then **judge**. Longer answers: one point per paragraph, each with a reason, ending with a justified conclusion.",
+            "say": [
+              "Describe → what it is like; outline → main points, briefly",
+              "**Explain** → reasons, using because or so",
+              "**Analyse** → break into parts, show how they link",
+              "**Evaluate** → strengths and weaknesses, then **judge**",
+              "Long answers: a point and reason a paragraph; justified conclusion"
+            ],
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q15-follow-up.webp",
               "alt": "Desk lamp with a round base, a bendable neck and a dark red shade.",
@@ -919,9 +1124,23 @@
         {
           "q": "Square coasters 95mm × 95mm are cut from an acrylic sheet 600mm × 400mm. How many fit, and what percentage of the sheet is wasted, to 1 decimal place?",
           "a": "1. 600 ÷ 95 = 6.3, so **6** across; 400 ÷ 95 = 4.2, so 4 down: **24** coasters. 2. Sheet = 240,000mm². 3. Coasters = 24 × 9025 = 216,600mm². 4. Waste = 23,400mm². 5. 23,400 ÷ 240,000 × 100 = **9.75%** = **9.8%**.",
+          "say": [
+            "600 ÷ 95 = 6.3 → **6** across",
+            "400 ÷ 95 = 4.2 → 4 down: **24** coasters",
+            "Sheet 240,000mm²; coasters 24 × 9025 = 216,600mm²",
+            "Waste = 23,400mm²",
+            "23,400 ÷ 240,000 × 100 = **9.75%** = **9.8%**"
+          ],
+          "watch": "Dividing the areas (26 coasters) instead of fitting across and down",
           "followUp": {
             "q": "How can designers and CNC machines cut down waste and cut accurately?",
             "text": "**Nesting**: laying shapes close together, often turned in different directions, usually with CAD. **Tessellation**: shapes that fit together with no gaps, like hexagons. A CNC machine measures every cut from a **datum** point where the X and Y axes meet, as **coordinates**.",
+            "say": [
+              "**Nesting** → shapes close, turned different ways, usually CAD",
+              "**Tessellation** → no gaps, like hexagons",
+              "CNC measures every cut from a **datum** point",
+              "Where the X and Y axes meet, as **coordinates**"
+            ],
             "imageOnReveal": true,
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q16-follow-up.svg",

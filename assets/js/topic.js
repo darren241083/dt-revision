@@ -15,19 +15,25 @@
 // no year known and the page locked for some year of its level, the pupil picks a year first.
 // Edit mode always sees the full page. A soft lock: the content files are not hidden.
 //   #listen                 topic overview with the Listen tab open
+//   #print/teacher          v2 pages in edit mode: the printable teacher notes ready to print
+// Present mode (v2 pages, teaching mode with edit mode on): the Present button turns this window
+// into the presenter view and opens the lesson on the projector (present.js). ?present=pupil
+// (the projector) and ?present=mirror (the presenter's live copy) show the Lesson stage view only,
+// drawn from what the presenter window sends; they work only in a browser that is in edit mode
+// or holds the edit token, so pupils never get them.
 // ?y=y11 is the year group the pupil came from (breadcrumb); default is the remembered year.
 // Which stages have been visited lives in memory only and clears when the page is left.
 
-import { h, icon, hint, shuffle } from "./dom.js";
+import { h, icon, hint, shuffle, seedRandom } from "./dom.js";
 import * as store from "./store.js";
 import { findTopic, forYear, isPageNumbers, isV2, pageRef, loadBooklets, loadCourses, loadTopic, loadTopics, lockFor, setCourses, topicHref, YEAR_IDS, yearShort } from "./data.js";
 import { doNowTopUp } from "./questions.js";
-import { timer } from "./components/timer.js";
+import { timer, timerState } from "./components/timer.js";
 import { revealGroup } from "./components/reveal.js";
 import { whatAmI } from "./components/whatami.js";
 import { mindMap } from "./components/mindmap.js";
 import { learnChunk, learnStep, quickCheck } from "./components/learn.js";
-import { questionCards, questionsStep } from "./components/sheetq.js";
+import { questionCards, questionsStep, questionStates, setQuestionStates } from "./components/sheetq.js";
 import { useItStep } from "./components/useit.js";
 import { examStage } from "./components/examcard.js";
 import { whichTool, oddOneOut } from "./components/apply.js";
@@ -38,6 +44,7 @@ import { audioPlayer } from "./components/audio.js";
 import { organiser } from "./components/organiser.js";
 import { printSheet, fitSheet, fitFilled, SHEETS } from "./components/printsheet.js";
 import { questionSheet, fitQuestionSheet, fitQuestionFilled, QSHEETS } from "./components/qsheet.js";
+import { teacherNotes, fitTeacherNotes } from "./components/tnotes.js";
 import { editState } from "./editslot.js";
 import { editEntry } from "./editentry.js";
 
@@ -116,9 +123,23 @@ const app = document.getElementById("app");
 const val = (v) => (typeof v === "function" ? v(S.topic) : v);
 const isLearn = (mode, stage) => MODES[mode].stages[stage].id === "learn";
 
+/* ---------- Present mode role ---------- */
+
+// "pupil" (the projector window) or "mirror" (the presenter's live copy), else null. Only in a
+// browser that is in edit mode in this tab or holds the edit token.
+const FOLLOW = (() => {
+  const r = new URLSearchParams(location.search).get("present");
+  if (r !== "pupil" && r !== "mirror") return null;
+  let on = false;
+  try { on = sessionStorage.getItem("dtr.editOn") === "1"; } catch { /* not available */ }
+  return on || store.get("editToken", "") ? r : null;
+})();
+const presenting = () => document.documentElement.classList.contains("presenting");
+
 /* ---------- Teaching mode ---------- */
 
-let teach = !!store.get("teach", false);
+// The projector and its live copy are always in teaching mode (not remembered).
+let teach = FOLLOW ? true : !!store.get("teach", false);
 function applyTeach() {
   document.documentElement.classList.toggle("teach", teach);
 }
@@ -206,7 +227,10 @@ function topbar() {
           Object.entries(MODES).map(([m, def]) =>
             h("button", { type: "button", "aria-pressed": String(S.mode === m), onclick: () => switchMode(m) }, def.label))),
         h("button", { type: "button", class: "teach-btn", "aria-pressed": String(teach), onclick: toggleTeach },
-          icon("board"), h("span", { class: "teach-label" }, teach ? "Teaching mode on" : "Teaching mode"))],
+          icon("board"), h("span", { class: "teach-label" }, teach ? "Teaching mode on" : "Teaching mode")),
+        // Present: teaching mode, edit mode on, a v2 topic. Pupils never see it.
+        teach && editState.on && S.v2 && !FOLLOW && h("button", { type: "button", class: "teach-btn present-btn", onclick: startPresent },
+          icon("play"), h("span", { class: "teach-label" }, "Present"))],
       edit.button());
   }
   topbarEl.replaceChildren(h("div", { class: "topbar-in" }, kids));
@@ -365,6 +389,9 @@ const learnIndex = () => MODES.lesson.stages.findIndex((s) => s.id === "learn");
 const printArmed = () => /^#print(\/|$)/.test(decodeURIComponent(location.hash));
 // The filled-in sheet only when the page is open for this year group (or in edit mode).
 const printFilled = () => decodeURIComponent(location.hash) === "#print/filled" && S.lock === "open";
+// The teacher notes: v2 pages, edit mode only.
+const teacherOK = () => S.v2 && editState.on;
+const printTeacher = () => decodeURIComponent(location.hash) === "#print/teacher" && teacherOK();
 
 // The blank sheet sets the layout (notes lines, columns, sides); the filled sheet copies it.
 // Only the latest call finishes, so quick re-renders never leave two sheets behind.
@@ -374,6 +401,7 @@ async function mountSheet(filled) {
   await document.fonts?.ready;
   if (job !== sheetJob) return null;
   document.querySelectorAll(".print-sheet").forEach((s) => s.remove());
+  if (filled === "teacher") return mountTeacherNotes(job);
   // v2 pages: the question sheet; others: the Lesson notes sheet. Same steps for both.
   const [make, fit1, fitF] = S.v2 ? [questionSheet, fitQuestionSheet, fitQuestionFilled] : [printSheet, fitSheet, fitFilled];
   const opts = { doNow: session.doNow || S.topic.doNow, booklets: S.booklets };
@@ -396,14 +424,28 @@ async function mountSheet(filled) {
   document.querySelectorAll(".pr-sides").forEach((el) => { el.textContent = `A4 · ${fit.sides} sides`; });
   return sheet;
 }
+// The teacher notes, laid out in A4 pages (a question never splits across two).
+async function mountTeacherNotes(job) {
+  const sheet = teacherNotes(S.topic, S.course, { entry: S.entry, doNow: session.doNow || S.topic.doNow, booklets: S.booklets });
+  document.body.append(sheet);
+  sheet.classList.add("measure");
+  void sheet.offsetHeight;
+  await document.fonts?.ready;
+  if (job !== sheetJob) { sheet.remove(); return null; }
+  const fit = fitTeacherNotes(sheet);
+  sheet.dataset.sides = fit.sides;
+  document.querySelectorAll(".pr-tsides").forEach((el) => { el.textContent = `A4 · ${fit.sides} sides`; });
+  return sheet;
+}
+
 function unmountSheet() {
   sheetJob++;
   document.querySelectorAll(".print-sheet").forEach((s) => s.remove());
   document.documentElement.classList.remove("has-sheet");
 }
 async function printNow(filled) {
-  filled = filled && S.lock === "open";
-  history.replaceState(null, "", filled ? "#print/filled" : "#print");
+  filled = filled === "teacher" ? (teacherOK() && "teacher") : filled && S.lock === "open";
+  history.replaceState(null, "", filled === "teacher" ? "#print/teacher" : filled ? "#print/filled" : "#print");
   if (!(await mountSheet(filled))) return;
   document.documentElement.classList.add("has-sheet");
   window.print();
@@ -415,7 +457,10 @@ const printRow = () => h("div", { class: "pr-print", role: "group", "aria-labell
     h("span", {}, h("b", { id: "pr-print-label" }, "Print"), h("span", { class: "pr-sides", "aria-live": "polite" }, "A4"))),
   h("span", { class: "pr-btns" },
     h("button", { type: "button", class: "btn-line", onclick: () => printNow(false) }, S.v2 ? QSHEETS.blank : SHEETS.blank),
-    h("button", { type: "button", class: "btn-line", onclick: () => printNow(true) }, "Filled in")));
+    h("button", { type: "button", class: "btn-line", onclick: () => printNow(true) }, "Filled in"),
+    // Edit mode, v2 pages: the teacher notes (the bullets the presenter view shows, on A4).
+    teacherOK() && h("button", { type: "button", class: "btn-line pr-teacher", onclick: () => printNow("teacher") },
+      icon("print"), "Print teacher notes", h("span", { class: "pr-tsides" }))));
 
 // Where a quiz question's chunk is taught, for "Fix these first".
 function chunkLink(chunkId) {
@@ -597,7 +642,7 @@ function refreshPresent() {
 
 // Presentation clickers send Page Up / Page Down.
 document.addEventListener("keydown", (e) => {
-  if (!teach || S.view !== "stage" || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (!teach || FOLLOW || presenting() || S.view !== "stage" || e.altKey || e.ctrlKey || e.metaKey) return;
   const t = e.target;
   if (t.closest && t.closest("input, textarea, select, [contenteditable], [role=tablist]")) return;
   if (e.key === "PageDown") { e.preventDefault(); presentNext(); }
@@ -608,7 +653,7 @@ document.addEventListener("keydown", (e) => {
 
 // The page's lock for this visit: edit mode always sees the full page.
 function lockState() {
-  return editState.on ? "open" : lockFor(S.courses, S.level, S.entry.id, S.year);
+  return editState.on || FOLLOW ? "open" : lockFor(S.courses, S.level, S.entry.id, S.year);
 }
 
 function render(moved) {
@@ -633,7 +678,7 @@ function render(moved) {
   else if (S.view === "overview") {
     const armed = printArmed();
     document.documentElement.classList.toggle("has-sheet", false);
-    mountSheet(armed && printFilled()).then((sheet) => {
+    mountSheet(armed && (printTeacher() ? "teacher" : printFilled())).then((sheet) => {
       if (sheet && armed && printArmed()) document.documentElement.classList.add("has-sheet");
     });
   } else unmountSheet();
@@ -654,7 +699,7 @@ function render(moved) {
     app.querySelector(".preread")?.scrollIntoView({ block: "start" });
   } else if (moved) {
     window.scrollTo(0, 0);
-    document.getElementById("page-title")?.focus({ preventScroll: true });
+    if (!FOLLOW) document.getElementById("page-title")?.focus({ preventScroll: true });
   }
 }
 
@@ -726,11 +771,56 @@ async function init() {
     level: found.level, course: found.course, entry: found.entry, year: await yearFor(found.level, found.entry),
     section: found.course.sections.find((s) => s.ref === found.entry.section) || null
   });
+  if (FOLLOW) return follow();
   await topUpDoNow();
   document.body.append(present);
   window.addEventListener("hashchange", () => render(true));
   render(false);
   edit.auto();
+}
+
+/* ---------- Present mode ---------- */
+
+const v2Place = () => S.view === "stage" && S.mode === "lesson" ? { stage: S.stage, chunk: S.chunk, part: S.part } : { stage: 0, chunk: 0, part: "q" };
+
+// The Present button: this window becomes the presenter view.
+async function startPresent() {
+  if (!S.v2 || presenting()) return;
+  const mod = await import("./present.js");
+  mod.startPresenter({
+    topic: S.topic, entry: S.entry, level: S.level, year: S.year, booklets: S.booklets,
+    stages: LESSON_V2, hasApply, firstQ, place: v2Place(),
+    sequence: () => sequence("lesson"),
+    questions: questionStates(), doNow: session.doNow || S.topic.doNow, timer: timerState(),
+    // End: back to normal teaching mode, at the place the lesson reached, cards as they were.
+    end: (st) => {
+      setQuestionStates(st.q);
+      const hash = hashFor("lesson", st.place.stage, st.place.chunk, st.place.part);
+      if (location.hash === hash) render(false); else location.hash = hash;
+    }
+  });
+}
+
+// The projector window and the presenter's live copy: the Lesson stage view only, drawn from what
+// the presenter window sends. Activities shuffle the same way in both (a shared seed).
+async function follow() {
+  if (!S.v2) return message("Present mode", "Present mode is for pages in the new lesson format.");
+  Object.assign(S, { mode: "lesson", lock: "open" });
+  applyTeach();
+  const mod = await import("./present.js");
+  mod.startFollower(FOLLOW, {
+    topic: S.topic, stages: LESSON_V2,
+    waiting: (text) => {
+      topbarEl.replaceChildren();
+      app.replaceChildren(h("main", { id: "main", class: "message pp-wait" }, text && h("p", {}, text)));
+    },
+    show: (p, st) => {
+      session.doNow = st.doNowList;
+      seedRandom(`${st.seed}|${p.stage}/${p.chunk}/${p.part}`);
+      history.replaceState(null, "", hashFor("lesson", p.stage, p.chunk, p.part));
+      try { render(true); } finally { seedRandom(null); }
+    }
+  });
 }
 
 /* ---------- Teacher edit mode (loaded only when asked for) ---------- */

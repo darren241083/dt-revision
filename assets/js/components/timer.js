@@ -6,9 +6,12 @@
 // and a percentage (default 25%, steps of 5). Its time is always the standard time plus that
 // percentage; one Start runs both, and when the standard clock reaches zero it shows time is up
 // while the extra-time clock carries on. The switch and percentage are remembered on this device.
+// Present mode: in the projector window every button goes to the presenter (remote.send), and the
+// clocks show the presenter's timer (setTimerState), so the projector and its live copy agree.
 
 import { h } from "../dom.js";
 import * as store from "../store.js";
+import { remote } from "../remote.js";
 
 const PRESETS = [1, 3, 5];
 const T = { total: 180, elapsed: 0, running: false, tick: null, views: new Set() };
@@ -103,6 +106,33 @@ function setExtra(change) {
   update();
 }
 
+// A button press: in present mode it goes to the presenter; otherwise it acts here.
+const act = (op, v, here) => (remote.send ? remote.send({ a: "timer", op, v }) : here());
+
+// Present mode: the timer as it is now, for the presenter to start from.
+export function timerState() {
+  return { total: T.total, elapsedMs: T.elapsed * 1000, running: false, since: 0, xon: X.on, xpct: X.pct };
+}
+// Present mode: show the presenter's timer ({ total, elapsedMs, running, since, xon, xpct };
+// while running, the time used is elapsedMs plus the time since `since`).
+let follow = null;
+export function setTimerState(s) {
+  clearInterval(T.tick);
+  T.tick = null;
+  clearInterval(follow);
+  T.total = s.total;
+  X.on = !!s.xon;
+  X.pct = s.xpct || 25;
+  const used = () => Math.floor((s.elapsedMs + (s.running ? Date.now() - s.since : 0)) / 1000);
+  const draw = () => {
+    T.elapsed = Math.min(used(), end());
+    T.running = s.running && !finished();
+    update();
+  };
+  draw();
+  if (s.running) follow = setInterval(draw, 250);
+}
+
 function clock(label) {
   const c = {};
   c.time = h("span", { class: "timer-time" });
@@ -115,23 +145,23 @@ function clock(label) {
 export function timer({ minutes, extra = false } = {}) {
   const v = { extra };
   const mins = minutes > 0 ? Math.ceil(minutes) : null;
-  if (mins && !T.running && (T.elapsed === 0 || finished())) { T.total = mins * 60; T.elapsed = 0; }
+  if (mins && !remote.send && !T.running && (T.elapsed === 0 || finished())) { T.total = mins * 60; T.elapsed = 0; }
   v.std = clock("Standard");
-  v.presets = PRESETS.map((m) => h("button", { type: "button", "data-min": m, onclick: () => setLength(m * 60) }, `${m} min`));
-  v.less = h("button", { type: "button", class: "timer-step", "aria-label": "One minute less", onclick: () => stepMinute(-1) }, "−");
-  v.more = h("button", { type: "button", class: "timer-step", "aria-label": "One minute more", onclick: () => stepMinute(1) }, "+");
-  v.go = h("button", { type: "button", class: "timer-go", onclick: () => { T.running ? stop() : start(); update(); } });
+  v.presets = PRESETS.map((m) => h("button", { type: "button", "data-min": m, onclick: () => act("preset", m, () => setLength(m * 60)) }, `${m} min`));
+  v.less = h("button", { type: "button", class: "timer-step", "aria-label": "One minute less", onclick: () => act("step", -1, () => stepMinute(-1)) }, "−");
+  v.more = h("button", { type: "button", class: "timer-step", "aria-label": "One minute more", onclick: () => act("step", 1, () => stepMinute(1)) }, "+");
+  v.go = h("button", { type: "button", class: "timer-go", onclick: () => act("go", null, () => { T.running ? stop() : start(); update(); }) });
   v.live = h("span", { class: "sr-only", "aria-live": "assertive" });
   let extraRow = null;
   if (extra) {
     v.xclock = clock("");
     v.xclock.root.classList.add("timer-clock-extra");
-    v.xswitch = h("button", { type: "button", role: "switch", class: "timer-switch", onclick: () => setExtra({ on: !X.on }) },
+    v.xswitch = h("button", { type: "button", role: "switch", class: "timer-switch", onclick: () => act("xon", !X.on, () => setExtra({ on: !X.on })) },
       h("span", { class: "timer-switch-track", "aria-hidden": "true" }), "Extra time",
       v.xstate = h("span", { class: "timer-switch-state", "aria-hidden": "true" }));
-    v.xless = h("button", { type: "button", class: "timer-step", "aria-label": "5% less extra time", onclick: () => setExtra({ pct: X.pct - 5 }) }, "−");
+    v.xless = h("button", { type: "button", class: "timer-step", "aria-label": "5% less extra time", onclick: () => act("xpct", -5, () => setExtra({ pct: X.pct - 5 })) }, "−");
     v.xpct = h("span", { class: "timer-pct" });
-    v.xmore = h("button", { type: "button", class: "timer-step", "aria-label": "5% more extra time", onclick: () => setExtra({ pct: X.pct + 5 }) }, "+");
+    v.xmore = h("button", { type: "button", class: "timer-step", "aria-label": "5% more extra time", onclick: () => act("xpct", 5, () => setExtra({ pct: X.pct + 5 })) }, "+");
     extraRow = h("div", { class: "timer-extra" }, v.xswitch,
       h("div", { class: "timer-steps", role: "group", "aria-label": "Extra time percentage" }, v.xless, v.xpct, v.xmore));
   }
@@ -143,7 +173,7 @@ export function timer({ minutes, extra = false } = {}) {
         h("div", { class: "timer-steps", role: "group", "aria-label": "Change by a minute" }, v.less, v.more)),
       h("div", { class: "timer-btns" },
         v.go,
-        h("button", { type: "button", class: "btn-line", onclick: () => setLength(T.total) }, "Reset")),
+        h("button", { type: "button", class: "btn-line", onclick: () => act("reset", null, () => setLength(T.total)) }, "Reset")),
       extraRow),
     v.live);
   T.views.add(v);
