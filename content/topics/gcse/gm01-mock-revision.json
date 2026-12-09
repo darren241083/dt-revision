@@ -175,7 +175,12 @@
           "followUp": {
             "q": "What are alloys and manufactured boards? Give an example of each.",
             "text": "An **alloy** is a metal mixed with other elements to improve it: stainless steel, or brass (copper and zinc). **Manufactured boards** are wood fibres, chips or veneers glued into sheets: MDF, plywood, chipboard.",
-            "imageOnReveal": true
+            "imageOnReveal": true,
+            "image": {
+              "file": "assets/img/gcse/gm01-mock-revision/q2-follow-up.webp",
+              "alt": "Plywood, MDF and chipboard stacked on a workbench, edges showing plywood's layers, smooth MDF and chipboard's chips.",
+              "credit": "AI-generated image"
+            }
           },
           "covers": [
             "Ferrous metals",
