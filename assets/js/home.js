@@ -4,7 +4,7 @@
 
 import { h, fill } from "./dom.js";
 import * as store from "./store.js";
-import { loadCourses, loadTopics, setCourses, YEAR_IDS } from "./data.js";
+import { courseFor, loadCourses, loadTopics, setCourses, YEAR_IDS } from "./data.js";
 import { siteBar } from "./nav.js";
 import { editEntry } from "./editentry.js";
 import { yearCard, stopCardAudio } from "./components/yearcard.js";
@@ -22,7 +22,7 @@ function render() {
     h("h1", { class: "sr-only", id: "page-title" }, "D&T Revision"),
     h("div", { class: "ycard-grid" }, YEAR_IDS.map((y) => {
       const year = C.years[y];
-      return yearCard({ y, year, course: C.levels[year.level], topics: loaded });
+      return yearCard({ y, year, course: courseFor(C.levels[year.level], y), topics: loaded });
     })));
 }
 

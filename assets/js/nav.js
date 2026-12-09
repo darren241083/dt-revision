@@ -3,7 +3,7 @@
 // the topic files are fetched the first time the search box is used.
 
 import { h, icon, fill } from "./dom.js";
-import { loadCourses, loadTopics, topicHref, YEAR_IDS, yearShort } from "./data.js";
+import { forYear, loadCourses, loadTopics, topicHref, YEAR_IDS, yearShort } from "./data.js";
 
 const MAX_RESULTS = 8;
 
@@ -41,7 +41,7 @@ async function buildIndex(y) {
   const c = await loadCourses();
   const rows = [];
   for (const [level, course] of Object.entries(c.levels)) {
-    const built = course.topics.filter((t) => t.built);
+    const built = course.topics.filter((t) => t.built && forYear(t, y && c.years[y]?.level === level ? y : null));
     const loaded = await loadTopics(level, built.map((t) => t.id));
     for (const entry of built) {
       const T = loaded.get(entry.id);

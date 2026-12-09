@@ -20,7 +20,7 @@
 
 import { h, icon, hint, shuffle } from "./dom.js";
 import * as store from "./store.js";
-import { findTopic, isV2, loadBooklets, loadCourses, loadTopic, loadTopics, lockFor, setCourses, topicHref, YEAR_IDS, yearShort } from "./data.js";
+import { findTopic, forYear, isPageNumbers, isV2, pageRef, loadBooklets, loadCourses, loadTopic, loadTopics, lockFor, setCourses, topicHref, YEAR_IDS, yearShort } from "./data.js";
 import { doNowTopUp } from "./questions.js";
 import { timer } from "./components/timer.js";
 import { revealGroup } from "./components/reveal.js";
@@ -268,13 +268,21 @@ const questionCount = (T) => T.chunks.reduce((n, c) => n + (c.questions?.length 
 // sheet) and no filled-in sheet. Otherwise as before: Read / Listen, and the Print row.
 function preRead(locked = false) {
   const T = S.topic;
-  const pages = `p${T.book.pages}`;
-  const read = () => h("div", { class: "book" }, icon("book"),
-    h("span", {}, h("b", {}, `Book ${pages}`), h("span", {}, T.book.title)));
+  // A page that isn't one set of book pages (a whole-course revision page) lists each chunk's
+  // course topics instead.
+  const numbered = isPageNumbers(T.book.pages);
+  const read = () => numbered
+    ? h("div", { class: "book" }, icon("book"),
+      h("span", {}, h("b", {}, `Book ${pageRef(T.book.pages)}`), h("span", {}, T.book.title)))
+    : h("div", { class: "book book-topics" }, icon("book"),
+      h("span", {}, h("b", {}, T.book.pages), h("span", {}, "Revise these course topics first:"),
+        h("ul", { class: "book-topic-list" }, T.chunks.map((c) =>
+          h("li", {}, h("b", {}, c.label), ` · ${c.pages}`)))));
   const wrap = (...kids) => h("section", { class: "preread" + (locked ? " preread-steps" : ""), id: "preread", "aria-labelledby": "preread-title" }, ...kids);
   const steps = (choice) => h("ol", { class: "pr-steps" },
     h("li", {}, h("span", { class: "pr-n", "aria-hidden": "true" }, "1"),
-      h("div", { class: "pr-step" }, h("h3", {}, T.audio ? "Read the book pages or listen" : "Read the book pages"), choice)),
+      h("div", { class: "pr-step" }, h("h3", {}, !numbered ? (T.audio ? "Revise the course topics or listen" : "Revise the course topics")
+        : T.audio ? "Read the book pages or listen" : "Read the book pages"), choice)),
     h("li", {}, h("span", { class: "pr-n", "aria-hidden": "true" }, "2"),
       h("div", { class: "pr-step" },
         h("h3", {}, S.v2 ? "Answer the questions" : "Print the lesson notes sheet"),
@@ -413,8 +421,8 @@ const printRow = () => h("div", { class: "pr-print", role: "group", "aria-labell
 function chunkLink(chunkId) {
   const T = S.topic;
   const i = T.chunks.findIndex((c) => c.id === chunkId);
-  if (i < 0) return { href: "#", label: `Book p${T.book.pages}` };
-  return { href: hashFor("lesson", learnIndex(), i), label: `${T.chunks[i].label} p${T.chunks[i].pages}` };
+  if (i < 0) return { href: "#", label: `Book ${pageRef(T.book.pages)}` };
+  return { href: hashFor("lesson", learnIndex(), i), label: `${T.chunks[i].label} ${pageRef(T.chunks[i].pages)}` };
 }
 
 function stageBody(st) {
@@ -505,9 +513,9 @@ function rail() {
         st.id === "learn" && state === "now" && chunkList("chunks"));
     })),
     S.mode === "lesson" && h("div", { class: "readbox" },
-      h("span", { class: "label" }, "Read before the lesson"),
-      h("b", {}, `p${S.topic.book.pages}`),
-      h("span", {}, S.topic.book.title)));
+      h("span", { class: "label" }, isPageNumbers(S.topic.book.pages) ? "Read before the lesson" : "Revise before the lesson"),
+      h("b", { class: isPageNumbers(S.topic.book.pages) ? null : "words" }, pageRef(S.topic.book.pages)),
+      isPageNumbers(S.topic.book.pages) ? h("span", {}, S.topic.book.title) : h("span", {}, "Course topics: see the overview")));
 }
 
 function chunkList(cls) {
@@ -542,7 +550,7 @@ function stageHead(st) {
   let kicker = `Stage ${S.stage + 1} of ${n}`, title = st.title, lead = null;
   if (st.id === "learn") {
     const c = T.chunks[S.chunk];
-    kicker += ` · Chunk ${S.chunk + 1} of ${T.chunks.length} · Book p${c.pages}`;
+    kicker += ` · Chunk ${S.chunk + 1} of ${T.chunks.length} · ${isPageNumbers(c.pages) ? "Book " : ""}${pageRef(c.pages)}`;
     title = c.label;
     lead = c.summary;
     if (S.v2 && S.mode === "lesson" && S.part === "apply") { title = "Apply"; lead = c.label; }
@@ -660,10 +668,12 @@ function message(title, text, extra) {
 }
 
 // The year from the link if it is for this level, else the remembered year if it is.
-async function yearFor(level) {
+// A page for some year groups only (`years`) is always seen as one of them, so its lock holds.
+async function yearFor(level, entry) {
   const { years } = await loadCourses();
   const asked = new URLSearchParams(location.search).get("y");
-  return [asked, store.get("year")].find((y) => YEAR_IDS.includes(y) && years[y].level === level) || null;
+  const ok = (y) => YEAR_IDS.includes(y) && years[y].level === level && forYear(entry, y);
+  return [asked, store.get("year")].find(ok) || (Array.isArray(entry?.years) ? entry.years.find(ok) : null) || null;
 }
 
 // Do now needs 2 questions from earlier topics. If the topic lists fewer, the rest are drawn
@@ -698,7 +708,7 @@ async function init() {
     if (!found) return message("Topic not found", "Check the link, or pick a topic from the home page.");
     if (!found.entry.built) {
       return message(found.entry.title, "This page is coming soon.",
-        h("p", { class: "book" }, icon("book"), h("span", {}, h("b", {}, `Book p${found.entry.pages}`), h("span", {}, found.course.book))));
+        h("p", { class: "book" }, icon("book"), h("span", {}, h("b", {}, `Book ${pageRef(found.entry.pages)}`), h("span", {}, found.course.book))));
     }
     S.topic = await loadTopic(found.level, found.entry.id);
     S.v2 = isV2(S.topic);
@@ -713,7 +723,7 @@ async function init() {
   const asked = new URLSearchParams(location.search).get("y");
   if (YEAR_IDS.includes(asked) && !YEAR_IDS.includes(store.get("year"))) store.set("year", asked);
   Object.assign(S, {
-    level: found.level, course: found.course, entry: found.entry, year: await yearFor(found.level),
+    level: found.level, course: found.course, entry: found.entry, year: await yearFor(found.level, found.entry),
     section: found.course.sections.find((s) => s.ref === found.entry.section) || null
   });
   await topUpDoNow();

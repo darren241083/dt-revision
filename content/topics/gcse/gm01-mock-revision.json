@@ -1,0 +1,1480 @@
+{
+  "id": "gm01-mock-revision",
+  "level": "gcse",
+  "title": "Mock revision",
+  "titleMark": "revision",
+  "spec": [
+    "3.1",
+    "3.2",
+    "3.3"
+  ],
+  "section": "R",
+  "materials": [],
+  "book": {
+    "title": "ClearRevise AQA GCSE D&T 8552",
+    "pages": "Whole course · mock revision"
+  },
+  "audio": null,
+  "needs": [
+    "Classify materials, and say what triggers each smart material.",
+    "Explain levers, mechanisms, systems, energy storage and enterprise.",
+    "Choose stock forms, processes and finishes, and saw and drill safely.",
+    "Read and draw orthographic, perspective and exploded drawings.",
+    "Work out volumes, percentages and waste, and answer longer questions."
+  ],
+  "doNow": [
+    {
+      "q": "A 10-tooth drive gear turns a 40-tooth driven gear. What is the gear ratio?",
+      "a": "4:1",
+      "from": "3.1.5"
+    },
+    {
+      "q": "Which metal is used to galvanise steel?",
+      "a": "Zinc.",
+      "from": "3.2.9"
+    },
+    {
+      "q": "What does PAR mean when you buy timber?",
+      "a": "Planed all round.",
+      "from": "3.2.6"
+    },
+    {
+      "q": "In a woven fabric, which threads run along the length: the warp or the weft?",
+      "a": "The warp.",
+      "from": "3.1.6"
+    }
+  ],
+  "chunks": [
+    {
+      "id": "materials",
+      "label": "Core materials",
+      "icon": "layers",
+      "pages": "G05, G06, G09, G10, G11",
+      "summary": "Smart and modern materials, composites, metals, timbers and textiles.",
+      "items": [
+        {
+          "term": "Smart materials",
+          "tags": [],
+          "text": "Change in response to their surroundings, then change back."
+        },
+        {
+          "term": "Shape memory alloy",
+          "tags": [],
+          "text": "Nitinol returns to its set shape when heated: braces, glasses frames, stents."
+        },
+        {
+          "term": "Thermochromic pigment",
+          "tags": [],
+          "text": "Changes colour when the temperature changes: kettles, temperature strips."
+        },
+        {
+          "term": "Photochromic pigment",
+          "tags": [],
+          "text": "Darkens in UV light and clears when it stops: reactive glasses lenses."
+        },
+        {
+          "term": "Modern materials",
+          "tags": [],
+          "text": "Engineered for better properties: graphene, titanium, metal foam, nanomaterials."
+        },
+        {
+          "term": "Ferrous metals",
+          "tags": [],
+          "text": "Contain iron, so they can rust: mild steel, cast iron, high-carbon steel."
+        },
+        {
+          "term": "Non-ferrous metals",
+          "tags": [],
+          "text": "Contain no iron and resist rust better: aluminium, copper, zinc, tin."
+        },
+        {
+          "term": "Alloys",
+          "tags": [],
+          "text": "A metal mixed with other elements to improve it: stainless steel, brass."
+        },
+        {
+          "term": "Hardwoods",
+          "tags": [],
+          "text": "From deciduous, broad-leaved trees: oak, beech, ash, mahogany, balsa."
+        },
+        {
+          "term": "Softwoods",
+          "tags": [],
+          "text": "From coniferous trees with needles and cones: pine, larch, spruce."
+        },
+        {
+          "term": "Manufactured boards",
+          "tags": [],
+          "text": "Wood fibres, chips or veneers glued into sheets: MDF, plywood, chipboard."
+        },
+        {
+          "term": "Kevlar",
+          "tags": [],
+          "text": "Aramid fibre: very high tensile strength, light, heat resistant, absorbs impact."
+        },
+        {
+          "term": "Composites",
+          "tags": [],
+          "text": "Two or more materials combined to outperform either: GRP, carbon fibre."
+        },
+        {
+          "term": "Technical textiles",
+          "tags": [],
+          "text": "Fabrics made for performance: Gore-Tex, Kevlar, Nomex, conductive fabrics."
+        },
+        {
+          "term": "Natural fibres",
+          "tags": [],
+          "text": "From plants (cotton, linen) or animals (wool, silk)."
+        },
+        {
+          "term": "Synthetic fibres",
+          "tags": [],
+          "text": "Made from polymers: polyamide (nylon), polyester, elastane."
+        },
+        {
+          "term": "Woven fabric",
+          "tags": [],
+          "text": "Warp and weft yarns interlaced at 90°."
+        },
+        {
+          "term": "Knitted fabric",
+          "tags": [],
+          "text": "Interlocking loops of yarn, so it stretches."
+        },
+        {
+          "term": "Non-woven fabric",
+          "tags": [],
+          "text": "Fibres bonded or felted together with no yarn, so it doesn't fray."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What makes a material smart? What triggers a shape memory alloy, a thermochromic pigment and a photochromic pigment?",
+          "a": "A **smart material** changes in response to its surroundings, then changes back. Shape memory alloy (nitinol): **heat**. Thermochromic: a change in **temperature**. Photochromic: **UV light**.",
+          "followUp": {
+            "q": "How is a modern material different from a smart one? Name three modern materials.",
+            "text": "Modern materials are **engineered** for better properties but don't react and change back. **Graphene** is thin, strong and conducts; **titanium** is light, strong and doesn't corrode; **metal foam** is stiff but light.",
+            "image": {
+              "file": "assets/img/gcse/gm01-mock-revision/q1-follow-up.webp",
+              "alt": "Cut block of aluminium foam beside a ruler, showing its many air bubbles.",
+              "credit": "Metalfoam · CC BY-SA 3.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Smart materials",
+            "Shape memory alloy",
+            "Thermochromic pigment",
+            "Photochromic pigment",
+            "Modern materials"
+          ]
+        },
+        {
+          "q": "What is the difference between ferrous and non-ferrous metals, and between hardwoods and softwoods? Give two examples of each.",
+          "a": "**Ferrous** metals contain iron (mild steel, cast iron); **non-ferrous** metals don't (aluminium, copper). **Hardwoods** come from deciduous trees (oak, beech); **softwoods** from coniferous trees (pine, larch).",
+          "followUp": {
+            "q": "What are alloys and manufactured boards? Give an example of each.",
+            "text": "An **alloy** is a metal mixed with other elements to improve it: stainless steel, or brass (copper and zinc). **Manufactured boards** are wood fibres, chips or veneers glued into sheets: MDF, plywood, chipboard.",
+            "imageOnReveal": true
+          },
+          "covers": [
+            "Ferrous metals",
+            "Non-ferrous metals",
+            "Alloys",
+            "Hardwoods",
+            "Softwoods",
+            "Manufactured boards"
+          ]
+        },
+        {
+          "q": "A motorbike courier's jacket needs panels that protect the rider in a fall but keep the jacket light. Why would a designer choose Kevlar?",
+          "a": "Kevlar has a very **high tensile strength** for its weight, so the panels stay **lightweight**. Its tightly woven fibres **absorb impact** energy and spread it out, and it is **heat resistant**. That is why it is used in body armour.",
+          "think": true,
+          "followUp": {
+            "q": "What are composites and technical textiles? Give an example of each.",
+            "text": "A **composite** combines two or more materials so the result outperforms either one: GRP (glass fibre and resin) or carbon fibre. **Technical textiles** are made for performance: Gore-Tex is waterproof but breathable; Nomex resists fire.",
+            "imageOnReveal": true,
+            "image": {
+              "file": "assets/img/gcse/gm01-mock-revision/q3-follow-up.webp",
+              "alt": "Close-up of woven carbon fibre sheet with a cut edge.",
+              "credit": "Acheolg · CC BY-SA 4.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Kevlar",
+            "Composites",
+            "Technical textiles"
+          ]
+        },
+        {
+          "q": "Where do natural fibres come from, and what are synthetic fibres made from? Give two examples of each.",
+          "a": "Natural fibres come from **plants** (cotton, linen) or **animals** (wool, silk). **Synthetic** fibres are made from **polymers**: polyamide (nylon), polyester, elastane.",
+          "followUp": {
+            "q": "How can you tell woven, knitted and non-woven fabrics apart?",
+            "text": "**Woven**: two sets of yarn crossing at 90°, the warp and the weft. **Knitted**: rows of interlocking loops, so it stretches. **Non-woven**: fibres bonded or felted together with no yarn, so it **doesn't fray**.",
+            "image": {
+              "file": "assets/img/gcse/gm01-mock-revision/q4-follow-up.webp",
+              "alt": "Knitted fabric on a needle, showing rows of interlocking loops.",
+              "credit": "WillowW · CC BY 3.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Natural fibres",
+            "Synthetic fibres",
+            "Woven fabric",
+            "Knitted fabric",
+            "Non-woven fabric"
+          ]
+        }
+      ],
+      "useIt": {
+        "type": "oddOne",
+        "title": "Odd one out",
+        "q": "Each one could be the odd one out. Say why.",
+        "items": [
+          {
+            "n": "Mild steel",
+            "why": "The only ferrous metal: it contains iron, so it can rust."
+          },
+          {
+            "n": "Aluminium",
+            "why": "The only non-ferrous metal: no iron, and light."
+          },
+          {
+            "n": "Oak",
+            "why": "The only hardwood: it comes from a deciduous tree."
+          },
+          {
+            "n": "Pine",
+            "why": "The only softwood: it comes from a coniferous tree."
+          },
+          {
+            "n": "Cotton",
+            "why": "The only fibre from a plant."
+          },
+          {
+            "n": "Wool",
+            "why": "The only fibre from an animal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "systems",
+      "label": "Systems, mechanisms and industry",
+      "icon": "cog",
+      "pages": "G01, G03, G04, G07, G08",
+      "summary": "Levers and mechanisms, systems, energy storage, enterprise, culture and automation.",
+      "items": [
+        {
+          "term": "First class lever",
+          "tags": [],
+          "text": "The fulcrum is between the effort and the load: pliers."
+        },
+        {
+          "term": "Second class lever",
+          "tags": [],
+          "text": "The load is between the fulcrum and the effort: a wheelbarrow."
+        },
+        {
+          "term": "Third class lever",
+          "tags": [],
+          "text": "The effort is between the fulcrum and the load: tweezers."
+        },
+        {
+          "term": "Linkages",
+          "tags": [],
+          "text": "Joined rigid bars that change motion: a bell crank turns it through 90°."
+        },
+        {
+          "term": "Gears",
+          "tags": [],
+          "text": "Meshing toothed wheels pass on rotary motion; the driven gear turns the other way."
+        },
+        {
+          "term": "Pulleys and belts",
+          "tags": [],
+          "text": "A belt joins pulleys to pass on rotary motion; a pulley can change a force's direction."
+        },
+        {
+          "term": "Input, process and output",
+          "tags": [],
+          "text": "Inputs sense (switch, LDR), processes decide (microcontroller), outputs act (buzzer, LED)."
+        },
+        {
+          "term": "System diagrams",
+          "tags": [],
+          "text": "Blocks show input, process, output and feedback, to simplify a system and plan it."
+        },
+        {
+          "term": "Co-operative",
+          "tags": [],
+          "text": "A business owned and run by its own members or workers."
+        },
+        {
+          "term": "Crowdfunding",
+          "tags": [],
+          "text": "Raising small amounts of money from many people, often online."
+        },
+        {
+          "term": "Fair trade",
+          "tags": [],
+          "text": "Producers get a fair, stable price and decent working conditions."
+        },
+        {
+          "term": "Virtual marketing",
+          "tags": [],
+          "text": "Promoting and selling through websites, social media and online adverts."
+        },
+        {
+          "term": "Culture and society",
+          "tags": [],
+          "text": "Products must respect the beliefs and customs of the people they are for."
+        },
+        {
+          "term": "Automation",
+          "tags": [],
+          "text": "Machines doing tasks without a person: faster and consistent, but costly and jobs change."
+        },
+        {
+          "term": "Kinetic pumped storage",
+          "tags": [],
+          "text": "Water pumped up when demand is low, released through turbines when demand is high."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Where are the effort, load and fulcrum in first, second and third class levers? Give an example of each.",
+          "a": "First class: the **fulcrum** is in the middle (pliers). Second class: the **load** is in the middle (a wheelbarrow). Third class: the **effort** is in the middle (tweezers).",
+          "followUp": {
+            "q": "What do linkages, gears, and pulleys and belts each do, and how would you spot them?",
+            "text": "**Linkages** are joined rigid bars that change motion: a bell crank turns it through 90°, a push-pull linkage keeps it the same. **Gears** are meshing toothed wheels; the driven gear turns the opposite way. **Pulleys and belts**: grooved wheels joined by a belt pass on rotary motion.",
+            "image": {
+              "file": "assets/img/gcse/gm01-mock-revision/q5-follow-up.svg",
+              "alt": "A bell crank, a pair of meshing spur gears, and two pulleys joined by a belt.",
+              "credit": "DT",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "First class lever",
+            "Second class lever",
+            "Third class lever",
+            "Linkages",
+            "Gears",
+            "Pulleys and belts"
+          ]
+        },
+        {
+          "q": "In a system, what do input, process and output components do? Give an example of each.",
+          "a": "An **input** senses or switches (a switch, an LDR, a temperature sensor). A **process** decides what happens (a **microcontroller**, a timer). An **output** does something (a buzzer, an LED, a lamp).",
+          "followUp": {
+            "q": "Why do designers draw system diagrams?",
+            "text": "Blocks show **input → process → output** in order, which **simplifies** the system and helps **plan** each step of making it. A **feedback** loop shows the result being checked and the system reacting to it.",
+            "imageOnReveal": true,
+            "image": {
+              "file": "assets/img/gcse/gm01-mock-revision/q6-follow-up.svg",
+              "alt": "Block diagram: input, process and output in a row, with a dashed feedback loop from output back to process.",
+              "credit": "DT",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Input, process and output",
+            "System diagrams"
+          ]
+        },
+        {
+          "q": "A small craft business wants to start selling its products abroad. Which enterprise ideas could help it, and what must it respect about culture?",
+          "a": "**Crowdfunding** raises money from many people online. **Virtual marketing** sells through websites and social media. A **co-operative** is owned and run by its members. Fair trade gives producers a fair price. It must respect local **beliefs and customs**, such as what colours mean.",
+          "think": true,
+          "followUp": {
+            "q": "If the business grew and automated its workshop, what would it gain and what would it lose?",
+            "text": "Gains: **faster**, more **consistent** output that can run non-stop, with people kept away from dangerous tasks. Losses: a high **set-up cost**, jobs lost or retraining needed, no human judgement, and specialist maintenance.",
+            "image": {
+              "file": "assets/img/gcse/gm01-mock-revision/q7-follow-up.webp",
+              "alt": "Rows of orange robot arms welding car bodies on a production line.",
+              "credit": "Haophuong21 · CC BY-SA 4.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Co-operative",
+            "Crowdfunding",
+            "Fair trade",
+            "Virtual marketing",
+            "Culture and society",
+            "Automation"
+          ]
+        },
+        {
+          "q": "What is kinetic pumped storage, and what happens to it when demand for electricity is low?",
+          "a": "A way to **store energy** using two **reservoirs**, one higher than the other. When demand is **low**, spare electricity **pumps water up** to the higher reservoir.",
+          "followUp": {
+            "q": "What happens when demand for electricity is high?",
+            "text": "The water is **released** back down through **turbines**, which turn generators and make electricity **quickly**.",
+            "image": {
+              "file": "assets/img/gcse/gm01-mock-revision/q8-follow-up.webp",
+              "alt": "Upper reservoir of a pumped storage power station on top of a mountain.",
+              "credit": "Jendrusk · CC BY-SA 4.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Kinetic pumped storage"
+          ]
+        }
+      ],
+      "useIt": {
+        "type": "hotspot",
+        "title": "Effort, load or fulcrum?",
+        "diagram": {
+          "title": "Three classes of lever",
+          "svg": "<svg viewBox=\"0 0 300 480\" xmlns=\"http://www.w3.org/2000/svg\"><rect class=\"f\" x=\"24\" y=\"80\" width=\"252\" height=\"9\" rx=\"2\"/><rect class=\"f\" x=\"38\" y=\"48\" width=\"44\" height=\"32\" rx=\"3\"/><path class=\"f\" d=\"M120 89L103 118H137Z\"/><path class=\"d\" d=\"M255 22V74M246 62L255 74L264 62\"/><text x=\"150\" y=\"146\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#10212B\" font-family=\"sans-serif\">1st class</text><rect class=\"f\" x=\"24\" y=\"240\" width=\"252\" height=\"9\" rx=\"2\"/><path class=\"f\" d=\"M42 249L25 278H59Z\"/><rect class=\"f\" x=\"128\" y=\"208\" width=\"44\" height=\"32\" rx=\"3\"/><path class=\"d\" d=\"M255 236V184M246 196L255 184L264 196\"/><text x=\"150\" y=\"306\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#10212B\" font-family=\"sans-serif\">2nd class</text><rect class=\"f\" x=\"24\" y=\"400\" width=\"252\" height=\"9\" rx=\"2\"/><path class=\"f\" d=\"M42 409L25 438H59Z\"/><path class=\"d\" d=\"M130 396V344M121 356L130 344L139 356\"/><rect class=\"f\" x=\"222\" y=\"368\" width=\"44\" height=\"32\" rx=\"3\"/><text x=\"150\" y=\"466\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#10212B\" font-family=\"sans-serif\">3rd class</text></svg>",
+          "parts": [
+            {
+              "x": 40,
+              "y": 22.1,
+              "name": "Fulcrum (1st class)",
+              "text": "In the middle, between the effort and the load, as in pliers."
+            },
+            {
+              "x": 20,
+              "y": 13.3,
+              "name": "Load (1st class)",
+              "text": "At one end, on the other side of the fulcrum from the effort."
+            },
+            {
+              "x": 85,
+              "y": 8.3,
+              "name": "Effort (1st class)",
+              "text": "At the other end, pushing down."
+            },
+            {
+              "x": 14,
+              "y": 55.4,
+              "name": "Fulcrum (2nd class)",
+              "text": "At one end, like the wheel of a wheelbarrow."
+            },
+            {
+              "x": 50,
+              "y": 46.7,
+              "name": "Load (2nd class)",
+              "text": "In the middle, between the fulcrum and the effort."
+            },
+            {
+              "x": 85,
+              "y": 42.1,
+              "name": "Effort (2nd class)",
+              "text": "At the far end from the fulcrum, lifting."
+            },
+            {
+              "x": 14,
+              "y": 88.8,
+              "name": "Fulcrum (3rd class)",
+              "text": "At one end, like the joined end of tweezers."
+            },
+            {
+              "x": 43.3,
+              "y": 75.4,
+              "name": "Effort (3rd class)",
+              "text": "In the middle, between the fulcrum and the load."
+            },
+            {
+              "x": 81.3,
+              "y": 80,
+              "name": "Load (3rd class)",
+              "text": "At the far end from the fulcrum."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "making",
+      "label": "Specialist materials and making",
+      "icon": "tool",
+      "pages": "G12–G14, G16–G19, G21, G30, G31",
+      "summary": "Stock forms, processes and finishes, forces, social issues, safety and sawing and drilling.",
+      "items": [
+        {
+          "term": "Timber product",
+          "tags": [],
+          "text": "Pine planks, joined with dowels or woodscrews, finished with varnish or oil."
+        },
+        {
+          "term": "Polymer product",
+          "tags": [],
+          "text": "Polymer granules, injection moulded; self-finishing, so no finish is needed."
+        },
+        {
+          "term": "Metal product",
+          "tags": [],
+          "text": "Steel sheet, pressed to shape, then powder coated or galvanised."
+        },
+        {
+          "term": "Standard components",
+          "tags": [],
+          "text": "Ready-made parts in standard sizes: screws, nuts and bolts, rivets, hinges, KD fittings."
+        },
+        {
+          "term": "Tension",
+          "tags": [],
+          "text": "A pull at each end that stretches a material."
+        },
+        {
+          "term": "Compression",
+          "tags": [],
+          "text": "A push at each end that squeezes a material."
+        },
+        {
+          "term": "Torsion",
+          "tags": [],
+          "text": "A twisting force."
+        },
+        {
+          "term": "Shear",
+          "tags": [],
+          "text": "Offset forces in opposite directions that slide one part past another."
+        },
+        {
+          "term": "Bending",
+          "tags": [],
+          "text": "Tension on one side and compression on the other at the same time."
+        },
+        {
+          "term": "Pollution",
+          "tags": [],
+          "text": "Making things can pollute air, water and land; renewable energy and recycling reduce it."
+        },
+        {
+          "term": "Safe working conditions",
+          "tags": [],
+          "text": "Health and Safety at Work Act 1974: training, safety equipment and safe hours."
+        },
+        {
+          "term": "Safety glasses",
+          "tags": [],
+          "text": "Protect the eyes from chemical splashes and flying waste."
+        },
+        {
+          "term": "Gloves",
+          "tags": [],
+          "text": "Protect the hands from hazardous chemicals; gauntlets for hot metal."
+        },
+        {
+          "term": "Ear defenders",
+          "tags": [],
+          "text": "Protect hearing when working with noisy machines."
+        },
+        {
+          "term": "Emergency stop",
+          "tags": [],
+          "text": "Stops a machine quickly in an emergency; know where it is before you start."
+        },
+        {
+          "term": "Sawing",
+          "tags": [],
+          "text": "Mark out, clamp, drag back to start the cut, then use the full blade."
+        },
+        {
+          "term": "Hand and machine saws",
+          "tags": [],
+          "text": "Hand saws for small, accurate cuts; machine saws for large cuts and curves."
+        },
+        {
+          "term": "Drilling",
+          "tags": [],
+          "text": "Mark the centre, clamp the work, choose the right bit, keep the guard down."
+        },
+        {
+          "term": "Through and blind holes",
+          "tags": [],
+          "text": "A through hole goes right through; a blind hole stops at a set depth."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Give a typical stock form, main process and finish for a timber product, a polymer product and a metal product.",
+          "a": "Timber shelf: **planks**, joined with dowels or woodscrews, varnished or oiled. Polymer bottle cap: **granules**, **injection moulded**, self-finishing. Steel panel: sheet, **pressed** to shape, powder coated or galvanised.",
+          "followUp": {
+            "q": "What are standard components, and why are they used?",
+            "text": "Ready-made parts bought in **standard sizes**: screws, nuts and bolts, rivets, hinges and **knock-down fittings**. They save making every part, fit together **consistently**, and KD fittings let flat-pack furniture be put together and taken apart with simple tools.",
+            "imageOnReveal": true,
+            "image": {
+              "file": "assets/img/gcse/gm01-mock-revision/q9-follow-up.webp",
+              "alt": "Close-up of large steel bolts with hexagonal nuts.",
+              "credit": "Herkie · CC BY-SA 2.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Timber product",
+            "Polymer product",
+            "Metal product",
+            "Standard components"
+          ]
+        },
+        {
+          "q": "Name and describe the forces tension, compression and torsion.",
+          "a": "**Tension**: a pull at each end that stretches the material. **Compression**: a push at each end that squeezes it. **Torsion**: a **twisting** force.",
+          "followUp": {
+            "q": "What are shear and bending forces?",
+            "text": "**Shear**: forces in opposite, offset directions that slide one part past another, and can cut through it. **Bending**: one side in **tension** and the other in **compression** at the same time, like a shelf loaded in the middle.",
+            "imageOnReveal": true,
+            "image": {
+              "file": "assets/img/gcse/gm01-mock-revision/q10-follow-up.svg",
+              "alt": "A beam on two supports bending under a load, beside two plates joined by a pin being pulled apart in opposite directions.",
+              "credit": "DT",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Tension",
+            "Compression",
+            "Torsion",
+            "Shear",
+            "Bending"
+          ]
+        },
+        {
+          "q": "A factory makes plastic garden chairs. How could it reduce pollution and keep its workers safe? Which matters more?",
+          "a": "Cut **pollution**: use renewable energy, make fewer journeys, recycle waste, avoid single-use plastic packaging. Keep workers safe: the **Health and Safety at Work Act 1974** requires **training**, safety equipment and safe hours, and the **HSE** enforces it. Safety is a legal duty, so it comes first.",
+          "think": true,
+          "followUp": {
+            "q": "Why are safety glasses, gloves, ear defenders and the emergency stop needed?",
+            "text": "**Safety glasses** or goggles protect the eyes from chemical splashes and flying waste. **Gloves** protect hands from hazardous chemicals (gauntlets for hot metal). **Ear defenders** protect hearing near noisy machines. The **emergency stop** stops a machine quickly when something goes wrong.",
+            "image": {
+              "file": "assets/img/gcse/gm01-mock-revision/q11-follow-up.webp",
+              "alt": "Safety glasses, ear defenders, gloves and a dust mask laid out on a bench.",
+              "credit": "Aidar.seralin · CC BY-SA 4.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Pollution",
+            "Safe working conditions",
+            "Safety glasses",
+            "Gloves",
+            "Ear defenders",
+            "Emergency stop"
+          ]
+        },
+        {
+          "q": "Describe how to saw a piece of material accurately and safely. When would you use a hand saw, and when a machine saw?",
+          "a": "**Mark out** the line from a datum, **clamp** the work, drag the saw back to **start the cut**, then use the full blade without pressing hard, and support the end. Hand saws (tenon, coping, hacksaw) suit small, accurate cuts; machine saws (band saw, jigsaw) suit large cuts and curves.",
+          "followUp": {
+            "q": "How do you drill an accurate hole safely, and what is the difference between a through hole and a blind hole?",
+            "text": "Mark the centre (a **centre punch** on metal stops the bit drifting), clamp the work, choose the right bit and speed, and keep the guard down. A **through hole** goes right through; a **blind hole** stops part-way, at a depth set with the **depth stop**.",
+            "imageOnReveal": true,
+            "image": {
+              "file": "assets/img/gcse/gm01-mock-revision/q12-follow-up.svg",
+              "alt": "Cross-section of a block with a hole drilled right through and a hole stopped part way.",
+              "credit": "DT",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Sawing",
+            "Hand and machine saws",
+            "Drilling",
+            "Through and blind holes"
+          ]
+        }
+      ],
+      "useIt": {
+        "type": "which",
+        "title": "Stock form, process and finish",
+        "scenarios": [
+          {
+            "q": "A pine planter for a school garden.",
+            "tools": [
+              "Planks · screwed joints · wood preservative",
+              "Granules · injection moulding · self-finished",
+              "Sheet · pressing · galvanising",
+              "Sheet · vacuum forming · polishing"
+            ],
+            "tool": 0,
+            "reasons": [
+              "Planks are cut and screwed together, and preservative protects outdoor timber from rot",
+              "Injection moulding is for polymers, not timber",
+              "Pressing and galvanising are for sheet steel",
+              "Vacuum forming is for thermoplastic sheet"
+            ],
+            "reason": 0
+          },
+          {
+            "q": "A polypropylene lunchbox made in high volumes.",
+            "tools": [
+              "Granules · injection moulding · self-finished",
+              "Planks · screwed joints · varnish",
+              "Sheet · pressing · powder coating",
+              "Rod · bending · paint"
+            ],
+            "tool": 0,
+            "reasons": [
+              "Injection moulding makes many identical, complex parts quickly, and the surface comes out finished",
+              "Planks and varnish are for timber",
+              "Pressing and powder coating are for sheet metal",
+              "A box can't be made from bent rod"
+            ],
+            "reason": 0
+          },
+          {
+            "q": "A steel bracket for an outdoor bike shed.",
+            "tools": [
+              "Sheet · pressing · galvanising",
+              "Granules · injection moulding · self-finished",
+              "Planks · dowel joints · oil",
+              "Sheet · vacuum forming · polishing"
+            ],
+            "tool": 0,
+            "reasons": [
+              "Sheet steel is pressed to shape, and a zinc coating stops it rusting outside",
+              "Injection moulding is for polymers",
+              "Dowel joints and oil are for timber",
+              "Vacuum forming is for thermoplastic sheet"
+            ],
+            "reason": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "drawing",
+      "label": "Designing, drawing and maths",
+      "icon": "pen",
+      "pages": "G23, G27, G29, G30, maths",
+      "summary": "Orthographic, perspective and exploded drawings, product analysis, and maths methods.",
+      "items": [
+        {
+          "term": "View layout",
+          "tags": [],
+          "text": "Third angle: the plan above the front view, the side view to its right.",
+          "image": {
+            "file": "assets/img/gcse/gm01-mock-revision/view-layout.svg",
+            "alt": "Third angle views of a block with a hole: plan at the top, front view below it and end view to its right, with hidden and centre lines.",
+            "credit": "DT",
+            "unchecked": true
+          },
+          "imageOnReveal": true
+        },
+        {
+          "term": "Projection symbol",
+          "tags": [],
+          "text": "A small symbol on the drawing shows it is third angle projection."
+        },
+        {
+          "term": "Hidden detail lines",
+          "tags": [],
+          "text": "Dashed lines show edges you can't see from that view."
+        },
+        {
+          "term": "Centre lines",
+          "tags": [],
+          "text": "Long-short dashed lines through the centres of holes and round parts."
+        },
+        {
+          "term": "Two-point perspective",
+          "tags": [],
+          "text": "A horizon line with two vanishing points; verticals stay vertical."
+        },
+        {
+          "term": "Exploded drawings",
+          "tags": [],
+          "text": "Show every part, hidden ones too, separated, so assembly is clear."
+        },
+        {
+          "term": "Volume of a cylinder",
+          "tags": [],
+          "text": "Radius = diameter ÷ 2, then π × r² × height, with π = 3.142."
+        },
+        {
+          "term": "Rounding",
+          "tags": [],
+          "text": "Look at the next digit: 5 or more rounds up, 4 or less stays the same."
+        },
+        {
+          "term": "Percentage of a total",
+          "tags": [],
+          "text": "Multiply the total by the percentage, then divide by 100."
+        },
+        {
+          "term": "Working back to the total",
+          "tags": [],
+          "text": "Divide the part by its percentage to find 1%, then multiply by 100."
+        },
+        {
+          "term": "Product analysis",
+          "tags": [],
+          "text": "Name a feature, say how well it works, then give a judgement."
+        },
+        {
+          "term": "Aesthetics",
+          "tags": [],
+          "text": "How a product looks and feels: shape, colour, finish."
+        },
+        {
+          "term": "Ergonomics",
+          "tags": [],
+          "text": "Designing products to fit the people who use them, reducing the risk of injury."
+        },
+        {
+          "term": "Function",
+          "tags": [],
+          "text": "How well the product does the job it was made for."
+        },
+        {
+          "term": "Command words",
+          "tags": [],
+          "text": "Describe, outline, explain, analyse and evaluate each ask for a different kind of answer."
+        },
+        {
+          "term": "Longer answers",
+          "tags": [],
+          "text": "One point per paragraph, each with a reason, then a justified conclusion."
+        },
+        {
+          "term": "Shapes on a sheet",
+          "tags": [],
+          "text": "Divide each sheet side by the shape's size, round down, then multiply."
+        },
+        {
+          "term": "Percentage wasted",
+          "tags": [],
+          "text": "Waste area ÷ sheet area × 100."
+        },
+        {
+          "term": "Nesting and tessellation",
+          "tags": [],
+          "text": "Fitting shapes close together, in different directions, to cut down waste."
+        },
+        {
+          "term": "Datum and coordinates",
+          "tags": [],
+          "text": "CNC machines measure every cut from a datum where the X and Y axes meet."
+        }
+      ],
+      "questions": [
+        {
+          "q": "On a third angle orthographic drawing, where do the views go? What lines show hidden detail and centre lines?",
+          "a": "The front view, with the **plan above** it and the **side view to its right**. A third angle symbol is shown on the drawing. Hidden detail: **dashed** lines. Centre lines: **long-short dashed** lines.",
+          "followUp": {
+            "q": "How is two-point perspective set up, and why use an exploded drawing instead of an orthographic one?",
+            "text": "Two-point perspective: a **horizon line** with **two vanishing points** on it; edges go back to each point and verticals stay vertical. An **exploded drawing** shows every part, hidden ones too, separated and in proportion, so it is easier to see **how the product fits together**.",
+            "imageOnReveal": true,
+            "image": {
+              "file": "assets/img/gcse/gm01-mock-revision/q13-follow-up.svg",
+              "alt": "A box in two-point perspective, with its edges running back to two points on the horizon line.",
+              "credit": "DT",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "View layout",
+            "Projection symbol",
+            "Hidden detail lines",
+            "Centre lines",
+            "Two-point perspective",
+            "Exploded drawings"
+          ]
+        },
+        {
+          "q": "A cylindrical mould is 14cm across and 30cm deep. It is filled to 75% with resin. Using π = 3.142, work out the volume of resin to 1 decimal place and to the nearest whole number.",
+          "a": "1. **Radius** = 14 ÷ 2 = 7cm. 2. Base area = **πr²** = 3.142 × 49 = 153.958cm². 3. Volume = base area × **height** = 4618.74cm³. 4. 75%: 4618.74 × 0.75 = 3464.055 = **3464.1cm³** (1 d.p.), or 3464cm³ (whole number).",
+          "followUp": {
+            "q": "240 pine blocks are made and 15% are rejected. How many is that? Another batch had 18 rejects, which was 12% of the batch. How big was that batch?",
+            "text": "Percentage of a total: 240 × 15 ÷ 100 = **36** blocks. Working back: 1% = 18 ÷ 12 = 1.5, so 100% = 1.5 × 100 = **150** blocks. Check: 12% of 150 is 18.",
+            "image": {
+              "file": "assets/img/gcse/gm01-mock-revision/q14-follow-up.webp",
+              "alt": "Pile of brightly coloured wooden building blocks.",
+              "credit": "Holger Zscheyge · CC BY 2.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Volume of a cylinder",
+            "Rounding",
+            "Percentage of a total",
+            "Working back to the total"
+          ]
+        },
+        {
+          "q": "A desk lamp has a weighted round base, a jointed arm and a matt black finish. Analyse and evaluate its aesthetics, ergonomics and function.",
+          "a": "Name a feature, say how well it works, then judge. **Aesthetics**: the matt black finish looks modern. **Ergonomics**: the jointed arm aims light where it is needed, reducing strain. **Function**: the weighted base stops it tipping. Overall, well designed for a desk.",
+          "think": true,
+          "followUp": {
+            "q": "What do describe, outline, explain, analyse and evaluate ask you to do? How should a longer answer be set out?",
+            "text": "Describe: say what it is like; outline: the main points, briefly. **Explain**: give reasons, using because or so. **Analyse**: break it into parts and show how they link. **Evaluate**: weigh up strengths and weaknesses, then **judge**. Longer answers: one point per paragraph, each with a reason, ending with a justified conclusion.",
+            "image": {
+              "file": "assets/img/gcse/gm01-mock-revision/q15-follow-up.webp",
+              "alt": "Desk lamp with a round base, a bendable neck and a dark red shade.",
+              "credit": "Christos Vittoratos · CC BY-SA 3.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Product analysis",
+            "Aesthetics",
+            "Ergonomics",
+            "Function",
+            "Command words",
+            "Longer answers"
+          ]
+        },
+        {
+          "q": "Square coasters 95mm × 95mm are cut from an acrylic sheet 600mm × 400mm. How many fit, and what percentage of the sheet is wasted, to 1 decimal place?",
+          "a": "1. 600 ÷ 95 = 6.3, so **6** across; 400 ÷ 95 = 4.2, so 4 down: **24** coasters. 2. Sheet = 240,000mm². 3. Coasters = 24 × 9025 = 216,600mm². 4. Waste = 23,400mm². 5. 23,400 ÷ 240,000 × 100 = **9.75%** = **9.8%**.",
+          "followUp": {
+            "q": "How can designers and CNC machines cut down waste and cut accurately?",
+            "text": "**Nesting**: laying shapes close together, often turned in different directions, usually with CAD. **Tessellation**: shapes that fit together with no gaps, like hexagons. A CNC machine measures every cut from a **datum** point where the X and Y axes meet, as **coordinates**.",
+            "imageOnReveal": true,
+            "image": {
+              "file": "assets/img/gcse/gm01-mock-revision/q16-follow-up.svg",
+              "alt": "Hexagons tessellated across a sheet, with a datum corner and two arrows for the axes.",
+              "credit": "DT",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Shapes on a sheet",
+            "Percentage wasted",
+            "Nesting and tessellation",
+            "Datum and coordinates"
+          ]
+        }
+      ],
+      "useIt": {
+        "type": "order",
+        "title": "Percentage of a sheet wasted",
+        "q": "Put the steps in order.",
+        "steps": [
+          "Work out how many shapes fit across and down, rounding down",
+          "Multiply to find the number of shapes",
+          "Work out the area of the sheet and the area of all the shapes",
+          "Take the shapes' area away from the sheet's area to find the waste",
+          "Divide the waste by the sheet's area and multiply by 100",
+          "Round to the accuracy the question asks for"
+        ]
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "term": "Smart material",
+      "def": "Changes in response to its surroundings, then changes back."
+    },
+    {
+      "term": "Shape memory alloy",
+      "def": "Returns to a set shape when heated: nitinol."
+    },
+    {
+      "term": "Thermochromic",
+      "def": "Changes colour with temperature."
+    },
+    {
+      "term": "Photochromic",
+      "def": "Changes colour in UV light."
+    },
+    {
+      "term": "Ferrous",
+      "def": "Contains iron."
+    },
+    {
+      "term": "Non-ferrous",
+      "def": "Contains no iron."
+    },
+    {
+      "term": "Alloy",
+      "def": "A metal mixed with other elements to improve it."
+    },
+    {
+      "term": "Hardwood",
+      "def": "Timber from a deciduous, broad-leaved tree."
+    },
+    {
+      "term": "Softwood",
+      "def": "Timber from a coniferous tree."
+    },
+    {
+      "term": "Manufactured board",
+      "def": "Wood fibres, chips or veneers glued into sheets."
+    },
+    {
+      "term": "Composite",
+      "def": "Two or more materials combined to outperform either."
+    },
+    {
+      "term": "Kevlar",
+      "def": "A strong, light aramid fibre that absorbs impact."
+    },
+    {
+      "term": "Non-woven",
+      "def": "Fabric made from bonded or felted fibres, with no yarn."
+    },
+    {
+      "term": "Fulcrum",
+      "def": "The pivot of a lever."
+    },
+    {
+      "term": "Effort",
+      "def": "The force put into a lever."
+    },
+    {
+      "term": "Load",
+      "def": "The force a lever moves."
+    },
+    {
+      "term": "Microcontroller",
+      "def": "A programmable chip that is the process in a system."
+    },
+    {
+      "term": "Feedback",
+      "def": "The output is checked and the system reacts to it."
+    },
+    {
+      "term": "Kinetic pumped storage",
+      "def": "Stores energy by pumping water to a higher reservoir."
+    },
+    {
+      "term": "Crowdfunding",
+      "def": "Raising money from many people, often online."
+    },
+    {
+      "term": "Co-operative",
+      "def": "A business owned and run by its members."
+    },
+    {
+      "term": "Fair trade",
+      "def": "A fair, stable price and decent conditions for producers."
+    },
+    {
+      "term": "Virtual marketing",
+      "def": "Promoting and selling online."
+    },
+    {
+      "term": "Automation",
+      "def": "Machines doing tasks without a person operating each step."
+    },
+    {
+      "term": "Stock form",
+      "def": "The form a material is bought in, ready to use."
+    },
+    {
+      "term": "Standard component",
+      "def": "A ready-made part in a standard size."
+    },
+    {
+      "term": "Tension",
+      "def": "A pulling force that stretches."
+    },
+    {
+      "term": "Compression",
+      "def": "A pushing force that squeezes."
+    },
+    {
+      "term": "Torsion",
+      "def": "A twisting force."
+    },
+    {
+      "term": "Shear",
+      "def": "Offset opposite forces that slide one part past another."
+    },
+    {
+      "term": "Datum",
+      "def": "The point all measurements are taken from."
+    },
+    {
+      "term": "Blind hole",
+      "def": "A hole that stops part-way through."
+    },
+    {
+      "term": "Third angle projection",
+      "def": "Orthographic layout with the plan above the front view."
+    },
+    {
+      "term": "Hidden detail",
+      "def": "Edges you can't see, shown with dashed lines."
+    },
+    {
+      "term": "Vanishing point",
+      "def": "Where lines going away meet on the horizon line."
+    },
+    {
+      "term": "Exploded drawing",
+      "def": "Shows a product's parts separated, to show assembly."
+    },
+    {
+      "term": "Ergonomics",
+      "def": "Designing products to fit the people who use them."
+    },
+    {
+      "term": "Nesting",
+      "def": "Laying out shapes closely to cut down waste."
+    },
+    {
+      "term": "Tessellation",
+      "def": "Shapes that fit together with no gaps."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which smart material darkens in UV light?",
+      "options": [
+        "Photochromic pigment",
+        "Thermochromic pigment",
+        "Shape memory alloy",
+        "Graphene"
+      ],
+      "answer": 0,
+      "why": "Photochromic pigments react to UV light and clear when it stops.",
+      "chunk": "materials"
+    },
+    {
+      "q": "Thermochromic pigments change colour when the temperature changes.",
+      "tf": true,
+      "why": "That is their trigger: kettles and temperature strips use them.",
+      "chunk": "materials"
+    },
+    {
+      "q": "Which of these is a ferrous metal?",
+      "options": [
+        "Cast iron",
+        "Aluminium",
+        "Copper",
+        "Brass"
+      ],
+      "answer": 0,
+      "why": "Cast iron contains iron; the others don't.",
+      "chunk": "materials"
+    },
+    {
+      "q": "Which of these timbers is a softwood?",
+      "options": [
+        "Pine",
+        "Oak",
+        "Beech",
+        "Balsa"
+      ],
+      "answer": 0,
+      "why": "Pine comes from a coniferous tree. Balsa is soft but is a hardwood.",
+      "chunk": "materials"
+    },
+    {
+      "q": "Kevlar is strong but heavy.",
+      "tf": false,
+      "why": "Kevlar is lightweight with a very high tensile strength.",
+      "chunk": "materials"
+    },
+    {
+      "q": "Which fabric is made from fibres bonded together, with no yarn?",
+      "options": [
+        "Non-woven",
+        "Woven",
+        "Weft knitted",
+        "Plain weave"
+      ],
+      "answer": 0,
+      "why": "Non-woven fabrics are made straight from fibres, so they don't fray.",
+      "chunk": "materials"
+    },
+    {
+      "q": "Wool comes from a plant.",
+      "tf": false,
+      "why": "Wool comes from animals such as sheep; cotton and linen come from plants.",
+      "chunk": "materials"
+    },
+    {
+      "q": "In a second class lever, what is in the middle?",
+      "options": [
+        "The load",
+        "The fulcrum",
+        "The effort",
+        "A gear"
+      ],
+      "answer": 0,
+      "why": "A wheelbarrow: the wheel is the fulcrum, the load in the middle, the effort at the handles.",
+      "chunk": "systems"
+    },
+    {
+      "q": "A microcontroller is an output component.",
+      "tf": false,
+      "why": "It is a process component: it decides what the system does.",
+      "chunk": "systems"
+    },
+    {
+      "q": "What does a bell crank linkage do?",
+      "options": [
+        "Turns motion through 90°",
+        "Keeps motion going the same way",
+        "Makes a gear turn faster",
+        "Stores energy"
+      ],
+      "answer": 0,
+      "why": "A bell crank can turn horizontal motion into vertical motion.",
+      "chunk": "systems"
+    },
+    {
+      "q": "In kinetic pumped storage, when is water pumped up to the higher reservoir?",
+      "options": [
+        "When demand for electricity is low",
+        "When demand for electricity is high",
+        "Only when it rains",
+        "When the turbines break down"
+      ],
+      "answer": 0,
+      "why": "Spare electricity is used to pump the water up, ready for when demand is high.",
+      "chunk": "systems"
+    },
+    {
+      "q": "What is crowdfunding?",
+      "options": [
+        "Raising small amounts of money from many people",
+        "A business owned by its workers",
+        "A fair price for producers",
+        "Selling only through shops"
+      ],
+      "answer": 0,
+      "why": "Backers each give a little, often online.",
+      "chunk": "systems"
+    },
+    {
+      "q": "Automation usually has a high set-up cost.",
+      "tf": true,
+      "why": "Machines and robots cost a lot to set up, but then work quickly and consistently.",
+      "chunk": "systems"
+    },
+    {
+      "q": "Which force twists a material?",
+      "options": [
+        "Torsion",
+        "Tension",
+        "Shear",
+        "Compression"
+      ],
+      "answer": 0,
+      "why": "Torsion is a twisting force.",
+      "chunk": "making"
+    },
+    {
+      "q": "A loaded shelf has one side in tension and the other in compression.",
+      "tf": true,
+      "why": "That combination is a bending force.",
+      "chunk": "making"
+    },
+    {
+      "q": "Which stock form is fed into an injection moulding machine?",
+      "options": [
+        "Granules",
+        "Sheet",
+        "Planks",
+        "Tube"
+      ],
+      "answer": 0,
+      "why": "Polymer granules are melted and forced into the mould.",
+      "chunk": "making"
+    },
+    {
+      "q": "Which law sets out employers' duties to keep workers safe?",
+      "options": [
+        "The Health and Safety at Work Act 1974",
+        "The WEEE Regulations",
+        "Fair trade",
+        "Crowdfunding"
+      ],
+      "answer": 0,
+      "why": "It requires training, safety equipment and safe working conditions.",
+      "chunk": "making"
+    },
+    {
+      "q": "When you start a saw cut, you should press down hard.",
+      "tf": false,
+      "why": "Drag the saw back first to start the cut, then use the full blade without pressing hard.",
+      "chunk": "making"
+    },
+    {
+      "q": "What does a centre punch do before drilling metal?",
+      "options": [
+        "Makes a dent so the bit doesn't drift",
+        "Sets the hole's depth",
+        "Holds the drill bit",
+        "Cools the drill bit"
+      ],
+      "answer": 0,
+      "why": "The small dent guides the bit.",
+      "chunk": "making"
+    },
+    {
+      "q": "Which PPE protects you when working with noisy machines?",
+      "options": [
+        "Ear defenders",
+        "Goggles",
+        "Gauntlets",
+        "A leather apron"
+      ],
+      "answer": 0,
+      "why": "Ear defenders protect your hearing.",
+      "chunk": "making"
+    },
+    {
+      "q": "In third angle projection, where does the plan view go?",
+      "options": [
+        "Above the front view",
+        "Below the front view",
+        "To the left of the front view",
+        "Inside the front view"
+      ],
+      "answer": 0,
+      "why": "Third angle: plan above, side view to the right of the front view.",
+      "chunk": "drawing"
+    },
+    {
+      "q": "Which line type shows hidden detail?",
+      "options": [
+        "Dashed",
+        "Thick and solid",
+        "Long-short dashed",
+        "Thin, with arrowheads"
+      ],
+      "answer": 0,
+      "why": "Long-short dashed lines are centre lines; thin lines with arrowheads are dimensions.",
+      "chunk": "drawing"
+    },
+    {
+      "q": "Two-point perspective has two vanishing points on the horizon line.",
+      "tf": true,
+      "why": "Edges go back to one point or the other; vertical lines stay vertical.",
+      "chunk": "drawing"
+    },
+    {
+      "type": "calc",
+      "chunk": "drawing",
+      "q": "A cylinder has a diameter of {d}cm and a height of {ht}cm. Using π = 3.142, what is its volume?",
+      "vars": {
+        "d": {
+          "min": 6,
+          "max": 20,
+          "step": 2
+        },
+        "ht": {
+          "min": 5,
+          "max": 30,
+          "step": 5
+        }
+      },
+      "answer": "3.142 * (d / 2) ^ 2 * ht",
+      "dp": 1,
+      "unit": "cm³",
+      "method": [
+        "Radius = {d} ÷ 2 = {=d / 2}cm",
+        "Base area = 3.142 × {=d / 2}² = {=3.142 * (d / 2) ^ 2}cm²",
+        "Volume = base area × height = {=3.142 * (d / 2) ^ 2} × {ht}",
+        "= {answer}cm³ (1 d.p.)"
+      ]
+    },
+    {
+      "type": "calc",
+      "chunk": "drawing",
+      "q": "A batch of {a} parts has {p}% rejected. How many parts are rejected?",
+      "vars": {
+        "a": {
+          "min": 80,
+          "max": 400,
+          "step": 20
+        },
+        "p": {
+          "min": 5,
+          "max": 30,
+          "step": 5
+        }
+      },
+      "answer": "a * p / 100",
+      "dp": 0,
+      "method": [
+        "Percentage of a total = total × percentage ÷ 100",
+        "= {a} × {p} ÷ 100",
+        "= {answer} parts"
+      ]
+    }
+  ],
+  "written": [
+    {
+      "type": "calculate",
+      "q": "A maker casts clear resin paperweights in a cylindrical mould 8cm across and 11cm deep. Each mould is filled to 90%. (a) Using π = 3.142, work out the volume of resin in one paperweight, to 1 decimal place. (b) The maker has 5000cm³ of resin. How many paperweights can be made?",
+      "marks": 5,
+      "points": [
+        "Radius = 8 ÷ 2 = 4cm.",
+        "Base area = 3.142 × 4² = 50.272cm².",
+        "Full volume = 50.272 × 11 = 552.992cm³.",
+        "90%: 552.992 × 0.9 = 497.6928, so 497.7cm³ (1 d.p.).",
+        "5000 ÷ 497.6928 = 10.05, so 10 paperweights (rounded down)."
+      ],
+      "model": "Radius = 8 ÷ 2 = 4cm. Base area = 3.142 × 4² = 50.272cm². Full volume = 50.272 × 11 = 552.992cm³. 90% of that is 552.992 × 0.9 = 497.6928, which is 497.7cm³ to 1 decimal place. 5000 ÷ 497.6928 = 10.05, so 10 paperweights can be made: round down, because a part-made paperweight can't be sold.",
+      "note": "1 mark per step, up to 5. Follow through an earlier mistake."
+    },
+    {
+      "type": "explain",
+      "q": "Explain how kinetic pumped storage helps an electricity supply meet changing demand.",
+      "marks": 4,
+      "points": [
+        "It uses two reservoirs, one higher than the other.",
+        "When demand is low, spare electricity pumps water up to the higher reservoir.",
+        "This stores the energy until it is needed.",
+        "When demand is high, the water is released down through turbines.",
+        "The turbines turn generators, making electricity quickly."
+      ],
+      "model": "Pumped storage uses two reservoirs, one higher than the other. When demand is low, spare electricity pumps water up to the higher reservoir, storing the energy until it is needed. When demand is high, the water is released back down through turbines, which turn generators, so electricity can be made quickly.",
+      "note": "1 mark per point, up to 4."
+    },
+    {
+      "type": "evaluate",
+      "q": "A children's step stool is injection moulded from polypropylene. It is bright yellow, with a textured non-slip top, rounded corners and a hand-hold cut into each side. Analyse and evaluate the stool's aesthetics, ergonomics and function.",
+      "marks": 8,
+      "points": [
+        "Aesthetics: the bright single colour appeals to children and stands out.",
+        "Aesthetics: injection moulding gives a smooth, consistent finish, with no finish to add.",
+        "Ergonomics: the hand-holds let a child carry and move it.",
+        "Ergonomics: the step height and hand-holds should be sized from anthropometric data for children.",
+        "Ergonomics: rounded corners reduce the risk of injury.",
+        "Function: the textured top stops feet slipping.",
+        "Function: polypropylene is tough and flexible, so it won't crack if dropped.",
+        "Function: polypropylene is light, so it is easy to carry.",
+        "A justified judgement of how well the stool meets its users' needs overall."
+      ],
+      "model": "Aesthetics: the bright yellow colour appeals to children and makes the stool easy to see, and injection moulding gives a smooth, consistent surface with no finish needed. Ergonomics: the hand-holds let a child carry it, the rounded corners reduce the risk of injury, and the step height and hand-holds should be sized from anthropometric data for young children. Function: the textured top stops feet slipping, and polypropylene is tough and flexible, so the stool won't crack if dropped, and light enough to carry. Overall the stool suits its users well, because safety features such as the non-slip top and rounded corners matter most for children, though a single bright colour may not suit every home.",
+      "note": "Tick the points made, then use the levels under the model answer to decide the mark.",
+      "levels": [
+        {
+          "level": 4,
+          "marks": "7–8",
+          "text": "Detailed analysis of aesthetics, ergonomics and function, with a well-justified overall judgement."
+        },
+        {
+          "level": 3,
+          "marks": "5–6",
+          "text": "Good analysis of at least two areas, with some evaluation and a judgement."
+        },
+        {
+          "level": 2,
+          "marks": "3–4",
+          "text": "Some analysis, mostly describing features, with little evaluation."
+        },
+        {
+          "level": 1,
+          "marks": "1–2",
+          "text": "Simple points about the stool, with no judgement."
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "booklet": "3",
+    "topic": "Maths 1: Percentages",
+    "pageFrom": 2,
+    "pageTo": 10,
+    "questions": 6
+  }
+}

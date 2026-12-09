@@ -19,6 +19,7 @@
 
 import { h, marked, unmarked } from "../dom.js";
 import { examRefLines } from "./examcard.js";
+import { pageRef } from "../data.js";
 
 const PAGE = 272;  // mm of writing height a side: A4 297 less 12mm margins, 1mm spare
 export const QSHEETS = { blank: "Question sheet", filled: "Question sheet · filled in" };
@@ -88,7 +89,7 @@ function header(sheet) {
         h("p", { class: "qs-meta" }, [opts.filled ? QSHEETS.filled : QSHEETS.blank, lesson, course.short,
           `${course.board} ${course.spec}`, ...T.spec].filter(Boolean).join(" · "))),
       h("span", { class: "qs-name" }, h("b", {}, "Name"), h("i"))),
-    h("p", { class: "qs-read" }, h("b", {}, "Read first: "), `${T.book.title} · p${T.book.pages}`),
+    h("p", { class: "qs-read" }, h("b", {}, "Read first: "), `${T.book.title} · ${pageRef(T.book.pages)}`),
     h("p", { class: "qs-key" },
       h("span", {}, h("i", { class: "qs-key-lines", "aria-hidden": "true" }), h("span", {}, h("b", {}, "My answer"), ", on the lines, at home")),
       h("span", {}, h("i", { class: "qs-key-box", "aria-hidden": "true" }), h("span", {}, h("b", {}, "Corrections and follow-up"), ", in the box, in the lesson"))));
@@ -101,7 +102,7 @@ function chunk(sheet, u, counts) {
   return h("section", { class: "qs-chunk", "data-c": u.c },
     h("h2", {}, h("b", { class: "qs-cnum" }, String(u.c + 1)), c.label,
       u.from > 0 && h("span", { class: "qs-contd" }, " (continued)"),
-      h("span", { class: "qs-pages" }, `p${c.pages}`)),
+      h("span", { class: "qs-pages" }, pageRef(c.pages))),
     qs[u.c].slice(u.from, u.to).map(({ q, n }, k) => {
       const at = before + u.from + k;
       const rows = counts[at];

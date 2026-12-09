@@ -83,6 +83,20 @@ export async function loadTopics(level, ids) {
   return out;
 }
 
+// Book pages as shown: "p83–86" for page numbers; any other text ("Whole course · mock revision",
+// or a chunk's course topic codes such as "G05, G06") is shown as it is.
+export const pageRef = (p) => (/^\d/.test(String(p ?? "")) ? `p${p}` : String(p ?? ""));
+export const isPageNumbers = (p) => /^\d/.test(String(p ?? ""));
+
+// A topic entry with `years` (e.g. ["y11"]) belongs to those year groups only; others see it nowhere.
+export const forYear = (entry, y) => !Array.isArray(entry?.years) || !y || entry.years.includes(y);
+
+// A course as one year group sees it: its own topics only, and only sections that have any.
+export function courseFor(course, y) {
+  const topics = course.topics.filter((t) => forYear(t, y));
+  return { ...course, topics, sections: course.sections.filter((s) => topics.some((t) => t.section === s.ref)) };
+}
+
 /* ---------- Year groups ---------- */
 
 export const YEAR_IDS = ["y10", "y11", "y12", "y13"];

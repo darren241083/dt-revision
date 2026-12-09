@@ -40,6 +40,10 @@ html.teach .crumbs .crumb-section { display: none; }
 .book .ico { width: 26px; height: 26px; color: var(--teal); }
 .book b { display: block; font-size: 1.125rem; font-weight: 800; }
 .book span span { font-size: .875rem; }
+.book-topics { align-items: flex-start; }
+.book-topic-list { margin: 6px 0 0; padding: 0; list-style: none; font-size: .9375rem; color: var(--ink); }
+.book-topic-list li { padding: 3px 0; }
+.book-topic-list b { display: inline; font-size: inherit; color: var(--teal-dark); }
 
 /* ---------- Overview ---------- */
 .overview { display: grid; grid-template-columns: minmax(0, 1fr) 500px; gap: 32px; align-items: start; max-width: 1280px; margin: 0 auto; padding: 48px; }
@@ -131,6 +135,7 @@ html.teach .crumbs .crumb-section { display: none; }
 .readbox .label { color: var(--teal-dark); font-size: .75rem; }
 .readbox b { color: var(--ink); font-size: 1.875rem; font-weight: 800; line-height: 1.1; }
 .readbox span:last-child { color: var(--body); font-size: .875rem; }
+.readbox b.words { font-size: 1.125rem; }
 
 .chunk-strip { display: none; gap: 8px; margin: 0 -16px; padding: 0 16px 4px; overflow-x: auto; list-style: none; scrollbar-width: thin; }
 .chunk-strip li { flex: none; }

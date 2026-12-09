@@ -5,7 +5,7 @@
 // Only one card plays audio at a time; changing a card's topic stops its audio.
 
 import { h, icon, fill } from "../dom.js";
-import { isLocked, isV2, statusFor, topicHref, mmss, yearShort } from "../data.js";
+import { isLocked, isPageNumbers, isV2, statusFor, topicHref, mmss, yearShort } from "../data.js";
 
 const STATUS = {
   coming: ["lesson", "This lesson"],
@@ -79,7 +79,7 @@ export function yearCard({ y, year, course, topics }) {
         h("span", { class: "ycard-pre-icon", "aria-hidden": "true" }, icon("book")),
         h("div", { class: "ycard-pre-text" },
           h("span", { class: "ycard-pre-label" }, label),
-          pages && h("b", { class: "ycard-pre-pages" }, "Book pages ", h("span", { class: "nowrap" }, pages))),
+          pages && h("b", { class: "ycard-pre-pages" }, isPageNumbers(pages) ? ["Book pages ", h("span", { class: "nowrap" }, pages)] : pages)),
         listen, row2));
     }
 

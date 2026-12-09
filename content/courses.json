@@ -9,7 +9,8 @@
       "sections": [
         { "ref": "A", "name": "Core technical principles" },
         { "ref": "B", "name": "Specialist technical principles", "materials": ["timber", "polymer"] },
-        { "ref": "C", "name": "Designing and making principles" }
+        { "ref": "C", "name": "Designing and making principles" },
+        { "ref": "R", "name": "Revision" }
       ],
       "topics": [
         { "id": "g01-new-technologies-industry-enterprise", "code": "G01", "title": "New technologies, industry and enterprise", "spec": ["3.1.1"], "section": "A", "pages": "2–4", "built": true },
@@ -42,7 +43,8 @@
         { "id": "g28-prototype-development", "code": "G28", "title": "Prototype development", "spec": ["3.3.6"], "section": "C", "pages": "128", "built": false },
         { "id": "g29-materials-quality-control-tolerance", "code": "G29", "title": "Materials, quality control and tolerance", "spec": ["3.3.7", "3.3.8"], "section": "C", "pages": "130–132", "built": false },
         { "id": "g30-templates-marking-out-material-management", "code": "G30", "title": "Templates, marking out and material management", "spec": ["3.3.9", "3.3.10"], "section": "C", "pages": "133–135", "built": false },
-        { "id": "g31-specialist-tools-equipment-processes", "code": "G31", "title": "Specialist tools, equipment and processes", "spec": ["3.3.11"], "section": "C", "pages": "136–138", "built": false }
+        { "id": "g31-specialist-tools-equipment-processes", "code": "G31", "title": "Specialist tools, equipment and processes", "spec": ["3.3.11"], "section": "C", "pages": "136–138", "built": false },
+        { "id": "gm01-mock-revision", "code": "GM01", "title": "Mock revision", "spec": ["3.1", "3.2", "3.3"], "section": "R", "pages": "Whole course · mock revision", "built": true, "years": ["y11"] }
       ],
       "reference": [
         { "id": "gcse-maths-science-skills", "title": "Maths and science skills for D&T", "pages": "148–150", "built": false }
@@ -129,7 +131,8 @@
       "name": "Year 11",
       "level": "gcse",
       "taught": ["g01-new-technologies-industry-enterprise", "g02-sustainability-environment-people", "g03-culture-society-production-systems", "g04-energy-generation-storage", "g05-modern-smart-materials", "g06-composites-technical-textiles", "g07-systems-approach-to-designing", "g08-mechanical-devices", "g09-properties-papers-boards-timbers", "g10-metals-alloys-polymers", "g11-textiles", "g12-selection-of-materials-or-components", "g13-forces-stresses-enhancing-materials", "g14-ecological-social-footprint", "g15-timbers-sources-properties", "g16-timbers-stock-forms-finishes", "g17-polymers-sources-properties-stock-forms", "g18-polymers-processes-finishes", "g19-shaping-timbers-polymers", "g20-scales-of-production"],
-      "comingUp": { "topic": "g21-specialist-techniques-processes" }
+      "comingUp": { "topic": "gm01-mock-revision" },
+      "locked": ["gm01-mock-revision"]
     },
     "y12": {
       "name": "Year 12",

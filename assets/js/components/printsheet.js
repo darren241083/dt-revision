@@ -12,6 +12,7 @@
 // two match line for line.
 
 import { h } from "../dom.js";
+import { pageRef } from "../data.js";
 
 const PAGE = 272; // mm of writing height a side: A4 297 less 12mm margins, 1mm spare
 const NEAR = 20; // mm: a sheet this close to fitting 2 sides is tightened to fit
@@ -70,7 +71,7 @@ export function printSheet(T, course, { filled = false, doNow = T.doNow, plan = 
       h("span", { class: "ln-name" }, h("b", {}, "Name"), h("i"))),
     h("p", { class: "ln-meta" }, [
       filled ? "Lesson notes · filled in" : "Lesson notes",
-      course.short, `${course.board} ${course.spec}`, ...T.spec, T.book.title, `p${T.book.pages}`].join(" · ")));
+      course.short, `${course.board} ${course.spec}`, ...T.spec, T.book.title, pageRef(T.book.pages)].join(" · ")));
 
   add(h("section", { class: "ln-sec ln-donow" }, head("Do now"),
     h("ol", {}, doNow.map((d) => h("li", {},
@@ -119,7 +120,7 @@ export function printSheet(T, course, { filled = false, doNow = T.doNow, plan = 
       return h("span", { class: "ln-line", "data-cands": JSON.stringify(cands) }, h("span", { class: "ln-ink" }, cands[0]));
     };
     return h("div", { class: "ln-chunk", "data-i": i },
-      h("h3", {}, h("b", {}, String(i + 1)), c.label, h("span", { class: "ln-pages" }, `p${c.pages}`)),
+      h("h3", {}, h("b", {}, String(i + 1)), c.label, h("span", { class: "ln-pages" }, pageRef(c.pages))),
       h("p", { class: "ln-prompts" }, c.items.map(where).join(" · ")),
       h("div", { class: "ln-ruled" }, filled
         ? Array.from({ length: want }, (_, k) => (items[k] ? note(items[k]) : line()))

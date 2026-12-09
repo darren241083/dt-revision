@@ -8,6 +8,7 @@
 import { h, fill, materialDots, shuffle } from "../dom.js";
 import { writtenQuestion } from "./written.js";
 import { concrete } from "../questions.js";
+import { pageRef } from "../data.js";
 
 const SELF = 5;
 export const answerOf = (q) => (q.calc ? q.calc.text : q.tf != null ? (q.tf ? "True" : "False") : q.options[q.answer]);
@@ -76,7 +77,7 @@ export function organiser(T, session) {
               h("li", {}, h("span", { class: "org-n", "aria-hidden": "true" }, String(i + 1)), cov(s, `step ${i + 1}`))))])),
         box("org-map", num("Topic map"), null,
           h("ul", { class: "org-maplist" }, T.chunks.map((c) =>
-            h("li", {}, h("b", {}, c.label), h("span", {}, `${c.items.length} · p${c.pages}`))))),
+            h("li", {}, h("b", {}, c.label), h("span", {}, `${c.items.length} · ${pageRef(c.pages)}`))))),
         box("org-needs", num("What you need to know"), null,
           h("ul", { class: "org-needlist" }, T.needs.map((x) => h("li", {}, x))))),
       h("div", { class: "org-col" },

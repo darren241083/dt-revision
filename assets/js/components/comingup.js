@@ -2,7 +2,7 @@
 // Listen (audio) for before the lesson.
 
 import { h, icon } from "../dom.js";
-import { isV2, topicHref, mmss, yearShort } from "../data.js";
+import { isV2, pageRef, topicHref, mmss, yearShort } from "../data.js";
 
 // y: year id. year: courses.years[y]. course: courses.levels[year.level].
 // topic: the loaded topic JSON when the page is built, else null. locked: the page is Locked for
@@ -19,7 +19,7 @@ export function comingUpCard({ y, year, course, topic, locked = false, headingLe
 
   const href = entry.built ? topicHref(entry.id, y) : null;
   const readInner = [icon("book"), h("span", { class: "tile-text" },
-    h("b", {}, "Read ", h("span", { class: "nowrap" }, `p${entry.pages}`)), h("span", {}, course.book))];
+    h("b", {}, "Read ", h("span", { class: "nowrap" }, pageRef(entry.pages))), h("span", {}, course.book))];
   const read = href ? h("a", { class: "tile read", href }, readInner) : h("div", { class: "tile read" }, readInner);
   const audio = topic?.audio;
   const listen = audio && h("a", { class: "tile listen", href: topicHref(entry.id, y, "#listen") },

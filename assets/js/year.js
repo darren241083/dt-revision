@@ -6,7 +6,7 @@
 
 import { h, icon, fill } from "./dom.js";
 import * as store from "./store.js";
-import { isLocked, isV2, loadCourses, loadTopics, statusFor, STATUS_TEXT, topicHref, YEAR_IDS, yearShort } from "./data.js";
+import { courseFor, isLocked, isV2, pageRef, loadCourses, loadTopics, statusFor, STATUS_TEXT, topicHref, YEAR_IDS, yearShort } from "./data.js";
 import { siteBar } from "./nav.js";
 import { comingUpCard } from "./components/comingup.js";
 import { quiz } from "./components/quiz.js";
@@ -55,7 +55,7 @@ function row(t) {
       open ? h("a", { href: topicHref(t.id, y) }, t.title) : h("b", {}, t.title),
       h("span", { class: "status" }, STATUS_TEXT[status])),
     h("span", { class: "spec" }, t.spec.join(" · ")),
-    h("span", { class: "pages" }, `p${t.pages}`),
+    h("span", { class: "pages" }, pageRef(t.pages)),
     h("span", { class: "acts" }, actions(t, status)));
 }
 
@@ -113,8 +113,8 @@ function mixedLink(key) {
   const [id, chunkId] = key.split("/");
   const t = course.topics.find((x) => x.id === id), T = loaded.get(id);
   const ch = T?.chunks?.find((c) => c.id === chunkId);
-  if (!ch) return { href: topicHref(id, y), label: `${t.code} p${t.pages}` };
-  return { href: topicHref(id, y, `#lesson/learn/${ch.id}`), label: `${t.code} ${ch.label} p${ch.pages}` };
+  if (!ch) return { href: topicHref(id, y), label: `${t.code} ${pageRef(t.pages)}` };
+  return { href: topicHref(id, y, `#lesson/learn/${ch.id}`), label: `${t.code} ${ch.label} ${pageRef(ch.pages)}` };
 }
 
 function mixedCard() {
@@ -198,7 +198,7 @@ async function init() {
   if (!y) return chooser();
   if (!store.get("year")) store.set("year", y);
   year = C.years[y];
-  course = C.levels[year.level];
+  course = courseFor(C.levels[year.level], y);
   document.documentElement.dataset.level = year.level;
   siteBar(topbarEl, { current: y, y, years: C.years });
 

@@ -7,6 +7,7 @@ import { h, icon, fill } from "./dom.js";
 import * as store from "./store.js";
 import { editState } from "./editslot.js";
 import { stripAudio, cleanWebp } from "./audiostrip.js";
+import { courseFor } from "./data.js";
 
 const BRANCH = "main";
 const API = "https://api.github.com";
@@ -754,7 +755,7 @@ async function yearsDialog() {
   // topic locks it for that year (the teacher opens it once taught); Taught leaves the lock alone.
   const here = ctx?.topic?.();
   const forms = Object.entries(courses.years).map(([y, yr]) => {
-    const course = courses.levels[yr.level];
+    const course = courseFor(courses.levels[yr.level], y);
     const pick = h("select", {}, h("option", { value: "" }, "— none —"),
       course.topics.map((tp) => h("option", { value: tp.id }, `${tp.code} ${tp.title}`)));
     pick.value = yr.comingUp?.topic || "";
