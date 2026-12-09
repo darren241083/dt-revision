@@ -16,7 +16,10 @@
     "part": 2,
     "of": 2
   },
-  "audio": null,
+  "audio": {
+    "file": "assets/audio/alevel/b09b-third-party-feedback.m4a",
+    "length": 365
+  },
   "needs": [
     "Explain what third-party feedback is and why it helps designers improve products.",
     "Describe BSI standards, with examples, and what the BSI Kitemark and CE mark show.",
