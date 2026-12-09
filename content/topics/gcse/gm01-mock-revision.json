@@ -642,8 +642,7 @@
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q11-follow-up.webp",
               "alt": "Safety glasses, ear defenders, gloves and a dust mask laid out on a bench.",
-              "credit": "Aidar.seralin · CC BY-SA 4.0",
-              "unchecked": true
+              "credit": "Aidar.seralin · CC BY-SA 4.0"
             }
           },
           "covers": [
@@ -665,8 +664,7 @@
             "image": {
               "file": "assets/img/gcse/gm01-mock-revision/q12-follow-up.svg",
               "alt": "Cross-section of a block with a hole drilled right through and a hole stopped part way.",
-              "credit": "DT",
-              "unchecked": true
+              "credit": "DT"
             }
           },
           "covers": [
@@ -749,8 +747,7 @@
           "image": {
             "file": "assets/img/gcse/gm01-mock-revision/view-layout.svg",
             "alt": "Third angle views of a block with a hole: plan at the top, front view below it and end view to its right, with hidden and centre lines.",
-            "credit": "DT",
-            "unchecked": true
+            "credit": "DT"
           },
           "imageOnReveal": true
         },
