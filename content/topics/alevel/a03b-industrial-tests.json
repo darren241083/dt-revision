@@ -1,0 +1,1040 @@
+{
+  "id": "a03b-industrial-tests",
+  "level": "alevel",
+  "title": "Industrial tests: tensile, toughness and hardness",
+  "titleMark": "Industrial tests",
+  "spec": [
+    "3.1.1"
+  ],
+  "section": "1",
+  "materials": [],
+  "book": {
+    "title": "My Revision Notes: AQA A Level Design and Technology: Product Design",
+    "pages": "7–8"
+  },
+  "lesson": {
+    "part": 1,
+    "of": 2
+  },
+  "audio": null,
+  "needs": [
+    "Explain how industrial tests differ from simple workshop tests.",
+    "Describe how a tensometer tests tensile strength, and what its graph shows.",
+    "Describe the Izod impact test and how its result shows toughness.",
+    "Describe and compare the Rockwell, Brinell and Vickers pyramid hardness tests."
+  ],
+  "doNow": [
+    {
+      "q": "Give two things that must stay the same for a materials test to be fair.",
+      "a": "Any two: the size of material, the environmental conditions, the equipment and technique, the person measuring.",
+      "from": "3.1.1"
+    },
+    {
+      "q": "In the workshop toughness test, how is the sample tested, and what must you wear?",
+      "a": "It is held upright in a vice and hit with a hammer. Wear safety spectacles.",
+      "from": "3.1.1"
+    },
+    {
+      "q": "What is the difference between elasticity and plasticity?",
+      "a": "Elasticity: returning to the original shape when the force is removed. Plasticity: being permanently deformed and keeping the new shape.",
+      "from": "3.1.1"
+    }
+  ],
+  "chunks": [
+    {
+      "id": "tensile",
+      "label": "Industrial tests and tensile strength",
+      "icon": "force",
+      "pages": "7",
+      "summary": "Lab tests with specific machines and standard test pieces; the tensometer stretches a test piece to find its tensile strength.",
+      "items": [
+        {
+          "term": "Industrial tests",
+          "tags": [],
+          "text": "Industrial tests are carried out in a lab, using specific testing machinery and standardised test pieces of material. Simple workshop tests, by contrast, use basic tools and equipment. Controlled test pieces and a consistent loading method make comparisons fair."
+        },
+        {
+          "term": "Tensometer machine",
+          "tags": [],
+          "text": "A tensometer machine tests the tensile strength of a material by stretching a standard test piece. As in the workshop test, less deflection under load means the material has more tensile strength."
+        },
+        {
+          "term": "Clamps and worm drive",
+          "tags": [],
+          "text": "The standard test piece is held in a clamp at each end. One clamp is fixed; the other is moved by a worm drive gear mechanism, which puts the material under tension."
+        },
+        {
+          "term": "Load–extension graph",
+          "tags": [],
+          "text": "As the test piece is stretched, the load and the distance travelled are plotted on a graph. It gives the elastic limit, the yield point, the maximum load and the final breaking point after necking."
+        },
+        {
+          "term": "Elastic and plastic extension",
+          "tags": [],
+          "text": "Elastic extension comes first: below the elastic limit the material returns to its original shape when the load is removed. After the yield point it extends plastically, which is permanent, until necking begins and it breaks."
+        }
+      ],
+      "diagram": {
+        "title": "Tensometer",
+        "svg": "<svg viewBox=\"0 0 820 340\" xmlns=\"http://www.w3.org/2000/svg\"><rect class=\"f\" x=\"30\" y=\"290\" width=\"780\" height=\"18\" rx=\"3\"/><rect class=\"f\" x=\"56\" y=\"150\" width=\"26\" height=\"140\"/><rect class=\"f\" x=\"700\" y=\"150\" width=\"26\" height=\"140\"/><rect class=\"f\" x=\"82\" y=\"168\" width=\"618\" height=\"8\"/><rect class=\"f\" x=\"82\" y=\"274\" width=\"618\" height=\"8\"/><rect class=\"f\" x=\"82\" y=\"190\" width=\"72\" height=\"70\" rx=\"4\"/><circle class=\"d\" cx=\"104\" cy=\"207\" r=\"5\"/><circle class=\"d\" cx=\"104\" cy=\"243\" r=\"5\"/><path class=\"f\" d=\"M154 203H196Q206 203 210 214H338Q342 203 352 203H394V247H352Q342 247 338 236H210Q206 247 196 247H154Z\"/><rect class=\"f\" x=\"394\" y=\"190\" width=\"72\" height=\"70\" rx=\"4\"/><circle class=\"d\" cx=\"444\" cy=\"207\" r=\"5\"/><circle class=\"d\" cx=\"444\" cy=\"243\" r=\"5\"/><rect class=\"f\" x=\"466\" y=\"160\" width=\"20\" height=\"130\" rx=\"3\"/><rect class=\"f\" x=\"486\" y=\"217\" width=\"214\" height=\"16\"/><path class=\"d\" d=\"M496 217l-6 16M510 217l-6 16M524 217l-6 16M538 217l-6 16M552 217l-6 16M566 217l-6 16M580 217l-6 16M594 217l-6 16M608 217l-6 16M622 217l-6 16M636 217l-6 16M650 217l-6 16M664 217l-6 16M678 217l-6 16M692 217l-6 16\"/><rect class=\"f\" x=\"726\" y=\"188\" width=\"70\" height=\"74\" rx=\"6\"/><circle class=\"f\" cx=\"761\" cy=\"225\" r=\"24\"/><circle class=\"d\" cx=\"761\" cy=\"225\" r=\"6\"/><path class=\"d\" d=\"M761 195v-6M761 261v-6M731 225h-6M797 225h-6M740 204l-4-4M782 246l4 4M782 204l4-4M740 246l-4 4\"/><path class=\"d\" d=\"M500 150h60M548 140l12 10-12 10\"/><rect class=\"f\" x=\"470\" y=\"18\" width=\"250\" height=\"112\" rx=\"6\"/><path class=\"d\" d=\"M494 112V32M494 112H702\"/><path class=\"d\" d=\"M494 112L540 52Q556 40 580 38Q630 36 650 50Q664 64 672 90\"/><circle class=\"d\" cx=\"672\" cy=\"90\" r=\"4\"/></svg>",
+        "parts": [
+          {
+            "x": 33.4,
+            "y": 66.2,
+            "lx": 33,
+            "ly": 46,
+            "name": "Standard test piece",
+            "text": "The material being tested, the same size and shape every time."
+          },
+          {
+            "x": 14.4,
+            "y": 66.2,
+            "lx": 14,
+            "ly": 46,
+            "name": "Fixed clamp",
+            "text": "Holds one end of the test piece still."
+          },
+          {
+            "x": 52.4,
+            "y": 66.2,
+            "lx": 52,
+            "ly": 96,
+            "name": "Moving clamp",
+            "text": "Pulls the other end, putting the test piece under tension."
+          },
+          {
+            "x": 72,
+            "y": 66.2,
+            "lx": 72,
+            "ly": 96,
+            "name": "Worm drive",
+            "text": "The gear mechanism that moves the clamp."
+          },
+          {
+            "x": 72,
+            "y": 22,
+            "lx": 92,
+            "ly": 12,
+            "name": "Load–extension graph",
+            "text": "Plots the load against how far the test piece has stretched."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "q": "Give three ways an industrial test differs from a simple workshop test.",
+          "a": "An industrial test is done in a **lab**, with **specific testing machinery** and **standardised test pieces**. A workshop test uses basic tools and equipment.",
+          "say": [
+            "Done in a **lab**",
+            "Uses **specific testing machinery**",
+            "Uses **standardised test pieces**",
+            "Workshop test → basic tools and equipment"
+          ],
+          "watch": "Saying industrial tests are \"more accurate\" without saying how they differ",
+          "followUp": {
+            "q": "Why does it matter that every test piece is the same standard size?",
+            "text": "A fair comparison needs test pieces of **controlled dimensions** and a **consistent loading method**. Then only the material changes, so results from different materials can be **compared fairly**.",
+            "say": [
+              "Fair comparison needs **controlled dimensions**",
+              "And a **consistent loading method**",
+              "Then only the material changes",
+              "So results are **compared fairly**"
+            ],
+            "image": {
+              "file": "assets/img/alevel/a03b-industrial-tests/q1-follow-up.svg",
+              "alt": "Four identical dog-bone shaped test pieces in a row, with an arrow showing they are the same length.",
+              "credit": "DT",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Industrial tests"
+          ]
+        },
+        {
+          "q": "Describe how a tensometer holds the test piece and puts it under tension.",
+          "a": "The **standard test piece** is held in a **clamp at each end**. One is fixed; a **worm drive gear** moves the other, putting the material under **tension**.",
+          "say": [
+            "**Standard test piece**, a **clamp at each end**",
+            "One clamp is fixed",
+            "A **worm drive gear** moves the other",
+            "Puts the material under **tension**"
+          ],
+          "watch": "Saying both clamps move, or leaving out the worm drive",
+          "followUp": {
+            "q": "How does the tensometer compare with the workshop tensile test in A03a?",
+            "text": "The workshop test hangs **weights** from a clamped strip and measures the stretch with a ruler. The tensometer uses a **machine** and plots the results. In both, **less deflection under load** means more tensile strength.",
+            "say": [
+              "Workshop: **weights** hang from a clamped strip",
+              "Stretch measured with a ruler",
+              "Tensometer: a **machine**, results plotted",
+              "Both: **less deflection under load** → more strength"
+            ],
+            "image": {
+              "file": "assets/img/alevel/a03b-industrial-tests/q2-follow-up.webp",
+              "alt": "A tensile testing machine with a test piece gripped between its upper and lower clamps.",
+              "credit": "Kerina yin · CC0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Tensometer machine",
+            "Clamps and worm drive"
+          ]
+        },
+        {
+          "q": "Using the tensometer graph, explain what happens to the test piece from the start of the test until it breaks.",
+          "a": "It stretches **elastically** (it would spring back) to the **elastic limit**, then permanently after the **yield point**, up to the **maximum load**. Then it necks and breaks.",
+          "say": [
+            "Stretches **elastically** first: would spring back",
+            "Up to the **elastic limit**",
+            "After the **yield point**: stretches permanently",
+            "Up to the **maximum load**",
+            "Then necks and breaks"
+          ],
+          "watch": "Putting necking before the maximum load, or mixing up elastic and plastic",
+          "think": true,
+          "followUp": {
+            "q": "Why does a designer care where the elastic limit is?",
+            "text": "Below the **elastic limit**, a material **returns to its original shape** when the load is removed. Past it, the change is **permanent**: the part stays bent or stretched.",
+            "say": [
+              "Below the **elastic limit**: **returns to its original shape**",
+              "When the load is removed",
+              "Past it: the change is **permanent**",
+              "The part stays bent or stretched"
+            ],
+            "image": {
+              "file": "assets/img/alevel/a03b-industrial-tests/q3-follow-up.svg",
+              "alt": "A load–extension graph with the straight elastic part shaded, and test pieces below it showing stretching and necking.",
+              "credit": "DT",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Load–extension graph",
+            "Elastic and plastic extension"
+          ]
+        }
+      ],
+      "useIt": {
+        "type": "hotspot",
+        "title": "Label the tensometer"
+      }
+    },
+    {
+      "id": "toughness",
+      "label": "Toughness: the Izod impact test",
+      "icon": "bolt",
+      "pages": "7–8",
+      "summary": "A pendulum strikes a notched test piece; how high it swings afterwards shows the energy absorbed.",
+      "items": [
+        {
+          "term": "Izod impact test",
+          "tags": [],
+          "text": "The Izod impact test is the industrial test for the toughness of a material. A pendulum on the machine strikes a test piece, and the energy the piece absorbs is found."
+        },
+        {
+          "term": "Notched test piece",
+          "tags": [],
+          "text": "The Izod test piece has a notch cut in it and is held vertically in the vice of the machine.",
+          "image": {
+            "file": "assets/img/alevel/a03b-industrial-tests/notched-test-piece.svg",
+            "alt": "A notched test piece clamped upright, with the notch at the top of the vice circled.",
+            "credit": "DT",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "Pendulum strike",
+          "tags": [],
+          "text": "In the Izod test, a pendulum is released from a set position and swings down to strike the test piece, so every piece gets the same strike."
+        },
+        {
+          "term": "Swing height",
+          "tags": [],
+          "text": "The energy absorbed by the test piece is calculated from the height the pendulum swings to after hitting it. The loss in pendulum energy shows the energy absorbed."
+        },
+        {
+          "term": "Tough or brittle",
+          "tags": [],
+          "text": "The toughest material absorbs the most impact, so the pendulum swings least. A brittle material absorbs less energy, so the pendulum swings further. Toughness is the ability to absorb energy and withstand impact before breaking."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Describe how the test piece is set up and struck in the Izod impact test.",
+          "a": "A **notched** test piece is held **vertically in the vice**. A **pendulum** is released from a **set position** and swings down to strike it.",
+          "say": [
+            "A **notched** test piece",
+            "Held **vertically in the vice**",
+            "**Pendulum** released from a **set position**",
+            "Swings down and strikes it"
+          ],
+          "watch": "Leaving out the notch, or that the piece is held upright",
+          "followUp": {
+            "q": "How does this compare with the workshop toughness test in A03a?",
+            "text": "Workshop: a **hammer** hits a piece held in a vice, and you compare how it bends or breaks. Izod: a **machine** swings a pendulum from a set position, so every piece gets the **same strike**.",
+            "say": [
+              "Workshop: a **hammer** hits a piece in a vice",
+              "Compare how it bends or breaks",
+              "Izod: a **machine** swings a pendulum",
+              "From a set position → the **same strike**"
+            ],
+            "image": {
+              "file": "assets/img/alevel/a03b-industrial-tests/q4-follow-up.svg",
+              "alt": "A pendulum impact tester with the pendulum raised to one side and a notched test piece upright in a vice.",
+              "credit": "DT",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Notched test piece",
+            "Pendulum strike"
+          ]
+        },
+        {
+          "q": "Name the property the Izod impact test measures, and say how the energy absorbed is worked out.",
+          "a": "It measures **toughness**. The **energy absorbed** is calculated from the **height the pendulum swings to** after it hits the test piece.",
+          "say": [
+            "Measures **toughness**",
+            "**Energy absorbed** is calculated",
+            "From the **height the pendulum swings to**",
+            "After it hits the test piece"
+          ],
+          "watch": "Saying it measures hardness or strength",
+          "followUp": {
+            "q": "Why does the height of the swing show how much energy was absorbed?",
+            "text": "The pendulum starts from the same set position each time. Whatever energy the test piece **absorbs** is lost from the pendulum, so it swings less high: the **loss in pendulum energy** shows the energy absorbed.",
+            "say": [
+              "Pendulum starts from the same position",
+              "Energy the test piece **absorbs** is lost",
+              "So the pendulum swings less high",
+              "**Loss in pendulum energy** = energy absorbed"
+            ],
+            "image": {
+              "file": "assets/img/alevel/a03b-industrial-tests/q5-follow-up.svg",
+              "alt": "A pendulum shown raised at the start and lower after the strike, with arrows marking the difference in height.",
+              "credit": "DT",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Izod impact test",
+            "Swing height"
+          ]
+        },
+        {
+          "q": "After hitting sample A the pendulum swings high; after sample B it hardly swings on. Which is tougher, and why?",
+          "a": "**Sample B** is tougher. It **absorbed more energy**, so the pendulum had less left to swing on. Sample A is more **brittle**: it absorbed less, so the pendulum swung further.",
+          "say": [
+            "**Sample B** is tougher",
+            "It **absorbed more energy**",
+            "So less was left for the swing",
+            "Sample A more **brittle**: pendulum swung further"
+          ],
+          "watch": "Thinking the higher swing means the tougher material",
+          "think": true,
+          "followUp": {
+            "q": "What is toughness, and how do tough and brittle materials behave when they are hit?",
+            "text": "**Toughness** is the ability to **absorb energy** and withstand impact before breaking. Tough materials absorb the impact; **brittle** materials can shatter.",
+            "say": [
+              "**Toughness**: ability to **absorb energy**",
+              "Withstands impact before breaking",
+              "Tough materials absorb the impact",
+              "**Brittle** materials can shatter"
+            ],
+            "image": {
+              "file": "assets/img/alevel/a03b-industrial-tests/q6-follow-up.svg",
+              "alt": "Two test pieces held in vices after being struck: one bent over, one snapped with pieces flying off.",
+              "credit": "DT",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Tough or brittle"
+          ]
+        }
+      ],
+      "useIt": {
+        "type": "order",
+        "title": "Put the Izod impact test in order",
+        "q": "Put the steps of the Izod impact test in order.",
+        "steps": [
+          "Hold the notched test piece vertically in the vice.",
+          "Release the pendulum from its set position.",
+          "The pendulum swings down and strikes the test piece.",
+          "Note the height the pendulum swings to afterwards.",
+          "Calculate the energy absorbed: the smaller the swing, the tougher the material."
+        ]
+      }
+    },
+    {
+      "id": "hardness",
+      "label": "Hardness and the Rockwell test",
+      "icon": "target",
+      "pages": "8",
+      "summary": "Every hardness test presses a load into the material and judges hardness from the dent; Rockwell measures how deep it goes.",
+      "items": [
+        {
+          "term": "Hardness tests",
+          "tags": [],
+          "text": "The Rockwell, Brinell and Vickers pyramid tests are the industrial tests for hardness. All of them apply a load to the material, and the indentation left behind determines its hardness."
+        },
+        {
+          "term": "Smaller indentation",
+          "tags": [],
+          "text": "The smaller the indentation, the harder the material, as long as the test conditions are the same. Hardness is resistance to scratching, indentation and surface wear."
+        },
+        {
+          "term": "Diamond indenter",
+          "tags": [],
+          "text": "The Rockwell test uses a diamond indenter, because diamond will not deform under load. A preload pushes it through just the surface of the material sample."
+        },
+        {
+          "term": "Preload",
+          "tags": [],
+          "text": "The preload is the datum, or zero reference position, for the Rockwell test. The later measurement is taken from this position."
+        },
+        {
+          "term": "Dwell time",
+          "tags": [],
+          "text": "Dwell time is the set length of time that an additional load is held on the material in the Rockwell test, after the preload."
+        },
+        {
+          "term": "Measuring the depth",
+          "tags": [],
+          "text": "When the additional load is released, the distance between the preload position and the applied-load position is measured. A shallower indentation means a harder material."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Name the three industrial hardness tests, and say what all of them have in common.",
+          "a": "The **Rockwell, Brinell and Vickers pyramid** tests. All apply a **load** to the material, and the **indentation** it leaves determines the hardness.",
+          "say": [
+            "**Rockwell, Brinell and Vickers pyramid** tests",
+            "All apply a **load** to the material",
+            "The **indentation** left → the hardness"
+          ],
+          "watch": "Naming the workshop dot punch test as one of the three",
+          "followUp": {
+            "q": "How does this compare with the dot punch hardness test in A03a?",
+            "text": "In both, the **smaller the indentation**, the **harder** the material. The workshop uses a dot punch and hammer; industrial tests apply a **controlled load** by machine, so results under the same conditions compare.",
+            "say": [
+              "Both: **smaller the indentation** → **harder**",
+              "Workshop: dot punch and hammer",
+              "Industrial: a **controlled load** by machine",
+              "Same conditions, so results compare"
+            ],
+            "image": {
+              "file": "assets/img/alevel/a03b-industrial-tests/q7-follow-up.svg",
+              "alt": "A dot punch above a metal block marked with three dents of different sizes.",
+              "credit": "DT",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Hardness tests",
+            "Smaller indentation"
+          ]
+        },
+        {
+          "q": "Name the Rockwell indenter, say why it is made of diamond, and say what the preload is used as.",
+          "a": "A **diamond indenter**, because diamond **will not deform under load**. The preload breaks just through the surface and is the **datum** (zero reference position).",
+          "say": [
+            "A **diamond indenter**",
+            "Diamond **will not deform under load**",
+            "Preload breaks through just the surface",
+            "Preload is the **datum**: zero reference"
+          ],
+          "watch": "Forgetting what the preload is for",
+          "followUp": {
+            "q": "Why is the preload position used as the zero, rather than the top of the surface?",
+            "text": "The preload pushes the indenter through **just the surface**, so it starts from a set **zero reference position**. The later measurement is taken from this **datum**.",
+            "say": [
+              "Preload goes through **just the surface**",
+              "Starts from a set **zero reference position**",
+              "Later measurement taken from this **datum**"
+            ],
+            "image": {
+              "file": "assets/img/alevel/a03b-industrial-tests/q8-follow-up.svg",
+              "alt": "Two diamond indenters in a metal sample: one just through the surface at a dashed preload line, one pressed deeper under the full load.",
+              "credit": "DT",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Diamond indenter",
+            "Preload"
+          ]
+        },
+        {
+          "q": "After the preload, how does the Rockwell test reach its result, and how would a hard material's result differ from a soft one's?",
+          "a": "An **additional load** is held for the **dwell time**, then released, and the **distance** from the preload is measured. Harder material: a **smaller distance**.",
+          "say": [
+            "**Additional load** held for the **dwell time**",
+            "Then released",
+            "**Distance** from the preload measured",
+            "Harder material → a **smaller distance**"
+          ],
+          "watch": "Saying a deeper dent means a harder material",
+          "think": true,
+          "followUp": {
+            "q": "Why is the additional load always held for the same dwell time?",
+            "text": "So every sample is tested under the **same conditions**. A fair comparison needs a **consistent loading method**; only then does a **shallower** dent mean a harder material.",
+            "say": [
+              "Every sample under the **same conditions**",
+              "Fair comparison: a **consistent loading method**",
+              "Then a **shallower** dent → harder material"
+            ],
+            "image": {
+              "file": "assets/img/alevel/a03b-industrial-tests/q9-follow-up.webp",
+              "alt": "A floor-standing hardness testing machine with a dial gauge, in a workshop.",
+              "credit": "Three-quarter-ten · CC BY-SA 3.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Dwell time",
+            "Measuring the depth"
+          ]
+        }
+      ],
+      "useIt": {
+        "type": "match",
+        "title": "What does each one mean?",
+        "pairs": [
+          {
+            "term": "Diamond indenter",
+            "def": "Will not deform under load"
+          },
+          {
+            "term": "Preload",
+            "def": "The datum, or zero reference position"
+          },
+          {
+            "term": "Dwell time",
+            "def": "How long the additional load is held"
+          },
+          {
+            "term": "Distance measured",
+            "def": "Between the preload and applied-load positions"
+          },
+          {
+            "term": "Smaller indentation",
+            "def": "A harder material"
+          },
+          {
+            "term": "Rockwell, Brinell and Vickers",
+            "def": "The three industrial hardness tests"
+          }
+        ]
+      }
+    },
+    {
+      "id": "brinellvickers",
+      "label": "Brinell and Vickers tests",
+      "icon": "search",
+      "pages": "8",
+      "summary": "Brinell presses a steel ball in and measures the dent's diameter; Vickers uses a diamond pyramid on very hard materials.",
+      "items": [
+        {
+          "term": "Brinell test",
+          "tags": [],
+          "text": "The Brinell test forces a hardened, standard size steel ball into the surface of the material, using a pre-set load.",
+          "image": {
+            "file": "assets/img/alevel/a03b-industrial-tests/brinell-test.svg",
+            "alt": "A steel ball pressed into a metal surface, with an arrow across the width of the dent.",
+            "credit": "DT",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "Indent diameter",
+          "tags": [],
+          "text": "In the Brinell test, the diameter of the indent left in the surface is measured. Under the same load, a smaller indent means a harder material."
+        },
+        {
+          "term": "Vickers pyramid test",
+          "tags": [],
+          "text": "The Vickers pyramid test indents the surface of the material with a diamond square-based pyramid. The impression it leaves is square, often seen as a diamond shape.",
+          "image": {
+            "file": "assets/img/alevel/a03b-industrial-tests/vickers-pyramid-test.svg",
+            "alt": "A pyramid-shaped indenter above a surface, and the square impression it leaves seen from above.",
+            "credit": "DT",
+            "unchecked": true
+          }
+        },
+        {
+          "term": "Very hard materials",
+          "tags": [],
+          "text": "The Vickers pyramid test is used for very hard materials. A microscope is used to measure the size of its indent."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Describe the Brinell test: what is forced into the material, and what is measured afterwards?",
+          "a": "A hardened, **standard size steel ball** is forced into the surface with a **pre-set load**. Then the **diameter of the indent** is measured.",
+          "say": [
+            "Hardened, **standard size steel ball**",
+            "Forced in with a **pre-set load**",
+            "Then the **diameter of the indent** measured"
+          ],
+          "watch": "Saying the depth is measured: Brinell measures the diameter",
+          "followUp": {
+            "q": "Two samples are given the same Brinell load. One indent is 3 mm across, the other 5 mm. Which sample is harder?",
+            "text": "The one with the **3 mm** indent. Under the **same load**, the **smaller the indentation**, the harder the material.",
+            "say": [
+              "The **3 mm** indent",
+              "Under the **same load**",
+              "**Smaller the indentation** → harder"
+            ],
+            "image": {
+              "file": "assets/img/alevel/a03b-industrial-tests/q10-follow-up.webp",
+              "alt": "A small round dent in a metal surface beside a steel ruler.",
+              "credit": "IGW · CC BY-SA 3.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Brinell test",
+            "Indent diameter"
+          ]
+        },
+        {
+          "q": "Give the shape and the material of the Vickers indenter, and say what it does.",
+          "a": "It is a **square-based pyramid** made of **diamond**. It is pressed in to **indent the surface** of the material.",
+          "say": [
+            "A **square-based pyramid**",
+            "Made of **diamond**",
+            "Pressed in to **indent the surface**"
+          ],
+          "watch": "Saying a steel ball (that is the Brinell test)",
+          "followUp": {
+            "q": "What shape of dent would you expect a Vickers test to leave, seen from above?",
+            "text": "A **square**, often seen as a diamond shape, because the indenter is a **square-based pyramid**. Its size is measured across the **impression**.",
+            "say": [
+              "A **square** (seen as a diamond shape)",
+              "Indenter is a **square-based pyramid**",
+              "Size measured across the **impression**"
+            ],
+            "imageOnReveal": true,
+            "image": {
+              "file": "assets/img/alevel/a03b-industrial-tests/q11-follow-up.webp",
+              "alt": "A diamond-shaped indent seen through a microscope, between two measuring lines.",
+              "credit": "Encik Tekateki · CC BY-SA 4.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Vickers pyramid test"
+          ]
+        },
+        {
+          "q": "A toolmaker needs to know the hardness of a very hard cutting tip. Which test should they use, and why?",
+          "a": "The **Vickers pyramid test**: it is for **very hard materials**. Its **diamond** indenter won't deform under load, and a **microscope** measures the small indent.",
+          "say": [
+            "The **Vickers pyramid test**",
+            "It is used for **very hard materials**",
+            "**Diamond** indenter won't deform under load",
+            "A **microscope** measures the small indent"
+          ],
+          "watch": "Choosing a test without linking it to very hard materials",
+          "think": true,
+          "followUp": {
+            "q": "How do the three hardness tests compare: what does each press in, and what does each measure?",
+            "text": "Rockwell: a diamond indenter; the **depth** between preload and load. Brinell: a **steel ball**; the indent's **diameter**. Vickers: a **diamond pyramid**; the indent's size, under a microscope.",
+            "say": [
+              "Rockwell → diamond indenter, the **depth**",
+              "Brinell → **steel ball**, the indent's **diameter**",
+              "Vickers → **diamond pyramid**, size under a microscope"
+            ],
+            "image": {
+              "file": "assets/img/alevel/a03b-industrial-tests/q12-follow-up.webp",
+              "alt": "A small benchtop hardness tester with a microscope.",
+              "credit": "PatDob23 · CC BY-SA 4.0",
+              "unchecked": true
+            }
+          },
+          "covers": [
+            "Very hard materials"
+          ]
+        }
+      ],
+      "useIt": {
+        "type": "whatAmI",
+        "title": "Which hardness test am I?",
+        "rounds": [
+          {
+            "clues": [
+              "I press a hardened steel ball into the surface.",
+              "My load is pre-set.",
+              "You measure the diameter of the dent I leave."
+            ],
+            "answer": "Brinell test",
+            "options": [
+              "Brinell test",
+              "Vickers pyramid test",
+              "Rockwell test",
+              "Izod impact test"
+            ]
+          },
+          {
+            "clues": [
+              "I am used for very hard materials.",
+              "My indenter is a diamond square-based pyramid.",
+              "You need a microscope to measure my dent."
+            ],
+            "answer": "Vickers pyramid test",
+            "options": [
+              "Vickers pyramid test",
+              "Brinell test",
+              "Rockwell test",
+              "Izod impact test"
+            ]
+          },
+          {
+            "clues": [
+              "I start with a preload as my zero.",
+              "My additional load is held for a dwell time.",
+              "You measure the distance between the preload and load positions."
+            ],
+            "answer": "Rockwell test",
+            "options": [
+              "Rockwell test",
+              "Brinell test",
+              "Vickers pyramid test",
+              "Izod impact test"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "term": "Industrial tests",
+      "def": "Lab tests using specific machinery and standardised test pieces."
+    },
+    {
+      "term": "Tensometer",
+      "def": "A machine that tests tensile strength by stretching a standard test piece."
+    },
+    {
+      "term": "Elastic limit",
+      "def": "Beyond it, a material no longer returns to its original shape."
+    },
+    {
+      "term": "Yield point",
+      "def": "Where the test piece starts to stretch permanently."
+    },
+    {
+      "term": "Necking",
+      "def": "The test piece thinning at one point before it breaks."
+    },
+    {
+      "term": "Izod impact test",
+      "def": "A toughness test: a pendulum strikes a notched test piece."
+    },
+    {
+      "term": "Toughness",
+      "def": "The ability to absorb energy and withstand impact before breaking."
+    },
+    {
+      "term": "Rockwell test",
+      "def": "A hardness test using a diamond indenter, measuring how far it goes in."
+    },
+    {
+      "term": "Preload",
+      "def": "The datum, or zero reference position, in the Rockwell test."
+    },
+    {
+      "term": "Dwell time",
+      "def": "How long the additional load is held in the Rockwell test."
+    },
+    {
+      "term": "Brinell test",
+      "def": "A hardness test that presses in a steel ball and measures the dent's diameter."
+    },
+    {
+      "term": "Vickers pyramid test",
+      "def": "A hardness test for very hard materials, using a diamond square-based pyramid."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Where are industrial tests usually carried out?",
+      "options": [
+        "In a lab, with specific testing machinery",
+        "In the workshop, with basic tools",
+        "Outside, exposed to the weather",
+        "In the customer's home"
+      ],
+      "answer": 0,
+      "why": "They use specific machinery and standardised test pieces.",
+      "chunk": "tensile"
+    },
+    {
+      "q": "Which machine tests tensile strength?",
+      "options": [
+        "A tensometer",
+        "An Izod impact tester",
+        "A multimeter",
+        "A microscope"
+      ],
+      "answer": 0,
+      "why": "A tensometer stretches a standard test piece.",
+      "chunk": "tensile"
+    },
+    {
+      "q": "In a tensometer, both clamps move apart.",
+      "tf": false,
+      "why": "One clamp is fixed; the other is moved by a worm drive gear mechanism.",
+      "chunk": "tensile"
+    },
+    {
+      "q": "On a tensometer graph, which comes last?",
+      "options": [
+        "The final breaking point",
+        "The elastic limit",
+        "The yield point",
+        "The maximum load"
+      ],
+      "answer": 0,
+      "why": "The test piece necks, then breaks at the final breaking point.",
+      "chunk": "tensile"
+    },
+    {
+      "q": "Less deflection under load means a material has more tensile strength.",
+      "tf": true,
+      "why": "A stronger material stretches less under the same load.",
+      "chunk": "tensile"
+    },
+    {
+      "q": "Below the elastic limit, a material returns to its original shape when the load is removed.",
+      "tf": true,
+      "why": "Past the elastic limit the change is permanent.",
+      "chunk": "tensile"
+    },
+    {
+      "q": "What does the Izod impact test measure?",
+      "options": [
+        "Toughness",
+        "Hardness",
+        "Tensile strength",
+        "Thermal conductivity"
+      ],
+      "answer": 0,
+      "why": "A pendulum strikes the test piece to find the energy it absorbs.",
+      "chunk": "toughness"
+    },
+    {
+      "q": "How is the Izod test piece held?",
+      "options": [
+        "Notched, and held vertically in a vice",
+        "Clamped at each end and stretched",
+        "Laid flat under a diamond indenter",
+        "Left outside in the weather"
+      ],
+      "answer": 0,
+      "why": "The notched piece stands upright in the machine's vice.",
+      "chunk": "toughness"
+    },
+    {
+      "q": "After striking a tough material, the pendulum swings further than after a brittle one.",
+      "tf": false,
+      "why": "A tough material absorbs more energy, so the pendulum swings least.",
+      "chunk": "toughness"
+    },
+    {
+      "q": "In the Izod test, the energy absorbed is calculated from…",
+      "options": [
+        "the height the pendulum swings to afterwards",
+        "the diameter of the dent",
+        "the time taken to reach a set temperature",
+        "the resistance on a multimeter"
+      ],
+      "answer": 0,
+      "why": "The loss in pendulum energy shows the energy absorbed.",
+      "chunk": "toughness"
+    },
+    {
+      "q": "In the Izod test, the pendulum is released from the same set position every time.",
+      "tf": true,
+      "why": "Every test piece gets the same strike, so results can be compared fairly.",
+      "chunk": "toughness"
+    },
+    {
+      "q": "Which of these is NOT an industrial hardness test?",
+      "options": [
+        "Izod impact test",
+        "Rockwell test",
+        "Brinell test",
+        "Vickers pyramid test"
+      ],
+      "answer": 0,
+      "why": "The Izod impact test is for toughness.",
+      "chunk": "hardness"
+    },
+    {
+      "q": "The smaller the indentation, the harder the material.",
+      "tf": true,
+      "why": "A harder material resists indentation more.",
+      "chunk": "hardness"
+    },
+    {
+      "q": "Why is diamond used for the Rockwell indenter?",
+      "options": [
+        "It will not deform under load",
+        "It is cheap to replace",
+        "It conducts heat well",
+        "It leaves a coloured mark"
+      ],
+      "answer": 0,
+      "why": "An indenter that kept its shape is needed under load.",
+      "chunk": "hardness"
+    },
+    {
+      "q": "In the Rockwell test, the preload is…",
+      "options": [
+        "the datum, or zero reference position",
+        "the final breaking point",
+        "the energy absorbed",
+        "the size of the steel ball"
+      ],
+      "answer": 0,
+      "why": "The later measurement is taken from the preload position.",
+      "chunk": "hardness"
+    },
+    {
+      "q": "What is dwell time in the Rockwell test?",
+      "options": [
+        "How long the additional load is held",
+        "How long the pendulum swings",
+        "How long samples are left outside",
+        "How long the sample takes to heat up"
+      ],
+      "answer": 0,
+      "why": "The additional load is held for a set time.",
+      "chunk": "hardness"
+    },
+    {
+      "q": "The Rockwell test measures the diameter of the indent.",
+      "tf": false,
+      "why": "Rockwell measures the distance between the preload and applied-load positions; Brinell measures the diameter.",
+      "chunk": "hardness"
+    },
+    {
+      "q": "What is pressed into the material in the Brinell test?",
+      "options": [
+        "A hardened, standard size steel ball",
+        "A diamond square-based pyramid",
+        "A pendulum",
+        "A dot punch"
+      ],
+      "answer": 0,
+      "why": "The ball is forced in with a pre-set load.",
+      "chunk": "brinellvickers"
+    },
+    {
+      "q": "In the Brinell test, what is measured?",
+      "options": [
+        "The diameter of the indent",
+        "The height of the pendulum swing",
+        "The resistance of the sample",
+        "The time for heat to travel"
+      ],
+      "answer": 0,
+      "why": "The smaller the diameter, the harder the material.",
+      "chunk": "brinellvickers"
+    },
+    {
+      "q": "Which hardness test is used for very hard materials?",
+      "options": [
+        "Vickers pyramid test",
+        "Brinell test",
+        "Dot punch test",
+        "Izod impact test"
+      ],
+      "answer": 0,
+      "why": "Vickers uses a diamond square-based pyramid.",
+      "chunk": "brinellvickers"
+    },
+    {
+      "q": "In the Vickers test, the size of the indent is measured with a microscope.",
+      "tf": true,
+      "why": "The indent in a very hard material is small.",
+      "chunk": "brinellvickers"
+    },
+    {
+      "q": "The Vickers indenter is a hardened steel ball.",
+      "tf": false,
+      "why": "It is a diamond square-based pyramid; the steel ball is the Brinell test.",
+      "chunk": "brinellvickers"
+    }
+  ],
+  "written": [
+    {
+      "type": "describe",
+      "q": "Describe how a tensometer is used to test the tensile strength of a material.",
+      "marks": 4,
+      "points": [
+        "A standard test piece of the material is used.",
+        "It is held in a clamp at each end.",
+        "One clamp is fixed and the other is moved by a worm drive gear mechanism.",
+        "This puts the test piece under tension and stretches it.",
+        "The load and the distance travelled are plotted on a graph.",
+        "The graph gives the elastic limit, yield point, maximum load and final breaking point after necking.",
+        "Less deflection under load means more tensile strength."
+      ],
+      "model": "A standard test piece of the material is held in a clamp at each end. One clamp is fixed and the other is moved by a worm drive gear mechanism, which puts the test piece under tension. As it stretches, the load and distance travelled are plotted, giving the elastic limit, yield point, maximum load and final breaking point after necking.",
+      "note": "1 mark per point described, up to 4."
+    },
+    {
+      "type": "explain",
+      "q": "Explain how the Izod impact test shows which of two materials is tougher.",
+      "marks": 3,
+      "points": [
+        "A pendulum released from a set position strikes a notched test piece held in a vice.",
+        "The energy absorbed is calculated from the height the pendulum swings to afterwards.",
+        "The tougher material absorbs more energy, so the pendulum swings least.",
+        "A brittle material absorbs less energy, so the pendulum swings further."
+      ],
+      "model": "A pendulum released from a set position strikes a notched test piece held in a vice, and the energy absorbed is calculated from how high the pendulum swings afterwards. The tougher material absorbs more energy, so the pendulum swings less high after hitting it than after hitting the more brittle material.",
+      "note": "1 mark per point explained, up to 3."
+    },
+    {
+      "type": "compare",
+      "q": "Compare the Rockwell, Brinell and Vickers pyramid tests for hardness.",
+      "marks": 6,
+      "points": [
+        "All three apply a load to the material and use the indentation to determine hardness.",
+        "In all three, the smaller the indentation, the harder the material.",
+        "Rockwell uses a diamond indenter, Brinell a hardened standard size steel ball, Vickers a diamond square-based pyramid.",
+        "Rockwell uses a preload as the datum, then an additional load held for a dwell time.",
+        "Rockwell measures the distance between the preload and applied-load positions.",
+        "Brinell measures the diameter of the indent.",
+        "Vickers is used for very hard materials, and its indent is measured with a microscope."
+      ],
+      "model": "All three tests apply a load to the material and use the indentation to judge hardness: the smaller the indentation, the harder the material. Rockwell uses a diamond indenter, with a preload as the datum and an additional load held for a dwell time; it measures the distance between the two positions. Brinell forces a hardened, standard size steel ball in with a pre-set load and measures the diameter of the indent. Vickers uses a diamond square-based pyramid, is used for very hard materials, and its indent is measured with a microscope.",
+      "note": "1 mark per valid comparison point, up to 6."
+    }
+  ],
+  "exam": {
+    "booklet": "6",
+    "page": 44,
+    "series": "June 2023",
+    "paper": "1",
+    "question": "11",
+    "marks": 3
+  },
+  "related": [
+    {
+      "id": "a03a-materials-testing-workshop-tests",
+      "spec": "3.1.1"
+    },
+    {
+      "id": "a01-materials-their-applications",
+      "spec": "3.1.1"
+    }
+  ]
+}
